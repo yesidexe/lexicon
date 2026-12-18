@@ -310,6 +310,10 @@ function ReviewArena() {
   const [extraNew, setExtraNew] = useState(0);
   const [undoState, setUndoState] = useState<UndoRecord | null>(null);
   const [undoing, setUndoing] = useState(false);
+  const [toastSnapshot, setToastSnapshot] = useState<{
+    text: string;
+    showUndo: boolean;
+  }>({ text: "", showUndo: false });
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [lookupCapture, setLookupCapture] = useState<{
     word: string;
@@ -351,6 +355,13 @@ function ReviewArena() {
     const timer = setTimeout(() => setActionNotice(null), 4000);
     return () => clearTimeout(timer);
   }, [actionNotice]);
+
+  useEffect(() => {
+    const nextText = actionNotice ?? (undoState ? "Calificación guardada" : null);
+    if (nextText) {
+      setToastSnapshot({ text: nextText, showUndo: Boolean(undoState) });
+    }
+  }, [actionNotice, undoState]);
 
   useEffect(() => {
     if (!current) {
@@ -1083,24 +1094,25 @@ function ReviewArena() {
         </div>
       </div>
 
-      {/* Smooth floating feedback / Undo toast (zero layout shift on card) */}
+      {/* Floating feedback / Undo toast with smooth enter and exit */}
       <div
         aria-live="polite"
-        className={`fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] transition-all duration-300 ease-out ${
+        aria-hidden={!(undoState || actionNotice)}
+        className={`fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           undoState || actionNotice
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-2 pointer-events-none"
+            ? "opacity-100 translate-y-0 scale-100"
+            : "opacity-0 translate-y-3 scale-95 pointer-events-none"
         }`}
       >
         <div className="flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md px-4 py-2 text-xs shadow-xl">
           <span className="text-[var(--text)] font-medium truncate">
-            {actionNotice ??
-              (undoState ? "Calificación guardada" : "")}
+            {actionNotice ?? (undoState ? "Calificación guardada" : toastSnapshot.text)}
           </span>
-          {undoState && (
+          {(undoState || toastSnapshot.showUndo) && (
             <button
               type="button"
-              disabled={undoing}
+              disabled={undoing || !undoState}
+              tabIndex={undoState ? 0 : -1}
               onClick={handleUndo}
               className="shrink-0 inline-flex items-center gap-1 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:bg-amber-500/25 disabled:opacity-50 transition-colors"
             >

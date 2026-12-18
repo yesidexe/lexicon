@@ -99,9 +99,6 @@ export default function LoginPage() {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <h1 className="text-xl font-bold tracking-tight">Lexicon</h1>
-          <p className="text-xs text-[var(--text-muted)]">
-            Estudio de inglés en contexto con repetición espaciada FSRS
-          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -202,8 +199,8 @@ export default function LoginPage() {
             )}
             {demoLoading ? "Abriendo demo..." : "Explorar en modo demo"}
           </button>
-          <p className="text-center text-[11px] text-[var(--text-muted)] leading-relaxed">
-            Acceso de solo lectura: puedes repasar con FSRS, escuchar audios y explorar la biblioteca sin guardar cambios.
+          <p className="text-center text-[11px] text-[var(--text-muted)]">
+            Solo lectura · sin modificar datos reales
           </p>
         </div>
       </div>
