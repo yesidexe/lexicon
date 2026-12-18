@@ -1,0 +1,47 @@
+{
+  "name": "lexicon-pro",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "auth:setup": "node scripts/set-credentials.mjs",
+    "db:sync": "tsx scripts/sync-db.ts",
+    "db:verify-neon": "tsx scripts/verify-neon-http.ts",
+    "backup": "tsx scripts/backup-db.ts",
+    "xml:export": "python3 scripts/export_xml.py",
+    "audio:generate": "uv run --with edge-tts python3 scripts/generate_audio.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@neondatabase/serverless": "^0.10.4",
+    "drizzle-orm": "^0.41.0",
+    "lucide-react": "^0.487.0",
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "ts-fsrs": "^5.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.31",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

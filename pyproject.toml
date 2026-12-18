@@ -1,0 +1,8 @@
+[project]
+name = "lexicon-audio-scripts"
+version = "0.1.0"
+description = "Scripts Python para síntesis de pronunciación neural (edge-tts) y exportación XML."
+requires-python = ">=3.10"
+dependencies = [
+  "edge-tts>=7.0.0",
+]

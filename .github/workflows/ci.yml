@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Validate Python scripts, vocabulary JSON/XML, and audio manifest
+        run: |
+          python3 -m py_compile scripts/export_xml.py scripts/generate_audio.py scripts/validate_vocabulary.py
+          python3 scripts/validate_vocabulary.py
+          python3 scripts/export_xml.py --output /tmp/ci-export.xml
+          cmp -s "data/lexicon-deck.xml" /tmp/ci-export.xml
+          cp public/audio-manifest.json /tmp/ci-manifest-before.json
+          python3 scripts/generate_audio.py --manifest-only
+          cmp -s public/audio-manifest.json /tmp/ci-manifest-before.json
+          python3 scripts/generate_audio.py --prune
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit & Integration Tests (PGlite in-memory)
+        env:
+          PGLITE_MEMORY: "1"
+        run: npm test
+
+      - name: Production Build
+        env:
+          AUTH_USERNAME: ci_user
+          AUTH_PASSWORD_HASH: scrypt:0123456789abcdef0123456789abcdef:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          AUTH_SESSION_SECRET: ci-dummy-session-secret-0123456789abcdef0123456789
+        run: npm run build
