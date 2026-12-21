@@ -18673,5 +18673,245 @@
         "id": "trim-2"
       }
     ]
+  },
+  {
+    "slug": "overwhelm",
+    "id": "overwhelm",
+    "term": "overwhelm / overwhelmed",
+    "pos": "verb",
+    "pronunciationEs": "ou-ver-UÉLM / ou-ver-UÉLMD",
+    "ipa": "/ˌoʊvərˈwɛlm/ · /ˌoʊvərˈwɛlmd/",
+    "tags": [
+      "work",
+      "tech",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "sobrecargar o desbordar por completo (un sistema, red o servicio)",
+        "pattern": "overwhelm + servers / system / team",
+        "en": "The webhook silently retried failed payloads every second, which quickly **overwhelmed** our own servers.",
+        "es": "El webhook reintentaba en silencio las cargas fallidas cada segundo, lo que rápidamente **desbordó** nuestros propios servidores.",
+        "note": "Muy común en soporte, backend y operaciones para picos de tráfico o solicitudes ('overwhelmed with requests').",
+        "id": "overwhelm-1"
+      },
+      {
+        "meaningEs": "sentirse abrumado o sobrepasado (por trabajo, estrés o emociones)",
+        "pattern": "feel / be overwhelmed (by / with)",
+        "en": "During my first week on the new project, I felt completely **overwhelmed** by all the acronyms.",
+        "es": "Durante mi primera semana en el proyecto nuevo, me sentí completamente **abrumado** por todas las siglas.",
+        "note": "Como adjetivo suele combinarse con 'by' o 'with' ('overwhelmed with emails').",
+        "id": "overwhelm-2"
+      },
+      {
+        "meaningEs": "abrumador o aplastante (mayoría, respuesta o evidencia)",
+        "pattern": "an overwhelming + majority / response",
+        "en": "An **overwhelming** majority of users voted to keep the dark mode on by default.",
+        "es": "Una mayoría **abrumadora** de usuarios votó por mantener el modo oscuro activado por defecto.",
+        "note": null,
+        "id": "overwhelm-3"
+      }
+    ]
+  },
+  {
+    "slug": "right",
+    "id": "right",
+    "term": "right",
+    "pos": "adverb",
+    "pronunciationEs": "RÁIT",
+    "ipa": "/raɪt/",
+    "tags": [
+      "daily",
+      "spoken",
+      "grammar"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "justo o exactamente (precisa hora, lugar o momento)",
+        "pattern": "right + around / after / here / now",
+        "en": "The subway gets insanely crowded **right** around six o'clock on weekdays.",
+        "es": "El metro se llena muchísimo **justo** alrededor de las seis entre semana.",
+        "note": "Antes de preposiciones o adverbios ('right now', 'right after', 'right there'), enfatiza exactitud temporal o espacial.",
+        "id": "right-1"
+      },
+      {
+        "meaningEs": "tener razón / estar en lo cierto o acertar",
+        "pattern": "be right (about) / get something right",
+        "en": "You were **right** about that restaurant—the tacos are worth the twenty-minute wait.",
+        "es": "Tenías **razón** sobre ese restaurante; los tacos valen los veinte minutos de espera.",
+        "note": "En inglés se dice 'be right' (tener razón), nunca *'have reason'*.",
+        "id": "right-2"
+      },
+      {
+        "meaningEs": "derecho legal o moral a algo (sustantivo)",
+        "pattern": "have the right to + verb",
+        "en": "Every employee has the **right** to disconnect after working hours.",
+        "es": "Todo empleado tiene el **derecho** a desconectarse después del horario laboral.",
+        "note": "En plural ('human rights', 'privacy rights') significa 'derechos'. Como dirección significa 'derecha' ('turn right').",
+        "id": "right-3"
+      }
+    ]
+  },
+  {
+    "slug": "ship",
+    "id": "ship",
+    "term": "ship",
+    "pos": "verb",
+    "pronunciationEs": "SHÍP",
+    "ipa": "/ʃɪp/",
+    "tags": [
+      "work",
+      "tech",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "lanzar o publicar (una versión, función o producto)",
+        "pattern": "ship + version / feature / product",
+        "en": "Stop wasting time tweaking minor layout details and **ship** the first version.",
+        "es": "Deja de perder tiempo retocando detalles menores de diseño y **lanza** la primera versión.",
+        "note": "En desarrollo de software y startups, 'ship' equivale a publicar a usuarios reales (a veces abreviado como 'ship it!').",
+        "id": "ship-1"
+      },
+      {
+        "meaningEs": "enviar o despachar (paquetes o pedidos)",
+        "pattern": "ship (out) + order / package",
+        "en": "Most online stores **ship** orders within twenty-four hours if you buy before noon.",
+        "es": "La mayoría de las tiendas en línea **envían** los pedidos en veinticuatro horas si compras antes del mediodía.",
+        "note": "De aquí proviene 'shipping' (envío / costo de envío: 'free shipping').",
+        "id": "ship-2"
+      },
+      {
+        "meaningEs": "barco o buque (sustantivo)",
+        "pattern": "cargo / cruise ship",
+        "en": "We watched a massive cargo **ship** slowly enter the harbor at sunset.",
+        "es": "Vimos un enorme **buque** de carga entrar lentamente al puerto al atardecer.",
+        "note": "Para botes pequeños se usa 'boat'; 'ship' se reserva para embarcaciones grandes.",
+        "id": "ship-3"
+      }
+    ]
+  },
+  {
+    "slug": "borrow",
+    "id": "borrow",
+    "term": "borrow",
+    "pos": "verb",
+    "pronunciationEs": "BÓ-rou",
+    "ipa": "/ˈbɑːroʊ/",
+    "tags": [
+      "daily",
+      "spoken",
+      "grammar"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "pedir prestado (un objeto por un tiempo)",
+        "pattern": "borrow + something (from someone)",
+        "en": "You can **borrow** my car this weekend, provided that you bring it back with a full tank.",
+        "es": "Puedes **pedir prestado** mi auto este fin de semana, siempre y cuando lo devuelvas con el tanque lleno.",
+        "note": "Error clásico: 'borrow' = recibir o pedir prestado ('Can I borrow your pen?'); 'lend' = dar prestado ('Can you lend me your pen?'). Nunca digas *'borrow me your pen'*.",
+        "id": "borrow-1"
+      },
+      {
+        "meaningEs": "pedir dinero prestado (a alguien o a un banco)",
+        "pattern": "borrow money (from + bank / person)",
+        "en": "They had to **borrow** money from the bank to remodel the kitchen.",
+        "es": "Tuvieron que **pedir prestado** dinero al banco para remodelar la cocina.",
+        "note": null,
+        "id": "borrow-2"
+      },
+      {
+        "meaningEs": "tomar prestada o adoptar (una idea, palabra o estilo)",
+        "pattern": "borrow + idea / term (from)",
+        "en": "English **borrows** plenty of everyday words from French, Spanish, and Latin.",
+        "es": "El inglés **toma prestadas** muchísimas palabras cotidianas del francés, el español y el latín.",
+        "note": null,
+        "id": "borrow-3"
+      }
+    ]
+  },
+  {
+    "slug": "concern",
+    "id": "concern",
+    "term": "concern / concerns",
+    "pos": "noun",
+    "pronunciationEs": "kon-SÉRN / kon-SÉRNS",
+    "ipa": "/kənˈsɜːrn/ · /kənˈsɜːrnz/",
+    "tags": [
+      "work",
+      "formal",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "preocupación o inquietud (sustantivo)",
+        "pattern": "raise / express concerns about",
+        "en": "Several engineers raised **concerns** about how long the database migration would take.",
+        "es": "Varios ingenieros plantearon **inquietudes** sobre cuánto tiempo tomaría la migración de la base de datos.",
+        "note": "'Raise concerns about' o 'address concerns' son colocaciones muy naturales en reuniones y reportes de trabajo.",
+        "id": "concern-1"
+      },
+      {
+        "meaningEs": "preocupar o inquietar (verbo)",
+        "pattern": "it concerns me that / be concerned about",
+        "en": "What **concerns** me most is how quickly users abandon the signup flow on mobile.",
+        "es": "Lo que más me **preocupa** es lo rápido que los usuarios abandonan el registro en móvil.",
+        "note": "Como adjetivo se usa 'be concerned about' ('estoy preocupado por').",
+        "id": "concern-2"
+      },
+      {
+        "meaningEs": "incumbir, atañer o afectar a alguien",
+        "pattern": "as far as I'm concerned / concern someone",
+        "en": "This decision directly **concerns** everyone on the customer support team.",
+        "es": "Esta decisión **atañe** directamente a todos en el equipo de soporte al cliente.",
+        "note": "La expresión fija 'as far as I'm concerned' significa 'por lo que a mí respecta'.",
+        "id": "concern-3"
+      }
+    ]
+  },
+  {
+    "slug": "nod",
+    "id": "nod",
+    "term": "nod",
+    "pos": "verb",
+    "pronunciationEs": "NÓD",
+    "ipa": "/nɑːd/",
+    "tags": [
+      "daily",
+      "spoken",
+      "body-language"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "meaningEs": "asentir con la cabeza (verbo)",
+        "pattern": "nod (in agreement / along)",
+        "en": "Everyone **nodded** quietly when she suggested splitting the meeting into two shorter calls.",
+        "es": "Todos **asintieron** en silencio cuando ella sugirió dividir la reunión en dos llamadas más cortas.",
+        "note": "En inglés 'nod' es asentir (mover la cabeza de arriba abajo); negar con la cabeza es 'shake your head'.",
+        "id": "nod-1"
+      },
+      {
+        "meaningEs": "asentimiento o guiño / homenaje discreto (sustantivo)",
+        "pattern": "give a nod / a nod to + noun",
+        "en": "The new loading screen includes a subtle **nod** to the retro games from the nineties.",
+        "es": "La nueva pantalla de carga incluye un sutil **guiño** a los juegos retro de los noventa.",
+        "note": "'A nod to...' es una expresión muy natural en series, reseñas y diseño para hablar de un homenaje discreto.",
+        "id": "nod-2"
+      },
+      {
+        "meaningEs": "cabecear o quedarse dormido sin querer (phrasal verb)",
+        "pattern": "nod off",
+        "en": "I tried to finish the episode after dinner, but I kept **nodding off** on the couch.",
+        "es": "Intenté terminar el episodio después de cenar, pero me la pasaba **cabeceando** en el sofá.",
+        "note": "Phrasal verb muy frecuente en conversación diaria para cuando te vence el sueño sentado.",
+        "id": "nod-3"
+      }
+    ]
   }
 ]
