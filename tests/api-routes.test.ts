@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -17,16 +18,28 @@ import * as schema from "@/db/schema";
 import { reviewLogs, vocabEntries, vocabSenses, webInbox } from "@/db/schema";
 import { ensureSchema, resetSyncForTest } from "@/db/sync";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth-edge";
+import { resetRateLimitForTest } from "@/lib/auth-node";
 import { resetCatalogRuntimeCacheForTest } from "@/lib/catalog-cache";
 import { ApiError } from "@/lib/api-client";
 import {
   classifyReviewPostError,
   resolvePendingReviewAttempt,
 } from "@/lib/review-retry";
+import { middleware } from "@/middleware";
+import { POST as authLoginPost } from "@/app/api/auth/login/route";
 import { GET as backupGet } from "@/app/api/backup/route";
-import { POST as inboxPost } from "@/app/api/inbox/route";
+import { GET as dictionaryGet } from "@/app/api/dictionary/route";
+import {
+  DELETE as inboxDelete,
+  GET as inboxGet,
+  POST as inboxPost,
+} from "@/app/api/inbox/route";
+import { GET as libraryGet } from "@/app/api/library/route";
 import { PATCH as librarySensesPatch } from "@/app/api/library/senses/route";
-import { POST as reviewPost } from "@/app/api/review/route";
+import {
+  GET as reviewGet,
+  POST as reviewPost,
+} from "@/app/api/review/route";
 import { POST as reviewSkipPost } from "@/app/api/review/skip/route";
 import { POST as reviewUndoPost } from "@/app/api/review/undo/route";
 import {
@@ -34,6 +47,8 @@ import {
   PUT as settingsPut,
 } from "@/app/api/settings/route";
 import { GET as statsGet } from "@/app/api/stats/route";
+import { GET as statsExportGet } from "@/app/api/stats/export/route";
+import { POST as syncPost } from "@/app/api/sync/route";
 
 let mockSessionToken: string | null = null;
 
@@ -582,6 +597,13 @@ describe("R-01, R-02 & R-05: API route integration over PGlite", () => {
       })
     );
     expect(suspendedRate.status).toBe(409);
+
+    const suspendedSkip = await reviewSkipPost(
+      jsonRequest("http://localhost/api/review/skip", "POST", {
+        senseId: "quite-1",
+      })
+    );
+    expect(suspendedSkip.status).toBe(409);
 
     await librarySensesPatch(
       jsonRequest("http://localhost/api/library/senses", "PATCH", {
@@ -1156,5 +1178,579 @@ describe("Demo mode read-only session", () => {
 
     const backupRes = await backupGet();
     expect(backupRes.status).toBe(403);
+
+    const syncRes = await syncPost();
+    expect(syncRes.status).toBe(403);
+  });
+
+  it("TECH-02: isolates Demo reads from owner inbox, review logs, suspensions, delete candidates, and custom settings", async () => {
+    // Seed personal owner data first
+    mockSessionToken = await signSessionToken("owner_user", 3600, "owner");
+    await settingsPut(
+      jsonRequest("http://localhost/api/settings", "PUT", { dailyNewLimit: 45 })
+    );
+    await inboxPost(
+      jsonRequest("http://localhost/api/inbox", "POST", {
+        word: "privateownerword",
+        contextSentence: "Super private owner context note.",
+      })
+    );
+    await librarySensesPatch(
+      jsonRequest("http://localhost/api/library/senses", "PATCH", {
+        senseIds: ["quite-1"],
+        suspended: true,
+        reason: "too_easy",
+      })
+    );
+    await librarySensesPatch(
+      jsonRequest("http://localhost/api/library/senses", "PATCH", {
+        action: "delete_candidate",
+        entrySlug: "quite",
+        deleteCandidate: true,
+      })
+    );
+    await reviewPost(
+      jsonRequest("http://localhost/api/review", "POST", {
+        senseId: "quite-2",
+        rating: 3,
+      })
+    );
+
+    // Switch to Demo visitor session
+    mockSessionToken = await signSessionToken("demo", 3600, "demo");
+
+    // 1. Inbox returns synthetic demo items, NEVER owner's private word
+    const demoInboxRes = await inboxGet();
+    expect(demoInboxRes.status).toBe(200);
+    const demoInbox = await demoInboxRes.json();
+    expect(demoInbox.demo).toBe(true);
+    expect(demoInbox.items.length).toBeGreaterThan(0);
+    expect(
+      demoInbox.items.some(
+        (i: { word: string }) => i.word.toLowerCase() === "privateownerword"
+      )
+    ).toBe(false);
+
+    // 2. Stats returns synthetic demo stats, not owner's 1 real review
+    const demoStatsRes = await statsGet();
+    const demoStats = await demoStatsRes.json();
+    expect(demoStats.demo).toBe(true);
+    expect(demoStats.suspendedCount).toBe(0);
+    expect(demoStats.totalReviews).toBeGreaterThan(10);
+
+    // 3. Library sanitizes owner's deleteCandidate & suspended flags
+    const demoLibRes = await libraryGet(
+      new NextRequest("http://localhost/api/library?slug=quite")
+    );
+    const demoLib = await demoLibRes.json();
+    expect(demoLib.suspendedEntriesCount).toBe(0);
+    expect(demoLib.deleteCandidatesCount).toBe(0);
+    expect(demoLib.entries).toHaveLength(1);
+    expect(demoLib.entries[0].deleteCandidate).toBe(false);
+    expect(
+      demoLib.entries[0].senses.every((s: { suspended: boolean }) => !s.suspended)
+    ).toBe(true);
+
+    // 4. Settings returns default study settings, not owner's 45
+    const demoSettingsRes = await settingsGet();
+    const demoSettings = await demoSettingsRes.json();
+    expect(demoSettings.dailyNewLimit).toBe(20);
+
+    // 5. POST /api/review in demo works even on owner-suspended card without leaking 409
+    const demoRateSuspended = await reviewPost(
+      jsonRequest("http://localhost/api/review", "POST", {
+        senseId: "quite-1",
+        rating: 3,
+      })
+    );
+    expect(demoRateSuspended.status).toBe(200);
+    expect((await demoRateSuspended.json()).demo).toBe(true);
+
+    // 6. GET /api/review does not expose owner's reviewedToday=1
+    const demoQueueRes = await reviewGet(new NextRequest("http://localhost/api/review"));
+    const demoQueue = await demoQueueRes.json();
+    expect(demoQueue.summary.reviewedToday).toBe(0);
+  });
+});
+
+describe("TECH-08 & BUG-05: GET /review, GET /library, GET /dictionary, inbox, auth login & middleware", () => {
+  beforeEach(async () => {
+    process.env.PGLITE_MEMORY = "1";
+    process.env.AUTH_SESSION_SECRET = "test-secret-0123456789abcdef0123456789";
+    delete process.env.DATABASE_URL;
+    resetDbForTest();
+    resetSyncForTest();
+    resetCatalogRuntimeCacheForTest();
+    resetRateLimitForTest();
+    mockSessionToken = await signSessionToken("polyglot_tester", 3600);
+  });
+
+  afterAll(() => {
+    mockSessionToken = null;
+  });
+
+  it("GET /api/review caps batch at 40 while reporting full totalQueueRemaining, supports exclude/swap/extraNew/cooldown/siblings", async () => {
+    // 1. Default session: dailyNewLimit=20 -> 20 cards, extraNew=40 -> 60 total remaining, batch capped at 40
+    const largeRes = await reviewGet(
+      new NextRequest("http://localhost/api/review?extraNew=40")
+    );
+    expect(largeRes.status).toBe(200);
+    const largeJson = await largeRes.json();
+    expect(largeJson.queue).toHaveLength(40);
+    expect(largeJson.summary.totalQueueRemaining).toBe(60);
+
+    // 2. queued removes active queue IDs AND counts queued new cards against newAllowance, leaving the exact remaining 20
+    const batchIds = largeJson.queue.map(
+      (item: { sense: { id: string } }) => item.sense.id
+    );
+    const topUpRes = await reviewGet(
+      new NextRequest(
+        `http://localhost/api/review?extraNew=40&queued=${encodeURIComponent(batchIds.join(","))}`
+      )
+    );
+    expect(topUpRes.status).toBe(200);
+    const topUpJson = await topUpRes.json();
+    expect(topUpJson.queue).toHaveLength(20);
+    expect(topUpJson.summary.totalQueueRemaining).toBe(20);
+    const topUpIds = new Set(
+      topUpJson.queue.map((item: { sense: { id: string } }) => item.sense.id)
+    );
+    for (const id of batchIds) {
+      expect(topUpIds.has(id)).toBe(false);
+    }
+
+    // 3. swap=1&limit=1 returns a single card not in exclude and populates siblingsBySlug
+    const swapRes = await reviewGet(
+      new NextRequest(
+        `http://localhost/api/review?swap=1&limit=1&exclude=${encodeURIComponent(batchIds[0])}`
+      )
+    );
+    expect(swapRes.status).toBe(200);
+    const swapJson = await swapRes.json();
+    expect(swapJson.queue).toHaveLength(1);
+    expect(swapJson.queue[0].sense.id).not.toBe(batchIds[0]);
+    const swappedSlug = swapJson.queue[0].entry.slug;
+    expect(Array.isArray(swapJson.siblingsBySlug[swappedSlug])).toBe(true);
+    expect(swapJson.siblingsBySlug[swappedSlug].length).toBeGreaterThanOrEqual(1);
+
+    // 4. Cooldown blocks a learning card recently rated Good in varied mode
+    const sessionId = "sess-cooldown-check";
+    const rateRes = await reviewPost(
+      jsonRequest("http://localhost/api/review", "POST", {
+        senseId: "quite-1",
+        rating: 3,
+        sessionId,
+      })
+    );
+    expect(rateRes.status).toBe(200);
+    const db = await getDb();
+    await db
+      .update(vocabSenses)
+      .set({ due: new Date(Date.now() - 60_000) })
+      .where(eq(vocabSenses.id, "quite-1"));
+
+    const afterCooldownRes = await reviewGet(
+      new NextRequest("http://localhost/api/review?extraNew=0")
+    );
+    const afterCooldownJson = await afterCooldownRes.json();
+    const idsAfterCooldown = afterCooldownJson.queue.map(
+      (item: { sense: { id: string } }) => item.sense.id
+    );
+    expect(idsAfterCooldown).not.toContain("quite-1");
+
+    // 5. FEAT-02: tag + pos filter and mastery=leeches filter
+    const sample = vocabularyJson.find((e) => e.tags.length >= 1);
+    expect(sample).toBeDefined();
+    const filteredRes = await reviewGet(
+      new NextRequest(
+        `http://localhost/api/review?mode=practice&tag=${encodeURIComponent(sample!.tags[0])}&pos=${encodeURIComponent(sample!.pos)}`
+      )
+    );
+    expect(filteredRes.status).toBe(200);
+    const filteredJson = await filteredRes.json();
+    expect(filteredJson.summary.filterTags).toEqual([sample!.tags[0].toLowerCase()]);
+    expect(filteredJson.summary.filterPos).toBe(sample!.pos.toLowerCase());
+    expect(filteredJson.queue.length).toBeGreaterThan(0);
+    for (const item of filteredJson.queue as {
+      entry: { pos: string; tags: string[] };
+    }[]) {
+      expect(item.entry.pos.toLowerCase()).toBe(sample!.pos.toLowerCase());
+      expect(item.entry.tags.map((t) => t.toLowerCase())).toContain(
+        sample!.tags[0].toLowerCase()
+      );
+    }
+
+    await db
+      .update(vocabSenses)
+      .set({
+        fsrsState: 2,
+        lapses: 3,
+        reps: 5,
+        stability: 6.5,
+        difficulty: 7.2,
+        lastReview: new Date(Date.now() - 86_400_000 * 2),
+        due: new Date(Date.now() + 86_400_000 * 10),
+      })
+      .where(eq(vocabSenses.id, "quite-2"));
+    const leechesRes = await reviewGet(
+      new NextRequest("http://localhost/api/review?mastery=leeches")
+    );
+    const leechesJson = await leechesRes.json();
+    expect(leechesJson.summary.filterMastery).toBe("leeches");
+    expect(
+      leechesJson.queue.some(
+        (item: { sense: { id: string } }) => item.sense.id === "quite-2"
+      )
+    ).toBe(true);
+  });
+
+  it("GET /api/library supports countsOnly, accent-insensitive search, multi-tag AND, mastery, sort, and pagination", async () => {
+    const totalExpectedSenses = vocabularyJson.reduce(
+      (acc, e) => acc + e.senses.length,
+      0
+    );
+
+    // Lightweight countsOnly path for /settings
+    const countsRes = await libraryGet(
+      new NextRequest("http://localhost/api/library?countsOnly=1")
+    );
+    expect(countsRes.status).toBe(200);
+    const countsJson = await countsRes.json();
+    expect(countsJson).toEqual({
+      totalEntries: vocabularyJson.length,
+      totalSenses: totalExpectedSenses,
+    });
+
+    // Normal listing does not query/return unused pendingInboxCount
+    const page1Res = await libraryGet(
+      new NextRequest("http://localhost/api/library?page=1&limit=10&sort=alpha")
+    );
+    expect(page1Res.status).toBe(200);
+    const page1 = await page1Res.json();
+    expect(page1.entries).toHaveLength(10);
+    expect(page1.hasMore).toBe(true);
+    expect("pendingInboxCount" in page1).toBe(false);
+    expect(page1.entries[0].term.localeCompare(page1.entries[1].term)).toBeLessThanOrEqual(0);
+
+    // Accent-insensitive search over Spanish meaning ("bastante" / accented text)
+    const sampleWithAccent = vocabularyJson.find((e) =>
+      e.senses.some((s) => /[áéíóúñ]/i.test(s.meaningEs))
+    );
+    expect(sampleWithAccent).toBeDefined();
+    const accentedMeaning = sampleWithAccent!.senses.find((s) =>
+      /[áéíóúñ]/i.test(s.meaningEs)
+    )!.meaningEs;
+    const strippedQuery = accentedMeaning
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+    const searchRes = await libraryGet(
+      new NextRequest(
+        `http://localhost/api/library?q=${encodeURIComponent(strippedQuery)}`
+      )
+    );
+    const searchJson = await searchRes.json();
+    expect(
+      searchJson.entries.some(
+        (e: { slug: string }) => e.slug === sampleWithAccent!.slug
+      )
+    ).toBe(true);
+
+    // Multi-tag AND filter
+    const multiTagEntry = vocabularyJson.find((e) => e.tags.length >= 2);
+    expect(multiTagEntry).toBeDefined();
+    const pair = multiTagEntry!.tags.slice(0, 2);
+    const multiRes = await libraryGet(
+      new NextRequest(
+        `http://localhost/api/library?tag=${encodeURIComponent(pair.join(","))}&pos=${encodeURIComponent(multiTagEntry!.pos)}`
+      )
+    );
+    const multiJson = await multiRes.json();
+    expect(multiJson.entries.length).toBeGreaterThan(0);
+    for (const item of multiJson.entries as { tags: string[]; pos: string }[]) {
+      expect(item.pos.toLowerCase()).toBe(multiTagEntry!.pos.toLowerCase());
+      for (const t of pair) {
+        expect(item.tags.map((x) => x.toLowerCase())).toContain(t.toLowerCase());
+      }
+    }
+
+    // Suspend an entry and filter mastery=suspended
+    await librarySensesPatch(
+      jsonRequest("http://localhost/api/library/senses", "PATCH", {
+        senseIds: vocabularyJson[0].senses.map((s) => s.id),
+        suspended: true,
+      })
+    );
+    const suspRes = await libraryGet(
+      new NextRequest("http://localhost/api/library?mastery=suspended")
+    );
+    const suspJson = await suspRes.json();
+    expect(suspJson.entries.map((e: { slug: string }) => e.slug)).toContain(
+      vocabularyJson[0].slug
+    );
+  });
+
+  it("GET /api/dictionary resolves local aliases, caches external lookups, and handles 404/network fallback", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    try {
+      fetchSpy.mockImplementation(async (input) => {
+        const url = String(input);
+        if (url.includes("/entries/en/provide")) {
+          return new Response(
+            JSON.stringify([
+              {
+                word: "provide",
+                phonetic: "/prəˈvaɪd/",
+                phonetics: [
+                  { text: "/prəˈvaɪd/", audio: "https://audio.example/provide.mp3" },
+                ],
+                meanings: [
+                  {
+                    partOfSpeech: "verb",
+                    definitions: [{ definition: "To supply or make available." }],
+                  },
+                ],
+              },
+            ]),
+            { status: 200, headers: { "content-type": "application/json" } }
+          );
+        }
+        if (url === "https://audio.example/provide.mp3") {
+          return new Response(null, {
+            status: 200,
+            headers: { "content-type": "audio/mpeg" },
+          });
+        }
+        if (url.includes("/entries/en/notarealwordxyz")) {
+          return new Response(JSON.stringify({ title: "No Definitions Found" }), {
+            status: 404,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        throw new Error("Simulated network timeout");
+      });
+
+      const res1 = await dictionaryGet(
+        new NextRequest("http://localhost/api/dictionary?word=provide")
+      );
+      expect(res1.status).toBe(200);
+      const j1 = await res1.json();
+      expect(j1.localEntry?.slug).toBe("provide-provided-that");
+      expect(j1.external?.audioUrl).toBe("https://audio.example/provide.mp3");
+      const callsAfterFirst = fetchSpy.mock.calls.length;
+
+      // Second call hits external cache without extra fetch
+      const res2 = await dictionaryGet(
+        new NextRequest("http://localhost/api/dictionary?word=provide")
+      );
+      expect(res2.status).toBe(200);
+      expect(fetchSpy.mock.calls.length).toBe(callsAfterFirst);
+
+      // 404 is gracefully returned as external: null and cached
+      const notFound1 = await dictionaryGet(
+        new NextRequest("http://localhost/api/dictionary?word=notarealwordxyz")
+      );
+      expect(notFound1.status).toBe(200);
+      expect((await notFound1.json()).external).toBeNull();
+      const callsAfter404 = fetchSpy.mock.calls.length;
+
+      const notFound2 = await dictionaryGet(
+        new NextRequest("http://localhost/api/dictionary?word=notarealwordxyz")
+      );
+      expect((await notFound2.json()).external).toBeNull();
+      expect(fetchSpy.mock.calls.length).toBe(callsAfter404);
+
+      // Network failure falls back cleanly without crashing
+      const timeoutRes = await dictionaryGet(
+        new NextRequest("http://localhost/api/dictionary?word=flakyword")
+      );
+      expect(timeoutRes.status).toBe(200);
+      expect((await timeoutRes.json()).external).toBeNull();
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it("GET/DELETE /api/inbox and POST /api/sync enforce validation and work cleanly", async () => {
+    await inboxPost(
+      jsonRequest("http://localhost/api/inbox", "POST", {
+        word: "serendipity",
+        contextSentence: "Pure serendipity.",
+      })
+    );
+    const listRes = await inboxGet();
+    expect(listRes.status).toBe(200);
+    const listJson = await listRes.json();
+    expect(listJson.items).toHaveLength(1);
+    expect(listJson.items[0].matchKind).toBe("pending");
+
+    const badNeg = await inboxDelete(
+      new NextRequest("http://localhost/api/inbox?id=-5", { method: "DELETE" })
+    );
+    expect(badNeg.status).toBe(400);
+
+    const badFloat = await inboxDelete(
+      new NextRequest("http://localhost/api/inbox?id=1.5", { method: "DELETE" })
+    );
+    expect(badFloat.status).toBe(400);
+
+    const delOk = await inboxDelete(
+      new NextRequest(`http://localhost/api/inbox?id=${listJson.items[0].id}`, {
+        method: "DELETE",
+      })
+    );
+    expect(delOk.status).toBe(200);
+
+    const syncRes = await syncPost();
+    expect(syncRes.status).toBe(200);
+    const syncJson = await syncRes.json();
+    expect(syncJson.synced).toBe(true);
+  });
+
+  it("POST /api/auth/login enforces generic errors, rate limiting, and HttpOnly SameSite cookie, and middleware allows /icon.svg (BUG-05)", async () => {
+    const salt = crypto.randomBytes(16).toString("hex");
+    const derived = crypto.scryptSync("CorrectPass99", salt, 64).toString("hex");
+    process.env.AUTH_USERNAME = "owner_tester";
+    process.env.AUTH_PASSWORD_HASH = `scrypt:${salt}:${derived}`;
+
+    const badReq = () =>
+      new NextRequest("http://localhost/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-real-ip": "203.0.113.42",
+        },
+        body: JSON.stringify({ username: "owner_tester", password: "wrong" }),
+      });
+
+    for (let i = 0; i < 8; i += 1) {
+      const failRes = await authLoginPost(badReq());
+      expect(failRes.status).toBe(401);
+      expect((await failRes.json()).error).toBe("Usuario o clave incorrectos");
+    }
+
+    const throttled = await authLoginPost(badReq());
+    expect(throttled.status).toBe(429);
+
+    // Different IP with valid credentials gets HttpOnly SameSite=lax cookie
+    const okRes = await authLoginPost(
+      new NextRequest("http://localhost/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-real-ip": "203.0.113.99",
+        },
+        body: JSON.stringify({
+          username: "owner_tester",
+          password: "CorrectPass99",
+        }),
+      })
+    );
+    expect(okRes.status).toBe(200);
+    const setCookie = okRes.headers.get("set-cookie") ?? "";
+    expect(setCookie).toContain(`${SESSION_COOKIE_NAME}=`);
+    expect(setCookie.toLowerCase()).toContain("httponly");
+    expect(setCookie.toLowerCase()).toContain("samesite=lax");
+
+    // BUG-05: /icon.svg is allowed without session, whereas /review redirects to /login
+    const iconRes = await middleware(new NextRequest("http://localhost/icon.svg"));
+    expect(iconRes.status).toBe(200);
+    expect(iconRes.headers.get("location")).toBeNull();
+
+    const protectedRes = await middleware(
+      new NextRequest("http://localhost/review")
+    );
+    expect(protectedRes.status).toBe(307);
+    expect(protectedRes.headers.get("location")).toContain("/login");
+  });
+
+  it("FEAT-04 & UX-06: exposes FSRS analytics, ratingButtons in /api/review, and FSRS CSV export (blocked in Demo)", async () => {
+    // 1. Save 2-button mode and custom target retention
+    const saveRes = await settingsPut(
+      jsonRequest("http://localhost/api/settings", "PUT", {
+        ratingButtons: 2,
+        requestRetention: 0.85,
+      })
+    );
+    expect(saveRes.status).toBe(200);
+    const saved = await saveRes.json();
+    expect(saved.ratingButtons).toBe(2);
+
+    const revQueueRes = await reviewGet(
+      new NextRequest("http://localhost/api/review?session=sess-ux06")
+    );
+    expect(revQueueRes.status).toBe(200);
+    const revQueueJson = await revQueueRes.json();
+    expect(revQueueJson.summary.ratingButtons).toBe(2);
+
+    // 2. Log two reviews on real cards to populate intervalDistribution, posBreakdown, and CSV
+    await reviewPost(
+      jsonRequest("http://localhost/api/review", "POST", {
+        senseId: "quite-1",
+        rating: 3,
+        durationMs: 4200,
+      })
+    );
+    await reviewPost(
+      jsonRequest("http://localhost/api/review", "POST", {
+        senseId: "quite-2",
+        rating: 1,
+        durationMs: 7800,
+      })
+    );
+
+    const statsRes = await statsGet();
+    expect(statsRes.status).toBe(200);
+    const statsJson = await statsRes.json();
+    expect(statsJson.targetRetention).toBe(85);
+    expect(statsJson.intervalDistribution).toHaveLength(5);
+    expect(
+      statsJson.intervalDistribution.map((b: { bucket: string }) => b.bucket)
+    ).toEqual(["<7d", "7-21d", "21-90d", "90-365d", ">1a"]);
+    const startedIntervals = statsJson.intervalDistribution.reduce(
+      (acc: number, b: { count: number }) => acc + b.count,
+      0
+    );
+    expect(startedIntervals).toBeGreaterThanOrEqual(2);
+    expect(statsJson.posBreakdown.length).toBeGreaterThan(0);
+    expect(statsJson.posBreakdown[0].totalReviews).toBe(2);
+    expect(statsJson.posBreakdown[0].retentionRate).toBe(50);
+
+    // 3. Owner FSRS Optimizer CSV export
+    const csvRes = await statsExportGet();
+    expect(csvRes.status).toBe(200);
+    expect(csvRes.headers.get("content-type")).toContain("text/csv");
+    expect(csvRes.headers.get("cache-control")).toContain("no-store");
+    expect(csvRes.headers.get("content-disposition")).toContain(
+      "lexicon-fsrs-revlog-"
+    );
+    const csvLines = (await csvRes.text()).trim().split("\n");
+    expect(csvLines[0]).toBe(
+      "card_id,review_time,review_rating,review_state,review_duration"
+    );
+    expect(csvLines).toHaveLength(3);
+    expect(csvLines[1]).toMatch(/^quite-1,\d+,3,0,4200$/);
+    expect(csvLines[2]).toMatch(/^quite-2,\d+,1,0,7800$/);
+
+    // 4. Demo session gets synthetic analytics on /api/stats and 403 on /api/stats/export
+    mockSessionToken = await signSessionToken("demo", 3600, "demo");
+    const demoStatsRes = await statsGet();
+    expect(demoStatsRes.status).toBe(200);
+    const demoStats = await demoStatsRes.json();
+    expect(demoStats.demo).toBe(true);
+    expect(demoStats.targetRetention).toBe(90);
+    expect(demoStats.intervalDistribution).toHaveLength(5);
+    expect(demoStats.posBreakdown.length).toBeGreaterThan(0);
+    for (const day of demoStats.heatmap as {
+      count: number;
+      newCount: number;
+      reviewCount: number;
+    }[]) {
+      expect(day.count).toBeGreaterThanOrEqual(0);
+      expect(day.newCount).toBeGreaterThanOrEqual(0);
+      expect(day.reviewCount).toBeGreaterThanOrEqual(0);
+    }
+
+    const demoExportRes = await statsExportGet();
+    expect(demoExportRes.status).toBe(403);
   });
 });

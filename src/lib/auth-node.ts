@@ -8,29 +8,77 @@ import {
 
 const ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
 const MAX_FAILED_ATTEMPTS = 8;
+const PRUNE_INTERVAL_MS = 5 * 60 * 1000;
+const MAX_TRACKED_KEYS = 2000;
 
 const failedAttempts = new Map<string, number[]>();
+let lastPruneAt = 0;
 
-export function isRateLimited(clientKey: string): boolean {
-  const now = Date.now();
-  const timestamps = (failedAttempts.get(clientKey) ?? []).filter(
-    (ts) => now - ts < ATTEMPT_WINDOW_MS
-  );
-  failedAttempts.set(clientKey, timestamps);
+export function pruneExpiredAttempts(now = Date.now()): void {
+  for (const [key, timestamps] of failedAttempts.entries()) {
+    const fresh = timestamps.filter((ts) => now - ts < ATTEMPT_WINDOW_MS);
+    if (fresh.length === 0) {
+      failedAttempts.delete(key);
+    } else if (fresh.length !== timestamps.length) {
+      failedAttempts.set(key, fresh);
+    }
+  }
+  lastPruneAt = now;
+}
+
+function maybePrune(now: number): void {
+  if (
+    failedAttempts.size > 64 ||
+    (failedAttempts.size > 0 && now - lastPruneAt >= PRUNE_INTERVAL_MS)
+  ) {
+    pruneExpiredAttempts(now);
+  }
+}
+
+export function isRateLimited(clientKey: string, now = Date.now()): boolean {
+  maybePrune(now);
+  const existing = failedAttempts.get(clientKey);
+  if (!existing) return false;
+  const timestamps = existing.filter((ts) => now - ts < ATTEMPT_WINDOW_MS);
+  if (timestamps.length === 0) {
+    failedAttempts.delete(clientKey);
+    return false;
+  }
+  if (timestamps.length !== existing.length) {
+    failedAttempts.set(clientKey, timestamps);
+  }
   return timestamps.length >= MAX_FAILED_ATTEMPTS;
 }
 
-export function recordFailedAttempt(clientKey: string): void {
-  const now = Date.now();
+export function recordFailedAttempt(clientKey: string, now = Date.now()): void {
+  maybePrune(now);
   const timestamps = (failedAttempts.get(clientKey) ?? []).filter(
     (ts) => now - ts < ATTEMPT_WINDOW_MS
   );
   timestamps.push(now);
+  if (!failedAttempts.has(clientKey) && failedAttempts.size >= MAX_TRACKED_KEYS) {
+    pruneExpiredAttempts(now);
+    if (failedAttempts.size >= MAX_TRACKED_KEYS) {
+      const oldestKey = failedAttempts.keys().next().value;
+      if (oldestKey !== undefined) {
+        failedAttempts.delete(oldestKey);
+      }
+    }
+  }
   failedAttempts.set(clientKey, timestamps);
 }
 
 export function clearFailedAttempts(clientKey: string): void {
   failedAttempts.delete(clientKey);
+}
+
+export function getTrackedRateLimitKeysCount(): number {
+  return failedAttempts.size;
+}
+
+export function resetRateLimitForTest(): void {
+  failedAttempts.clear();
+  lastPruneAt = 0;
 }
 
 function constantTimeEquals(a: string, b: string): boolean {

@@ -25,6 +25,14 @@ export default function LoginPage() {
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
+    function onStorage(e: StorageEvent) {
+      if (e.key !== "lexicon-theme") return;
+      const nextDark = e.newValue !== "light";
+      setIsDark(nextDark);
+      document.documentElement.classList.toggle("dark", nextDark);
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   function toggleTheme() {
@@ -190,7 +198,7 @@ export default function LoginPage() {
             type="button"
             onClick={handleDemoLogin}
             disabled={loading || demoLoading}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] hover:border-amber-500/50 hover:bg-amber-500/10 active:scale-[0.98] transition-all disabled:opacity-50"
+            className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-300/90 dark:border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2.5 text-xs font-semibold text-[var(--text)] hover:border-amber-500/60 hover:bg-amber-500/10 active:scale-[0.98] transition-all disabled:opacity-50"
           >
             {demoLoading ? (
               <Loader2 className="h-4 w-4 animate-spin text-amber-500" />

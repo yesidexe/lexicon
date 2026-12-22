@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import { and, desc, eq, gt, gte, isNull, lte, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { reviewLogs, vocabEntries, vocabSenses } from "@/db/schema";
+import { getStudySettings } from "@/db/settings";
 import {
   NO_STORE_HEADERS,
   requireAuthorizedDb,
   withApiHandler,
 } from "@/lib/api-guard";
+import { isDemoSession } from "@/lib/auth-edge";
+import { buildDemoStats } from "@/lib/demo-data";
 import {
   computeStreaksFromDayKeys,
   getBogotaDayStart,
@@ -19,11 +22,27 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   return withApiHandler("stats GET", async () => {
-    const { errorResponse } = await requireAuthorizedDb();
+    const { session, errorResponse } = await requireAuthorizedDb();
     if (errorResponse) return errorResponse;
 
     const db = await getDb();
     const now = new Date();
+
+    if (isDemoSession(session)) {
+      const [entries, senses] = await Promise.all([
+        db
+          .select()
+          .from(vocabEntries)
+          .where(isNull(vocabEntries.archivedAt)),
+        db
+          .select()
+          .from(vocabSenses)
+          .where(isNull(vocabSenses.archivedAt)),
+      ]);
+      return NextResponse.json(buildDemoStats(entries, senses, now), {
+        headers: NO_STORE_HEADERS,
+      });
+    }
     const todayKey = toBogotaDateKey(now);
     const tomorrowStart = new Date(
       getBogotaDayStart(now).getTime() + 86_400_000
@@ -33,13 +52,16 @@ export async function GET() {
     const dueKeySql = sql<string>`TO_CHAR(${vocabSenses.due} AT TIME ZONE 'America/Bogota', 'YYYY-MM-DD')`;
 
     const [
+      settings,
       entryAggRows,
       senseAggRows,
       dailyRows,
       overallRows,
       forecastRows,
       leeches,
+      posRows,
     ] = await Promise.all([
+      getStudySettings(),
       db
         .select({
           totalEntries: sql<number>`COUNT(*)::int`,
@@ -54,6 +76,11 @@ export async function GET() {
           youngCount: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} = 2 AND ${vocabSenses.scheduledDays} < 21)::int`,
           matureCount: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} = 2 AND ${vocabSenses.scheduledDays} >= 21)::int`,
           dueNow: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} <> 0 AND ${vocabSenses.due} <= ${now})::int`,
+          ivLt7: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} > 0 AND ${vocabSenses.scheduledDays} < 7)::int`,
+          iv7to21: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} > 0 AND ${vocabSenses.scheduledDays} >= 7 AND ${vocabSenses.scheduledDays} < 21)::int`,
+          iv21to90: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} > 0 AND ${vocabSenses.scheduledDays} >= 21 AND ${vocabSenses.scheduledDays} < 90)::int`,
+          iv90to365: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} > 0 AND ${vocabSenses.scheduledDays} >= 90 AND ${vocabSenses.scheduledDays} < 365)::int`,
+          ivGt365: sql<number>`COUNT(*) FILTER (WHERE ${vocabSenses.suspended} = false AND ${vocabSenses.fsrsState} > 0 AND ${vocabSenses.scheduledDays} >= 365)::int`,
         })
         .from(vocabSenses)
         .innerJoin(vocabEntries, eq(vocabSenses.entrySlug, vocabEntries.slug))
@@ -128,6 +155,17 @@ export async function GET() {
         )
         .orderBy(desc(vocabSenses.lapses), desc(vocabSenses.reps))
         .limit(10),
+      db
+        .select({
+          pos: vocabEntries.pos,
+          totalReviews: sql<number>`COUNT(*)::int`,
+          passedReviews: sql<number>`COUNT(*) FILTER (WHERE ${reviewLogs.rating} >= 2)::int`,
+        })
+        .from(reviewLogs)
+        .innerJoin(vocabSenses, eq(reviewLogs.senseId, vocabSenses.id))
+        .innerJoin(vocabEntries, eq(vocabSenses.entrySlug, vocabEntries.slug))
+        .groupBy(vocabEntries.pos)
+        .orderBy(desc(sql`COUNT(*)`)),
     ]);
 
     const entryAgg = entryAggRows[0];
@@ -221,6 +259,23 @@ export async function GET() {
         ? Math.round(overall.durationSumMs / overall.durationCount)
         : null;
 
+    const targetRetention = Math.round(settings.requestRetention * 100);
+    const intervalDistribution = [
+      { bucket: "<7d", count: senseAgg?.ivLt7 ?? 0 },
+      { bucket: "7-21d", count: senseAgg?.iv7to21 ?? 0 },
+      { bucket: "21-90d", count: senseAgg?.iv21to90 ?? 0 },
+      { bucket: "90-365d", count: senseAgg?.iv90to365 ?? 0 },
+      { bucket: ">1a", count: senseAgg?.ivGt365 ?? 0 },
+    ];
+    const posBreakdown = posRows.map((row) => ({
+      pos: row.pos,
+      totalReviews: row.totalReviews,
+      retentionRate:
+        row.totalReviews > 0
+          ? Math.round((row.passedReviews / row.totalReviews) * 100)
+          : 0,
+    }));
+
     return NextResponse.json(
       {
         todayKey,
@@ -231,6 +286,7 @@ export async function GET() {
         reviewedToday,
         reviewedLast7Days,
         totalReviews,
+        targetRetention,
         retentionRate,
         trueRetentionRate,
         learningRetentionRate,
@@ -246,6 +302,8 @@ export async function GET() {
           matureCount,
         },
         ratingBreakdown: { again, hard, good, easy },
+        intervalDistribution,
+        posBreakdown,
         heatmap,
         dailyBreakdown14d,
         forecast: {

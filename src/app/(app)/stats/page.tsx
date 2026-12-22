@@ -9,11 +9,13 @@ import {
   CheckCircle2,
   Clock,
   Flame,
-  Loader2,
+  Layers,
   RefreshCw,
+  Tag,
   Target,
 } from "lucide-react";
 import { RichText } from "@/components/RichText";
+import { StatsDashboardSkeleton } from "@/components/ui/Skeleton";
 import { apiFetchJson } from "@/lib/api-client";
 import { getWeekdayMondayFirst, shiftDateKey } from "@/lib/dates";
 
@@ -33,6 +35,7 @@ interface StatsData {
   reviewedToday: number;
   reviewedLast7Days: number;
   totalReviews: number;
+  targetRetention?: number;
   retentionRate: number | null;
   trueRetentionRate: number | null;
   learningRetentionRate: number | null;
@@ -53,6 +56,15 @@ interface StatsData {
     good: number;
     easy: number;
   };
+  intervalDistribution?: {
+    bucket: string;
+    count: number;
+  }[];
+  posBreakdown?: {
+    pos: string;
+    totalReviews: number;
+    retentionRate: number;
+  }[];
   heatmap: HeatmapDay[];
   dailyBreakdown14d: HeatmapDay[];
   forecast: {
@@ -189,12 +201,7 @@ export default function StatsPage() {
   }, [stats]);
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center py-24 gap-2 text-sm text-[var(--text-muted)]">
-        <Loader2 className="h-5 w-5 animate-spin text-amber-500" />
-        Calculando métricas...
-      </div>
-    );
+    return <StatsDashboardSkeleton />;
   }
 
   if (error || !stats) {
@@ -229,6 +236,36 @@ export default function StatsPage() {
     1,
     ...stats.dailyBreakdown14d.map((d) => d.count)
   );
+  const targetRetention = stats.targetRetention ?? 90;
+  const effectiveRetention = stats.trueRetentionRate ?? stats.retentionRate;
+  const retentionStatus =
+    effectiveRetention === null
+      ? {
+          text: `Objetivo FSRS: ${targetRetention}%`,
+          cls: "text-[var(--text-muted)]",
+        }
+      : Math.abs(effectiveRetention - targetRetention) <= 3
+        ? {
+            text: `En rango del objetivo (${targetRetention}%)`,
+            cls: "text-emerald-700 dark:text-emerald-300",
+          }
+        : effectiveRetention > targetRetention + 3
+          ? {
+              text: `Sobre tu objetivo (${targetRetention}%) · puedes bajarlo para menos carga`,
+              cls: "text-sky-700 dark:text-sky-300",
+            }
+          : {
+              text: `Bajo tu objetivo (${targetRetention}%) · refuerza tarjetas difíciles`,
+              cls: "text-amber-700 dark:text-amber-300",
+            };
+
+  const intervalBuckets = stats.intervalDistribution ?? [];
+  const totalIntervalCards = intervalBuckets.reduce((acc, b) => acc + b.count, 0);
+  const maxIntervalBucket = Math.max(
+    1,
+    ...intervalBuckets.map((b) => b.count)
+  );
+  const posBreakdown = stats.posBreakdown ?? [];
 
   return (
     <div className="space-y-6 animate-reveal">
@@ -255,7 +292,7 @@ export default function StatsPage() {
         </span>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 tabular-nums">
         <div className="card-elevated rounded-2xl p-4 sm:p-5 space-y-1">
           <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
             <span>Repasos hoy</span>
@@ -285,19 +322,24 @@ export default function StatsPage() {
             <span>Retención real</span>
             <Target className="h-4 w-4 text-sky-600 dark:text-sky-400" />
           </div>
-          <p className="text-2xl font-bold tracking-tight">
-            {stats.trueRetentionRate !== null
-              ? `${stats.trueRetentionRate}%`
-              : stats.retentionRate !== null
-                ? `${stats.retentionRate}%`
-                : "—"}
+          <div className="flex items-baseline gap-2">
+            <p className="text-2xl font-bold tracking-tight">
+              {effectiveRetention !== null ? `${effectiveRetention}%` : "—"}
+            </p>
+            <span className="text-[11px] font-medium text-[var(--text-muted)]">
+              meta {targetRetention}%
+            </span>
+          </div>
+          <p className={`text-[11px] leading-snug ${retentionStatus.cls}`}>
+            {retentionStatus.text}
           </p>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            {stats.trueRetentionRate !== null &&
-            stats.learningRetentionRate !== null
-              ? `Aprendizaje: ${stats.learningRetentionRate}% · Global: ${stats.retentionRate}%`
-              : "Aciertos sobre tarjetas de repaso"}
-          </p>
+          {stats.trueRetentionRate !== null &&
+            stats.learningRetentionRate !== null && (
+              <p className="text-[10px] text-[var(--text-muted)]">
+                Aprendizaje: {stats.learningRetentionRate}% · Global:{" "}
+                {stats.retentionRate}%
+              </p>
+            )}
         </div>
 
         <div className="card-elevated rounded-2xl p-4 sm:p-5 space-y-1">
@@ -346,7 +388,7 @@ export default function StatsPage() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
             <span>
@@ -538,6 +580,108 @@ export default function StatsPage() {
         </div>
       </div>
 
+      {/* Distribución de intervalos + Retención por categoría (POS) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 tabular-nums">
+        <div className="card-elevated rounded-2xl p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold flex items-center gap-2">
+              <Layers className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              Distribución de intervalos
+            </h2>
+            <span className="text-[11px] text-[var(--text-muted)]">
+              {totalIntervalCards} iniciadas
+            </span>
+          </div>
+          {totalIntervalCards === 0 ? (
+            <p className="text-xs text-[var(--text-muted)] py-3">
+              Aún no hay tarjetas iniciadas con intervalo programado.
+            </p>
+          ) : (
+            <div className="space-y-2.5 pt-1">
+              {intervalBuckets.map((b) => {
+                const widthPct =
+                  b.count > 0
+                    ? Math.max(4, Math.round((b.count / maxIntervalBucket) * 100))
+                    : 0;
+                const sharePct = Math.round((b.count / totalIntervalCards) * 100);
+                return (
+                  <div key={b.bucket} className="space-y-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono font-medium text-[var(--text)]">
+                        {b.bucket}
+                      </span>
+                      <span className="text-[var(--text-muted)]">
+                        <strong className="text-[var(--text)]">{b.count}</strong>{" "}
+                        ({sharePct}%)
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-[var(--surface-muted)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-emerald-500/80 transition-all duration-500"
+                        style={{ width: `${widthPct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="card-elevated rounded-2xl p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold flex items-center gap-2">
+              <Tag className="h-4 w-4 text-amber-600 dark:text-amber-400" />
+              Retención por categoría (POS)
+            </h2>
+            <span className="text-[11px] text-[var(--text-muted)]">
+              Meta {targetRetention}%
+            </span>
+          </div>
+          {posBreakdown.length === 0 ? (
+            <p className="text-xs text-[var(--text-muted)] py-3">
+              Cuando registres repasos verás aquí tu retención por tipo de palabra.
+            </p>
+          ) : (
+            <div className="space-y-2.5 pt-1 max-h-56 overflow-y-auto pr-1">
+              {posBreakdown.map((item) => {
+                const barCls =
+                  item.retentionRate >= targetRetention - 3
+                    ? "bg-emerald-500"
+                    : item.retentionRate >= 75
+                      ? "bg-amber-400"
+                      : "bg-rose-500";
+                return (
+                  <div key={item.pos} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-xs">
+                      <Link
+                        href={`/review?pos=${encodeURIComponent(item.pos)}`}
+                        className="font-medium text-[var(--text)] hover:text-amber-600 dark:hover:text-amber-400 transition-colors truncate"
+                        title={`Estudiar tarjetas de categoría ${item.pos}`}
+                      >
+                        {item.pos}
+                      </Link>
+                      <span className="text-[var(--text-muted)] shrink-0">
+                        <strong className="text-[var(--text)]">
+                          {item.retentionRate}%
+                        </strong>{" "}
+                        · {item.totalReviews} rep.
+                      </span>
+                    </div>
+                    <div className="h-2 w-full rounded-full bg-[var(--surface-muted)] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${barCls}`}
+                        style={{ width: `${Math.max(4, item.retentionRate)}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+
       <div className="card-elevated rounded-2xl p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-semibold">
@@ -631,9 +775,19 @@ export default function StatsPage() {
       </div>
 
       <div className="card-elevated rounded-2xl p-5 space-y-3">
-        <h2 className="text-sm font-semibold">
-          Oraciones que más se te resisten
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold">
+            Oraciones que más se te resisten
+          </h2>
+          {stats.leeches.length > 0 && (
+            <Link
+              href="/review?mastery=leeches"
+              className="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline"
+            >
+              Reforzar todas →
+            </Link>
+          )}
+        </div>
         {stats.leeches.length === 0 ? (
           <p className="text-xs text-[var(--text-muted)]">
             Todavía no hay palabras con olvidos registrados. Cuando empieces a

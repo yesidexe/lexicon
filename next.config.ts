@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/((?!_next/static|_next/image|audio|favicon.ico).*)",
+        source: "/((?!_next/static|_next/image|audio|favicon.ico|icon.svg).*)",
         headers: [
           {
             key: "Cache-Control",

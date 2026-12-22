@@ -5,16 +5,20 @@ import {
   requireAuthorizedDb,
   withApiHandler,
 } from "@/lib/api-guard";
+import { isDemoSession } from "@/lib/auth-edge";
+import { DEFAULT_STUDY_SETTINGS } from "@/lib/study-settings";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   return withApiHandler("settings GET", async () => {
-    const { errorResponse } = await requireAuthorizedDb();
+    const { session, errorResponse } = await requireAuthorizedDb();
     if (errorResponse) return errorResponse;
 
-    const settings = await getStudySettings();
+    const settings = isDemoSession(session)
+      ? DEFAULT_STUDY_SETTINGS
+      : await getStudySettings();
     return NextResponse.json(settings, { headers: NO_STORE_HEADERS });
   });
 }

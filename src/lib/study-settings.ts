@@ -2,6 +2,7 @@ import type { StepUnit } from "ts-fsrs";
 
 export type StepPresetId = "anki_default" | "spaced_5m" | "calm_10m" | "slow_15m";
 export type SessionMode = "varied" | "standard";
+export type RatingButtonsMode = 4 | 2;
 
 export interface StudySettings {
   dailyNewLimit: number;
@@ -12,6 +13,7 @@ export interface StudySettings {
   againGapCards: number;
   learningCooldownMinutes: number;
   enablePhraseSelection: boolean;
+  ratingButtons: RatingButtonsMode;
 }
 
 export const DEFAULT_STUDY_SETTINGS: StudySettings = {
@@ -23,6 +25,7 @@ export const DEFAULT_STUDY_SETTINGS: StudySettings = {
   againGapCards: 4,
   learningCooldownMinutes: 240,
   enablePhraseSelection: false,
+  ratingButtons: 4,
 };
 
 export const STEP_PRESETS: Record<
@@ -106,6 +109,14 @@ export function sanitizeStudySettings(
       ? input.enablePhraseSelection
       : DEFAULT_STUDY_SETTINGS.enablePhraseSelection;
 
+  const ratingButtonsRaw = Number(input?.ratingButtons);
+  const ratingButtons: RatingButtonsMode =
+    ratingButtonsRaw === 2
+      ? 2
+      : ratingButtonsRaw === 4
+        ? 4
+        : DEFAULT_STUDY_SETTINGS.ratingButtons;
+
   return {
     dailyNewLimit,
     requestRetention,
@@ -115,5 +126,6 @@ export function sanitizeStudySettings(
     againGapCards,
     learningCooldownMinutes,
     enablePhraseSelection,
+    ratingButtons,
   };
 }

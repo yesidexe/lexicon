@@ -6,18 +6,30 @@ import {
   Rating,
   State,
   type Card,
+  type FSRS,
   type Grade,
 } from "ts-fsrs";
 import type { VocabSenseRow } from "@/db/schema";
 import {
   DEFAULT_STUDY_SETTINGS,
   STEP_PRESETS,
+  type StepPresetId,
   type StudySettings,
 } from "@/lib/study-settings";
 
-function createScheduler(settings: StudySettings = DEFAULT_STUDY_SETTINGS) {
-  const preset = STEP_PRESETS[settings.stepPreset] ?? STEP_PRESETS.anki_default;
-  return fsrs(
+const schedulerCache = new Map<string, FSRS>();
+
+export function getFsrsScheduler(
+  settings: StudySettings = DEFAULT_STUDY_SETTINGS
+): FSRS {
+  const presetKey: StepPresetId =
+    settings.stepPreset in STEP_PRESETS ? settings.stepPreset : "anki_default";
+  const cacheKey = `${settings.requestRetention}|${presetKey}`;
+  const cached = schedulerCache.get(cacheKey);
+  if (cached) return cached;
+
+  const preset = STEP_PRESETS[presetKey];
+  const instance = fsrs(
     generatorParameters({
       enable_fuzz: false,
       enable_short_term: true,
@@ -27,6 +39,8 @@ function createScheduler(settings: StudySettings = DEFAULT_STUDY_SETTINGS) {
       relearning_steps: preset.relearningSteps,
     })
   );
+  schedulerCache.set(cacheKey, instance);
+  return instance;
 }
 
 export function getSenseRetrievability(
@@ -34,8 +48,11 @@ export function getSenseRetrievability(
   now = new Date(),
   settings: StudySettings = DEFAULT_STUDY_SETTINGS
 ): number {
-  const scheduler = createScheduler(settings);
+  const scheduler = getFsrsScheduler(settings);
   const card = rowToFsrsCard(row);
+  if (!card.last_review || !Number.isFinite(card.stability) || card.stability <= 0) {
+    return 0;
+  }
   return scheduler.get_retrievability(card, now, false);
 }
 
@@ -96,7 +113,7 @@ export function previewSenseRatings(
   now = new Date(),
   settings: StudySettings = DEFAULT_STUDY_SETTINGS
 ): IntervalPreview[] {
-  const scheduler = createScheduler(settings);
+  const scheduler = getFsrsScheduler(settings);
   const card = rowToFsrsCard(row);
   const outcomes = scheduler.repeat(card, now);
 
@@ -118,7 +135,7 @@ export function scheduleSenseReview(
   now = new Date(),
   settings: StudySettings = DEFAULT_STUDY_SETTINGS
 ) {
-  const scheduler = createScheduler(settings);
+  const scheduler = getFsrsScheduler(settings);
   const card = rowToFsrsCard(row);
   const outcomes = scheduler.repeat(card, now);
   const grade = ratingValue as Grade;

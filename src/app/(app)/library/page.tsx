@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Archive,
   ArchiveRestore,
@@ -22,8 +23,11 @@ import {
 } from "lucide-react";
 import { RichText } from "@/components/RichText";
 import { ModalPortal } from "@/components/ModalPortal";
+import { LibraryGridSkeleton } from "@/components/ui/Skeleton";
 import { WordLookupModal } from "@/components/WordLookupModal";
 import { apiFetchJson } from "@/lib/api-client";
+import { applySenseSuspensionPatch } from "@/lib/library-utils";
+import { useDialogFocus } from "@/lib/use-dialog-focus";
 import {
   buildYouGlishUrl,
   checkSentenceAudioExists,
@@ -119,7 +123,10 @@ function formatDueShort(iso: string): string {
 
 const PAGE_SIZE = 24;
 
-export default function LibraryPage() {
+function LibraryContent() {
+  const searchParams = useSearchParams();
+  const initialSlugParam = searchParams.get("slug")?.trim() ?? "";
+
   const [entries, setEntries] = useState<EntryItem[]>([]);
   const [tags, setTags] = useState<{ name: string; count: number }[]>([]);
   const [posList, setPosList] = useState<{ name: string; count: number }[]>([]);
@@ -158,6 +165,26 @@ export default function LibraryPage() {
   const [copiedDeleteList, setCopiedDeleteList] = useState(false);
   const [fallbackDeleteMarkdown, setFallbackDeleteMarkdown] = useState<string | null>(null);
   const [enablePhraseSelection, setEnablePhraseSelection] = useState(false);
+  const detailDialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogFocus(detailDialogRef, Boolean(activeEntry && !lookupCapture));
+
+  useEffect(() => {
+    if (!initialSlugParam) return;
+    let cancelled = false;
+    apiFetchJson<{ entries?: EntryItem[] }>(
+      `/api/library?slug=${encodeURIComponent(initialSlugParam)}&limit=1`
+    )
+      .then((json) => {
+        if (!cancelled && json.entries?.[0]) {
+          setActiveEntry(json.entries[0]);
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [initialSlugParam]);
 
   useEffect(() => {
     if (!activeEntry) return;
@@ -187,12 +214,8 @@ export default function LibraryPage() {
     };
   }, [activeEntry]);
 
-  const fetchPage = useCallback(
-    async (targetPage: number, append: boolean, signal?: AbortSignal) => {
-      if (append) setLoadingMore(true);
-      else setLoading(true);
-      setError(null);
-
+  const buildLibraryParams = useCallback(
+    (targetPage: number) => {
       const params = new URLSearchParams();
       params.set("page", String(targetPage));
       params.set("limit", String(PAGE_SIZE));
@@ -201,6 +224,18 @@ export default function LibraryPage() {
       if (selectedTags.length > 0) params.set("tag", selectedTags.join(","));
       if (selectedPos) params.set("pos", selectedPos);
       if (mastery !== "all") params.set("mastery", mastery);
+      return params;
+    },
+    [mastery, search, selectedPos, selectedTags, sortMode]
+  );
+
+  const fetchPage = useCallback(
+    async (targetPage: number, append: boolean, signal?: AbortSignal) => {
+      if (append) setLoadingMore(true);
+      else setLoading(true);
+      setError(null);
+
+      const params = buildLibraryParams(targetPage);
 
       try {
         const json = await apiFetchJson<{
@@ -247,8 +282,60 @@ export default function LibraryPage() {
         setLoadingMore(false);
       }
     },
-    [mastery, search, selectedPos, selectedTags, sortMode]
+    [buildLibraryParams]
   );
+
+  const refreshLoadedPages = useCallback(async () => {
+    const pagesToFetch = Array.from({ length: Math.max(1, page) }, (_, i) => i + 1);
+    const responses = await Promise.all(
+      pagesToFetch.map((p) =>
+        apiFetchJson<{
+          entries?: EntryItem[];
+          tags?: { name: string; count: number }[];
+          posList?: { name: string; count: number }[];
+          totalEntries?: number;
+          totalSenses?: number;
+          totalFiltered?: number;
+          suspendedEntriesCount?: number;
+          deleteCandidatesCount?: number;
+          enablePhraseSelection?: boolean;
+          hasMore?: boolean;
+        }>(`/api/library?${buildLibraryParams(p).toString()}`)
+      )
+    );
+
+    const seen = new Set<string>();
+    const combined: EntryItem[] = [];
+    for (const res of responses) {
+      for (const entry of res.entries ?? []) {
+        if (!seen.has(entry.slug)) {
+          seen.add(entry.slug);
+          combined.push(entry);
+        }
+      }
+    }
+
+    const last = responses[responses.length - 1];
+    const effectivePage = Math.max(1, Math.ceil(combined.length / PAGE_SIZE));
+    setEntries(combined);
+    setTags(last?.tags ?? []);
+    setPosList(last?.posList ?? []);
+    setEnablePhraseSelection(Boolean(last?.enablePhraseSelection));
+    setTotals({
+      entries: last?.totalEntries ?? 0,
+      senses: last?.totalSenses ?? 0,
+      filtered: last?.totalFiltered ?? 0,
+      suspendedEntries: last?.suspendedEntriesCount ?? 0,
+      deleteCandidates: last?.deleteCandidatesCount ?? 0,
+    });
+    setHasMore(Boolean(last?.hasMore));
+    setPage(effectivePage);
+    setActiveEntry((prev) => {
+      if (!prev) return null;
+      const updated = combined.find((e) => e.slug === prev.slug);
+      return updated ?? prev;
+    });
+  }, [buildLibraryParams, page]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -267,6 +354,20 @@ export default function LibraryPage() {
     (selectedPos ? 1 : 0) +
     (mastery !== "all" ? 1 : 0) +
     (search.trim() ? 1 : 0);
+
+  const studyableMastery =
+    mastery === "new" || mastery === "learning" || mastery === "mature"
+      ? mastery
+      : null;
+  const canStudyFiltered =
+    selectedTags.length > 0 || Boolean(selectedPos) || Boolean(studyableMastery);
+  const studyFilterHref = (() => {
+    const params = new URLSearchParams();
+    if (selectedTags.length > 0) params.set("tag", selectedTags.join(","));
+    if (selectedPos) params.set("pos", selectedPos);
+    if (studyableMastery) params.set("mastery", studyableMastery);
+    return `/review?${params.toString()}`;
+  })();
 
   function resetFilters() {
     setSearch("");
@@ -296,12 +397,15 @@ export default function LibraryPage() {
         }),
       });
       setConfirmSuspendTarget(null);
+      setActiveEntry((prev) =>
+        prev ? applySenseSuspensionPatch(prev, senseIds, suspended, reason) : null
+      );
       setActionFeedback(
         suspended
           ? "Ocultada de tus repasos diarios (puedes restaurarla cuando quieras)."
           : "Restaurada a tus repasos diarios."
       );
-      await fetchPage(1, false);
+      await refreshLoadedPages();
     } catch (err) {
       setActionFeedback(
         err instanceof Error ? err.message : "No se pudo actualizar el estado."
@@ -324,12 +428,18 @@ export default function LibraryPage() {
           deleteCandidate: !entry.deleteCandidate,
         }),
       });
+      const nextDeleteCandidate = !entry.deleteCandidate;
+      setActiveEntry((prev) =>
+        prev && prev.slug === entry.slug
+          ? { ...prev, deleteCandidate: nextDeleteCandidate }
+          : prev
+      );
       setActionFeedback(
-        !entry.deleteCandidate
+        nextDeleteCandidate
           ? "Marcada como candidata a borrado definitivo (para limpiar luego en Git/MP3)."
           : "Quitada de candidatas a borrado."
       );
-      await fetchPage(1, false);
+      await refreshLoadedPages();
     } catch (err) {
       setActionFeedback(
         err instanceof Error ? err.message : "No se pudo actualizar la marca."
@@ -370,12 +480,12 @@ export default function LibraryPage() {
             <BookOpen className="h-6 w-6 text-amber-600 dark:text-amber-400" />
             Biblioteca
           </h1>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-sm text-[var(--text-muted)] tabular-nums">
             {totals.entries} palabras · {totals.senses} oraciones reales
           </p>
         </div>
 
-        <span className="text-xs font-medium text-[var(--text-muted)]">
+        <span className="text-xs font-medium text-[var(--text-muted)] tabular-nums">
           Mostrando <strong>{entries.length}</strong> de{" "}
           <strong>{totals.filtered}</strong> resultados
         </span>
@@ -464,15 +574,26 @@ export default function LibraryPage() {
             )}
           </button>
 
-          {activeFiltersCount > 0 && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="text-xs font-medium text-amber-700 dark:text-amber-300 hover:underline"
-            >
-              Limpiar filtros ({activeFiltersCount})
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {canStudyFiltered && totals.filtered > 0 && (
+              <Link
+                href={studyFilterHref}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1 text-xs font-semibold text-slate-950 hover:bg-amber-400 active:scale-[0.98] transition-all"
+              >
+                <Play className="h-3 w-3" />
+                Estudiar este filtro
+              </Link>
+            )}
+            {activeFiltersCount > 0 && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="text-xs font-medium text-amber-700 dark:text-amber-300 hover:underline"
+              >
+                Limpiar filtros ({activeFiltersCount})
+              </button>
+            )}
+          </div>
         </div>
 
         {showTags && (
@@ -588,10 +709,7 @@ export default function LibraryPage() {
 
       {/* Results Grid */}
       {loading ? (
-        <div className="flex items-center justify-center py-16 gap-2 text-sm text-[var(--text-muted)]">
-          <Loader2 className="h-5 w-5 animate-spin text-amber-500" />
-          Cargando palabras...
-        </div>
+        <LibraryGridSkeleton />
       ) : error ? (
         <div className="card-elevated rounded-2xl p-8 text-center space-y-3">
           <p className="text-sm font-semibold text-rose-600 dark:text-rose-400">
@@ -710,6 +828,8 @@ export default function LibraryPage() {
             }}
           >
             <div
+              ref={detailDialogRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-label={`Detalle de ${activeEntry.term}`}
@@ -833,7 +953,7 @@ export default function LibraryPage() {
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     {activeEntry.deleteCandidate
-                      ? "Quitada de borrar"
+                      ? "Quitar de borrar"
                       : "Candidata a borrar"}
                   </button>
                 </div>
@@ -1033,5 +1153,19 @@ export default function LibraryPage() {
         onClose={() => setLookupCapture(null)}
       />
     </div>
+  );
+}
+
+export default function LibraryPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex items-center justify-center py-24 text-sm text-[var(--text-muted)]">
+          Cargando biblioteca...
+        </div>
+      }
+    >
+      <LibraryContent />
+    </Suspense>
   );
 }

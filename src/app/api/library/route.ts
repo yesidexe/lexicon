@@ -1,13 +1,20 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { asc, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { vocabEntries, vocabSenses, webInbox } from "@/db/schema";
+import { vocabEntries, vocabSenses } from "@/db/schema";
 import { getStudySettings } from "@/db/settings";
 import {
   NO_STORE_HEADERS,
   requireAuthorizedDb,
   withApiHandler,
 } from "@/lib/api-guard";
+import { isDemoSession } from "@/lib/auth-edge";
+import {
+  sanitizeEntryForDemo,
+  sanitizeSenseForDemo,
+} from "@/lib/demo-data";
+import { computeEntryMastery } from "@/lib/library-utils";
+import { DEFAULT_STUDY_SETTINGS } from "@/lib/study-settings";
 import { stripMarkdownBold } from "@/lib/text-tokens";
 
 export const runtime = "nodejs";
@@ -22,11 +29,37 @@ function normalizeSearchText(input: string): string {
 
 export async function GET(request: NextRequest) {
   return withApiHandler("library GET", async () => {
-    const { errorResponse } = await requireAuthorizedDb();
+    const { session, errorResponse } = await requireAuthorizedDb();
     if (errorResponse) return errorResponse;
+    const isDemo = isDemoSession(session);
 
     const db = await getDb();
     const { searchParams } = request.nextUrl;
+
+    if (searchParams.get("countsOnly") === "1") {
+      const [entryCountRows, senseCountRows] = await Promise.all([
+        db
+          .select({ count: sql<number>`COUNT(*)::int` })
+          .from(vocabEntries)
+          .where(isNull(vocabEntries.archivedAt)),
+        db
+          .select({ count: sql<number>`COUNT(*)::int` })
+          .from(vocabSenses)
+          .innerJoin(vocabEntries, eq(vocabSenses.entrySlug, vocabEntries.slug))
+          .where(
+            and(isNull(vocabSenses.archivedAt), isNull(vocabEntries.archivedAt))
+          ),
+      ]);
+      return NextResponse.json(
+        {
+          totalEntries: Number(entryCountRows[0]?.count ?? 0),
+          totalSenses: Number(senseCountRows[0]?.count ?? 0),
+        },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const slugFilter = (searchParams.get("slug") ?? "").trim().toLowerCase();
     const query = normalizeSearchText((searchParams.get("q") ?? "").trim());
     const rawTagParam = (searchParams.get("tag") ?? "").trim().toLowerCase();
     const selectedTags = rawTagParam
@@ -41,7 +74,7 @@ export async function GET(request: NextRequest) {
       Math.max(1, Number(searchParams.get("limit") ?? "24") || 24)
     );
 
-    const [entries, senses, pendingInbox, settings] = await Promise.all([
+    const [rawEntries, rawSenses, settings] = await Promise.all([
       db
         .select()
         .from(vocabEntries)
@@ -52,12 +85,16 @@ export async function GET(request: NextRequest) {
         .from(vocabSenses)
         .where(isNull(vocabSenses.archivedAt))
         .orderBy(asc(vocabSenses.orderIndex)),
-      db
-        .select({ id: webInbox.id })
-        .from(webInbox)
-        .where(eq(webInbox.status, "pending")),
-      getStudySettings(),
+      isDemo ? Promise.resolve(DEFAULT_STUDY_SETTINGS) : getStudySettings(),
     ]);
+
+    const demoNow = new Date();
+    const entries = isDemo
+      ? rawEntries.map((e) => sanitizeEntryForDemo(e))
+      : rawEntries;
+    const senses = isDemo
+      ? rawSenses.map((s) => sanitizeSenseForDemo(s, demoNow))
+      : rawSenses;
 
   const sensesBySlug = new Map<string, (typeof senses)[number][]>();
   const tagCounts = new Map<string, number>();
@@ -80,30 +117,17 @@ export async function GET(request: NextRequest) {
     .map((entry) => {
       const entrySenses = sensesBySlug.get(entry.slug) ?? [];
       const activeSenses = entrySenses.filter((s) => !s.suspended);
-      const suspendedSensesCount = entrySenses.length - activeSenses.length;
-      const matureCount = activeSenses.filter(
-        (s) => s.fsrsState === 2 && s.scheduledDays >= 21
-      ).length;
-      const learningCount = activeSenses.filter(
-        (s) =>
-          s.fsrsState === 1 ||
-          s.fsrsState === 3 ||
-          (s.fsrsState === 2 && s.scheduledDays < 21)
-      ).length;
+      const {
+        masteryStatus,
+        activeSensesCount,
+        suspendedSensesCount,
+        matureSensesCount,
+      } = computeEntryMastery(entrySenses);
       const totalLapses = activeSenses.reduce((acc, s) => acc + s.lapses, 0);
       const minSourceId =
         entry.sourceIds && entry.sourceIds.length > 0
           ? Math.min(...entry.sourceIds)
           : 999999;
-
-      let masteryStatus: "new" | "learning" | "mature" | "suspended" = "new";
-      if (entrySenses.length > 0 && activeSenses.length === 0) {
-        masteryStatus = "suspended";
-      } else if (activeSenses.length > 0 && matureCount === activeSenses.length) {
-        masteryStatus = "mature";
-      } else if (learningCount > 0 || matureCount > 0) {
-        masteryStatus = "learning";
-      }
 
       return {
         ...entry,
@@ -111,9 +135,9 @@ export async function GET(request: NextRequest) {
           ? new Date(entry.deleteRequestedAt).toISOString()
           : null,
         masteryStatus,
-        activeSensesCount: activeSenses.length,
+        activeSensesCount,
         suspendedSensesCount,
-        matureSensesCount: matureCount,
+        matureSensesCount,
         totalLapses,
         minSourceId,
         senses: entrySenses.map((s) => ({
@@ -136,6 +160,7 @@ export async function GET(request: NextRequest) {
 
   const filtered = enriched
     .filter((item) => {
+      if (slugFilter && item.slug.toLowerCase() !== slugFilter) return false;
       if (
         selectedTags.length > 0 &&
         !selectedTags.every((t) =>
@@ -206,7 +231,6 @@ export async function GET(request: NextRequest) {
       totalSenses: senses.length,
       suspendedEntriesCount,
       deleteCandidatesCount,
-      pendingInboxCount: pendingInbox.length,
       enablePhraseSelection: settings.enablePhraseSelection,
       tags,
       posList,

@@ -16,6 +16,7 @@
     "db:sync": "tsx scripts/sync-db.ts",
     "db:verify-neon": "tsx scripts/verify-neon-http.ts",
     "backup": "tsx scripts/backup-db.ts",
+    "restore": "tsx scripts/restore-db.ts",
     "xml:export": "python3 scripts/export_xml.py",
     "audio:generate": "uv run --with edge-tts python3 scripts/generate_audio.py"
   },

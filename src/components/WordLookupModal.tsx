@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BookmarkPlus,
   Check,
@@ -12,12 +12,13 @@ import {
 import { apiFetchJson } from "@/lib/api-client";
 import {
   buildYouGlishUrl,
-  checkTermAudioExists,
   playAudioUrlOnly,
   playHeadwordAudio,
+  resolveTermAudioUrl,
   stopActiveAudio,
 } from "@/lib/speech";
 import { stripMarkdownBold } from "@/lib/text-tokens";
+import { useDialogFocus } from "@/lib/use-dialog-focus";
 import { ModalPortal } from "./ModalPortal";
 import { RichText } from "./RichText";
 
@@ -61,8 +62,11 @@ export function WordLookupModal({
   >("idle");
   const [existingTerm, setExistingTerm] = useState<string | null>(null);
   const [saveStatusDetail, setSaveStatusDetail] = useState<string | null>(null);
-  const [hasLocalMp3, setHasLocalMp3] = useState(false);
+  const [localAudioUrl, setLocalAudioUrl] = useState<string | null>(null);
   const [audioFailed, setAudioFailed] = useState(false);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+
+  useDialogFocus(dialogRef, Boolean(word));
 
   const phraseMode = Boolean(isPhrase || (word && /\s/.test(word.trim())));
 
@@ -75,7 +79,7 @@ export function WordLookupModal({
     setSaveState("idle");
     setExistingTerm(null);
     setSaveStatusDetail(null);
-    setHasLocalMp3(false);
+    setLocalAudioUrl(null);
     setAudioFailed(false);
 
     if (phraseMode) {
@@ -91,8 +95,8 @@ export function WordLookupModal({
         if (cancelled) return;
         setData(json);
         if (json.localEntry?.slug) {
-          const exists = await checkTermAudioExists(json.localEntry.slug);
-          if (!cancelled) setHasLocalMp3(exists);
+          const resolvedUrl = await resolveTermAudioUrl(json.localEntry.slug);
+          if (!cancelled) setLocalAudioUrl(resolvedUrl);
         }
       })
       .catch(() => {
@@ -123,10 +127,6 @@ export function WordLookupModal({
 
   if (!word) return null;
 
-  const localAudioUrl =
-    data?.localEntry && hasLocalMp3
-      ? `/audio/terms/${encodeURIComponent(data.localEntry.slug)}.mp3`
-      : null;
   const playableAudioUrl = localAudioUrl ?? data?.external?.audioUrl;
 
   async function handlePlayWord() {
@@ -192,6 +192,8 @@ export function WordLookupModal({
         }}
       >
         <div
+          ref={dialogRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label={phraseMode ? `Guardar frase ${word}` : `Consultar palabra ${word}`}

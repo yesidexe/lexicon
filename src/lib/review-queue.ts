@@ -88,11 +88,14 @@ export function spreadConsecutiveEntries<
   return result;
 }
 
+export type ReviewMasteryFilter = "new" | "learning" | "mature" | "leeches";
+
 export interface QueueSenseShape {
   id: string;
   orderIndex: number;
   fsrsState: number;
   due: Date | string;
+  scheduledDays?: number;
   lapses?: number;
   suspended?: boolean;
 }
@@ -101,6 +104,9 @@ export interface SelectQueueOptions<T> {
   now: Date;
   filterSlug: string | null;
   filterSenseId?: string | null;
+  filterTags?: string[];
+  filterPos?: string | null;
+  filterMastery?: ReviewMasteryFilter | null;
   cramMode: boolean;
   practiceMode: boolean;
   newAllowance: number;
@@ -129,13 +135,23 @@ export interface SelectQueueResult<T> {
  */
 export function selectReviewQueue<
   T extends {
-    entry: { slug: string; tags?: string[] };
+    entry: { slug: string; pos?: string; tags?: string[] };
     sense: QueueSenseShape;
   },
 >(rows: T[], opts: SelectQueueOptions<T>): SelectQueueResult<T> {
   const nowMs = opts.now.getTime();
   const mode = opts.sessionMode ?? "varied";
-  const isVaried = mode === "varied" && !opts.filterSlug && !opts.cramMode;
+  const isVaried =
+    mode === "varied" && !opts.filterSlug && !opts.filterSenseId && !opts.cramMode;
+  const normalizedTags = (opts.filterTags ?? [])
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
+  const normalizedPos = opts.filterPos?.trim().toLowerCase() || null;
+  const masteryFilter = opts.filterMastery ?? null;
+  const bypassDueForFilter =
+    Boolean(opts.filterSlug) ||
+    Boolean(opts.filterSenseId) ||
+    masteryFilter === "leeches";
 
   const learningDueNow: T[] = [];
   const learningAhead: T[] = [];
@@ -148,8 +164,37 @@ export function selectReviewQueue<
 
   for (const row of rows) {
     if (opts.filterSlug && row.entry.slug !== opts.filterSlug) continue;
+    if (normalizedPos && (row.entry.pos ?? "").toLowerCase() !== normalizedPos) {
+      continue;
+    }
+    if (normalizedTags.length > 0) {
+      const entryTags = (row.entry.tags ?? []).map((t) => t.toLowerCase());
+      if (!normalizedTags.every((t) => entryTags.includes(t))) continue;
+    }
     const s = row.sense;
     if (opts.filterSenseId && s.id !== opts.filterSenseId) continue;
+    if (masteryFilter) {
+      const scheduledDays = s.scheduledDays ?? 0;
+      const lapses = s.lapses ?? 0;
+      if (masteryFilter === "new" && s.fsrsState !== 0) continue;
+      if (
+        masteryFilter === "learning" &&
+        !(
+          s.fsrsState === 1 ||
+          s.fsrsState === 3 ||
+          (s.fsrsState === 2 && scheduledDays < 21)
+        )
+      ) {
+        continue;
+      }
+      if (
+        masteryFilter === "mature" &&
+        !(s.fsrsState === 2 && scheduledDays >= 21)
+      ) {
+        continue;
+      }
+      if (masteryFilter === "leeches" && lapses <= 0) continue;
+    }
 
     if (opts.excludeSenseIds?.has(s.id)) continue;
 
@@ -177,14 +222,14 @@ export function selectReviewQueue<
       if (isVaried && opts.cooldownBlockedIds?.has(s.id)) {
         continue;
       }
-      if (isDue || opts.cramMode || opts.filterSlug) {
+      if (isDue || opts.cramMode || bypassDueForFilter) {
         dueLearningCount += 1;
         learningDueNow.push(row);
       } else if (isLearnAhead) {
         learningAhead.push(row);
       }
     } else if (s.fsrsState === 2) {
-      if (isDue || opts.cramMode || opts.filterSlug) {
+      if (isDue || opts.cramMode || bypassDueForFilter) {
         dueReviewCount += 1;
         reviewQueue.push(row);
       }

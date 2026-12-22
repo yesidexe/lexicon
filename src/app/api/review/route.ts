@@ -13,8 +13,12 @@ import {
   type ReviewLogRow,
 } from "@/db/schema";
 import { getStudySettings } from "@/db/settings";
-import { type StudySettings } from "@/lib/study-settings";
+import { DEFAULT_STUDY_SETTINGS, type StudySettings } from "@/lib/study-settings";
 import { isDemoSession } from "@/lib/auth-edge";
+import {
+  sanitizeEntryForDemo,
+  sanitizeSenseForDemo,
+} from "@/lib/demo-data";
 import {
   clampIntParam,
   NO_STORE_HEADERS,
@@ -29,20 +33,54 @@ import {
   scheduleSenseReview,
   type RatingValue,
 } from "@/lib/fsrs";
-import { selectReviewQueue } from "@/lib/review-queue";
+import {
+  selectReviewQueue,
+  type ReviewMasteryFilter,
+} from "@/lib/review-queue";
+
+const VALID_REVIEW_MASTERY = new Set<ReviewMasteryFilter>([
+  "new",
+  "learning",
+  "mature",
+  "leeches",
+]);
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   return withApiHandler("review GET", async () => {
-    const { errorResponse } = await requireAuthorizedDb();
+    const { session, errorResponse } = await requireAuthorizedDb();
     if (errorResponse) return errorResponse;
+    const isDemo = isDemoSession(session);
 
     const db = await getDb();
     const { searchParams } = request.nextUrl;
     const filterSlug = searchParams.get("slug")?.trim().slice(0, 120) || null;
     const filterSenseId = searchParams.get("senseId")?.trim().slice(0, 120) || null;
+    const rawTagParam = (searchParams.get("tag") ?? "").trim().toLowerCase();
+    const filterTags = rawTagParam
+      ? rawTagParam
+          .split(",")
+          .map((t) => t.trim().slice(0, 40))
+          .filter(Boolean)
+          .slice(0, 10)
+      : [];
+    const filterPos =
+      searchParams.get("pos")?.trim().toLowerCase().slice(0, 60) || null;
+    const rawMastery = (searchParams.get("mastery") ?? "").trim().toLowerCase();
+    const filterMastery: ReviewMasteryFilter | null = VALID_REVIEW_MASTERY.has(
+      rawMastery as ReviewMasteryFilter
+    )
+      ? (rawMastery as ReviewMasteryFilter)
+      : null;
+    const hasScopedFilter = Boolean(
+      filterSlug ||
+        filterSenseId ||
+        filterTags.length > 0 ||
+        filterPos ||
+        filterMastery
+    );
     const cramMode = searchParams.get("cram") === "1";
     const practiceMode = searchParams.get("mode") === "practice";
     const swapRandom = searchParams.get("swap") === "1";
@@ -56,18 +94,29 @@ export async function GET(request: NextRequest) {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean)
-        .slice(0, 200)
+        .slice(0, 500)
     );
+    const queuedParam = searchParams.get("queued") ?? "";
+    const queuedSenseIds = new Set(
+      queuedParam
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .slice(0, 500)
+    );
+    for (const id of queuedSenseIds) {
+      excludeSenseIds.add(id);
+    }
     const queueLimit = clampIntParam(searchParams.get("limit"), 40, 1, 40);
     const extraNew = clampIntParam(searchParams.get("extraNew"), 0, 0, 100);
   const now = new Date();
   const dayStart = getBogotaDayStart(now);
-  const settings = await getStudySettings();
+  const settings = isDemo ? DEFAULT_STUDY_SETTINGS : await getStudySettings();
   const cooldownCutoff = new Date(
     now.getTime() - settings.learningCooldownMinutes * 60_000
   );
 
-  const [allRows, todayLogs, sessionLogs, cooldownLogs] = await Promise.all([
+  const [rawAllRows, todayLogs, sessionLogs, cooldownLogs] = await Promise.all([
     db
       .select({
         sense: vocabSenses,
@@ -77,36 +126,56 @@ export async function GET(request: NextRequest) {
       .innerJoin(vocabEntries, eq(vocabSenses.entrySlug, vocabEntries.slug))
       .where(and(isNull(vocabSenses.archivedAt), isNull(vocabEntries.archivedAt)))
       .orderBy(asc(vocabSenses.due), asc(vocabSenses.orderIndex)),
-    db
-      .select({
-        stateBefore: reviewLogs.stateBefore,
-      })
-      .from(reviewLogs)
-      .where(gte(reviewLogs.reviewedAt, dayStart)),
-    sessionId
-      ? db
+    isDemo
+      ? Promise.resolve([])
+      : db
+          .select({
+            stateBefore: reviewLogs.stateBefore,
+          })
+          .from(reviewLogs)
+          .where(gte(reviewLogs.reviewedAt, dayStart)),
+    isDemo || !sessionId
+      ? Promise.resolve([])
+      : db
           .select({
             senseId: reviewLogs.senseId,
             rating: reviewLogs.rating,
           })
           .from(reviewLogs)
-          .where(eq(reviewLogs.sessionId, sessionId))
-      : Promise.resolve([]),
-    db
-      .select({
-        senseId: reviewLogs.senseId,
-        rating: reviewLogs.rating,
-      })
-      .from(reviewLogs)
-      .where(gte(reviewLogs.reviewedAt, cooldownCutoff))
-      .orderBy(desc(reviewLogs.reviewedAt), desc(reviewLogs.id)),
+          .where(eq(reviewLogs.sessionId, sessionId)),
+    isDemo
+      ? Promise.resolve([])
+      : db
+          .select({
+            senseId: reviewLogs.senseId,
+            rating: reviewLogs.rating,
+          })
+          .from(reviewLogs)
+          .where(gte(reviewLogs.reviewedAt, cooldownCutoff))
+          .orderBy(desc(reviewLogs.reviewedAt), desc(reviewLogs.id)),
   ]);
+
+  const allRows = isDemo
+    ? rawAllRows.map(({ sense, entry }) => ({
+        sense: sanitizeSenseForDemo(sense, now),
+        entry: sanitizeEntryForDemo(entry),
+      }))
+    : rawAllRows;
 
   const reviewedToday = todayLogs.length;
   const newStartedToday = todayLogs.filter((l) => l.stateBefore === 0).length;
+  const queuedNewCount =
+    queuedSenseIds.size > 0
+      ? allRows.filter(
+          (row) =>
+            queuedSenseIds.has(row.sense.id) &&
+            !row.sense.suspended &&
+            row.sense.fsrsState === 0
+        ).length
+      : 0;
   const newAllowance = Math.max(
     0,
-    settings.dailyNewLimit + extraNew - newStartedToday
+    settings.dailyNewLimit + extraNew - newStartedToday - queuedNewCount
   );
 
   const againCountsInSession = new Map<string, number>();
@@ -157,6 +226,9 @@ export async function GET(request: NextRequest) {
     now,
     filterSlug,
     filterSenseId,
+    filterTags,
+    filterPos,
+    filterMastery,
     cramMode,
     practiceMode,
     newAllowance,
@@ -184,6 +256,7 @@ export async function GET(request: NextRequest) {
       pronunciationEs: entry.pronunciationEs,
       ipa: entry.ipa,
       tags: entry.tags,
+      deleteCandidate: entry.deleteCandidate,
     },
     ratings: previewSenseRatings(sense, now, settings),
   }));
@@ -229,16 +302,20 @@ export async function GET(request: NextRequest) {
         totalQueueRemaining: orderedQueue.length,
         filterSlug,
         filterSenseId,
+        filterTags,
+        filterPos,
+        filterMastery,
         sessionMode: settings.sessionMode,
         maxAgainPerSession: settings.maxAgainPerSession,
         againGapCards: settings.againGapCards,
         learningCooldownMinutes: settings.learningCooldownMinutes,
         enablePhraseSelection: settings.enablePhraseSelection,
+        ratingButtons: settings.ratingButtons,
         mode: practiceMode
           ? "practice"
           : cramMode
             ? "cram"
-            : filterSlug || filterSenseId
+            : hasScopedFilter
               ? "directed"
               : settings.sessionMode,
       },
@@ -338,10 +415,11 @@ export async function POST(request: NextRequest) {
   }
 
   const db = await getDb();
-  const settings = await getStudySettings();
+  const isDemo = isDemoSession(session);
+  const settings = isDemo ? DEFAULT_STUDY_SETTINGS : await getStudySettings();
 
   // Idempotencia ante reintentos o doble clic con mismo clientReviewId
-  if (clientReviewId) {
+  if (clientReviewId && !isDemo) {
     const existingLog = await db
       .select()
       .from(reviewLogs)
@@ -372,8 +450,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const row = existing[0];
-  if (row.archivedAt || row.suspended) {
+  const now = new Date();
+  const rawRow = existing[0];
+  if (rawRow.archivedAt || (!isDemo && rawRow.suspended)) {
     return NextResponse.json(
       {
         error:
@@ -382,7 +461,8 @@ export async function POST(request: NextRequest) {
       { status: 409, headers: NO_STORE_HEADERS }
     );
   }
-  const now = new Date();
+
+  const row = isDemo ? sanitizeSenseForDemo(rawRow, now) : rawRow;
   const previousState: PreviousSenseSnapshot = {
     fsrsState: row.fsrsState,
     due: new Date(row.due).toISOString(),

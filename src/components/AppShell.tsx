@@ -43,6 +43,14 @@ export function AppShell({ username, isDemo = false, children }: AppShellProps) 
 
   useEffect(() => {
     setIsDark(document.documentElement.classList.contains("dark"));
+    function onStorage(e: StorageEvent) {
+      if (e.key !== "lexicon-theme") return;
+      const nextDark = e.newValue !== "light";
+      setIsDark(nextDark);
+      document.documentElement.classList.toggle("dark", nextDark);
+    }
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useLayoutEffect(() => {
@@ -94,7 +102,10 @@ export function AppShell({ username, isDemo = false, children }: AppShellProps) 
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl">
+      <header
+        data-app-header
+        className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--surface)]/80 backdrop-blur-xl"
+      >
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-3 sm:px-4 gap-2 sm:gap-3">
           <Link
             href="/review"
@@ -204,12 +215,16 @@ export function AppShell({ username, isDemo = false, children }: AppShellProps) 
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3.5 sm:px-4 pt-5 pb-24 sm:py-9">
+      <main
+        data-app-main
+        className="mx-auto w-full max-w-5xl flex-1 px-3.5 sm:px-4 pt-5 pb-24 sm:py-9"
+      >
         {children}
       </main>
 
       {/* Mobile bottom tab navigation (44px+ touch targets with safe-area) */}
       <nav
+        data-app-mobile-nav
         aria-label="Navegación móvil"
         className="sm:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
       >

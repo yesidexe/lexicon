@@ -7,7 +7,9 @@ import {
   requireAuthorizedDb,
   withApiHandler,
 } from "@/lib/api-guard";
+import { isDemoSession } from "@/lib/auth-edge";
 import { getCachedCatalogRuntime } from "@/lib/catalog-cache";
+import { buildDemoInboxItems } from "@/lib/demo-data";
 import { cleanInboxDisplayText, normalizeInboxKey } from "@/lib/text-tokens";
 
 export const runtime = "nodejs";
@@ -20,10 +22,21 @@ const MAX_SOURCE_LEN = 120;
 
 export async function GET() {
   return withApiHandler("inbox GET", async () => {
-    const { errorResponse } = await requireAuthorizedDb();
+    const { session, errorResponse } = await requireAuthorizedDb();
     if (errorResponse) return errorResponse;
 
     const db = await getDb();
+    if (isDemoSession(session)) {
+      const runtimeCache = await getCachedCatalogRuntime(db);
+      return NextResponse.json(
+        {
+          demo: true,
+          items: buildDemoInboxItems(runtimeCache.matcher),
+        },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
+
     const [items, runtimeCache] = await Promise.all([
       db.select().from(webInbox).orderBy(desc(webInbox.createdAt)),
       getCachedCatalogRuntime(db),
@@ -202,7 +215,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     const id = Number(request.nextUrl.searchParams.get("id"));
-    if (!id || Number.isNaN(id)) {
+    if (!Number.isInteger(id) || id <= 0) {
       return NextResponse.json(
         { error: "id inválido" },
         { status: 400, headers: NO_STORE_HEADERS }

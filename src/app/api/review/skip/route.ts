@@ -65,6 +65,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (existing[0].archivedAt || existing[0].suspended) {
+      return NextResponse.json(
+        {
+          error:
+            "Esta tarjeta está archivada u oculta; restáurala desde Biblioteca para volver a estudiarla.",
+        },
+        { status: 409, headers: NO_STORE_HEADERS }
+      );
+    }
+
     if (existing[0].skipCount >= MAX_CONSECUTIVE_SKIPS) {
       return NextResponse.json(
         {

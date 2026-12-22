@@ -173,9 +173,36 @@ export interface SyncVocabularyResult {
   durationMs: number;
 }
 
+async function tryAcquireSyncLock(
+  db: AppDatabase,
+  lockOwner: string
+): Promise<boolean> {
+  const now = new Date();
+  const lockRows = await db
+    .insert(syncMeta)
+    .values({
+      key: "sync_lock",
+      value: lockOwner,
+      updatedAt: now,
+    })
+    .onConflictDoUpdate({
+      target: syncMeta.key,
+      set: { value: lockOwner, updatedAt: now },
+      setWhere: lt(
+        syncMeta.updatedAt,
+        new Date(now.getTime() - SYNC_LOCK_STALE_MS)
+      ),
+    })
+    .returning({ key: syncMeta.key });
+
+  return lockRows.length > 0;
+}
+
 export async function syncVocabularyFromDisk(options?: {
   force?: boolean;
   vocabPath?: string;
+  lockRetries?: number;
+  lockRetryDelayMs?: number;
 }): Promise<SyncVocabularyResult> {
   const startedAt = Date.now();
   const db = await getDb();
@@ -245,45 +272,59 @@ export async function syncVocabularyFromDisk(options?: {
 
   // Lock liviano por tabla para evitar syncs paralelos en cold starts de Vercel
   const lockOwner = crypto.randomUUID();
-  let hasLock = false;
-  const lockRows = await db
-    .insert(syncMeta)
-    .values({
-      key: "sync_lock",
-      value: lockOwner,
-      updatedAt: new Date(),
-    })
-    .onConflictDoUpdate({
-      target: syncMeta.key,
-      set: { value: lockOwner, updatedAt: new Date() },
-      setWhere: lt(syncMeta.updatedAt, new Date(Date.now() - SYNC_LOCK_STALE_MS)),
-    })
-    .returning({ key: syncMeta.key });
+  const lockRetries = options?.lockRetries ?? 5;
+  const lockRetryDelayMs = options?.lockRetryDelayMs ?? 350;
+  let hasLock = await tryAcquireSyncLock(db, lockOwner);
 
-  if (lockRows.length > 0) {
-    hasLock = true;
-  } else if (!options?.force) {
-    // Otro worker está sincronizando ahora mismo; espera brevemente a que actualice el hash
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      await new Promise((r) => setTimeout(r, 350));
-      const checkHash = await db
-        .select()
-        .from(syncMeta)
-        .where(eq(syncMeta.key, "vocab_sha256"))
-        .limit(1);
-      if (checkHash[0]?.value === sha256) {
-        return {
-          synced: false,
-          reason: "concurrent_sync",
-          entriesCount: entries.length,
-          sensesCount: totalSenses,
-          upsertedEntries: 0,
-          upsertedSenses: 0,
-          batchQueries: 0,
-          durationMs: Date.now() - startedAt,
-        };
+  if (!hasLock) {
+    // Otro worker está sincronizando ahora mismo; espera brevemente a que actualice el hash o libere el lock
+    for (let attempt = 0; attempt < lockRetries; attempt += 1) {
+      await new Promise((r) => setTimeout(r, lockRetryDelayMs));
+      if (!options?.force) {
+        const checkHash = await db
+          .select()
+          .from(syncMeta)
+          .where(eq(syncMeta.key, "vocab_sha256"))
+          .limit(1);
+        if (checkHash[0]?.value === sha256) {
+          return {
+            synced: false,
+            reason: "concurrent_sync",
+            entriesCount: entries.length,
+            sensesCount: totalSenses,
+            upsertedEntries: 0,
+            upsertedSenses: 0,
+            batchQueries: 0,
+            durationMs: Date.now() - startedAt,
+          };
+        }
       }
+      hasLock = await tryAcquireSyncLock(db, lockOwner);
+      if (hasLock) break;
     }
+  }
+
+  if (!hasLock) {
+    const existingShaRow = await db
+      .select({ value: syncMeta.value })
+      .from(syncMeta)
+      .where(eq(syncMeta.key, "vocab_sha256"))
+      .limit(1);
+    if (!existingShaRow[0]?.value && !options?.force) {
+      throw new Error(
+        "Otra sincronización inicial del catálogo está en curso; reintenta en unos segundos."
+      );
+    }
+    return {
+      synced: false,
+      reason: "concurrent_sync",
+      entriesCount: entries.length,
+      sensesCount: totalSenses,
+      upsertedEntries: 0,
+      upsertedSenses: 0,
+      batchQueries: 0,
+      durationMs: Date.now() - startedAt,
+    };
   }
 
   try {
@@ -433,7 +474,11 @@ export async function syncVocabularyFromDisk(options?: {
 export function ensureDatabaseReady(): Promise<void> {
   if (!globalThis.__lexiconReadyPromise) {
     globalThis.__lexiconReadyPromise = syncVocabularyFromDisk()
-      .then(() => undefined)
+      .then((res) => {
+        if (res.reason === "concurrent_sync") {
+          globalThis.__lexiconReadyPromise = undefined;
+        }
+      })
       .catch((err) => {
         globalThis.__lexiconReadyPromise = undefined;
         throw err;

@@ -1,10 +1,22 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
+  Fragment,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Archive,
   ArrowRight,
+  BookOpen,
+  Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -12,22 +24,40 @@ import {
   Eye,
   Flame,
   Gauge,
+  Headphones,
   HelpCircle,
+  Lightbulb,
   Loader2,
+  Maximize2,
+  Minimize2,
+  MoreHorizontal,
   Plus,
   RefreshCw,
+  Repeat,
   RotateCcw,
   Shuffle,
   SkipForward,
   Sparkles,
+  TextCursorInput,
+  Trash2,
   Undo2,
   Volume2,
   X,
 } from "lucide-react";
 import { ModalPortal } from "@/components/ModalPortal";
 import { RichText } from "@/components/RichText";
+import { ReviewCardSkeleton } from "@/components/ui/Skeleton";
 import { WordLookupModal } from "@/components/WordLookupModal";
 import { apiFetchJson } from "@/lib/api-client";
+import {
+  buildClozeBlankWidthCh,
+  buildClozeHint,
+  compareClozeAnswer,
+  extractClozeTargets,
+  type ClozeCheckResult,
+  type StudyDisplayMode,
+} from "@/lib/cloze";
+import { toBogotaDateKey } from "@/lib/dates";
 import {
   classifyReviewPostError,
   resolvePendingReviewAttempt,
@@ -35,14 +65,29 @@ import {
   type ReviewFailureInfo,
 } from "@/lib/review-retry";
 import {
+  buildPracticeReviewHref,
+  computeRemainingAfterAppend,
+  computeRemainingAfterRate,
+  computeRemainingAfterSkip,
+  computeRemainingAfterUndo,
+  resolveStoredExtraNew,
+  shouldTriggerQueueTopUp,
+} from "@/lib/review-session";
+import {
   buildYouGlishUrl,
   checkSentenceAudioExists,
+  getAudioPlaybackSnapshot,
   playHeadwordAudio,
   playSentenceAudio,
+  playShadowingSequence,
+  preloadCardAudio,
   stopActiveAudio,
+  subscribeAudioPlayback,
+  type AudioPlaybackSnapshot,
 } from "@/lib/speech";
-import type { SessionMode } from "@/lib/study-settings";
-import { stripMarkdownBold } from "@/lib/text-tokens";
+import type { RatingButtonsMode, SessionMode } from "@/lib/study-settings";
+import { parseRichSegments, stripMarkdownBold } from "@/lib/text-tokens";
+import { useDialogFocus } from "@/lib/use-dialog-focus";
 
 interface RatingOption {
   rating: 1 | 2 | 3 | 4;
@@ -83,6 +128,7 @@ interface QueueItem {
     pronunciationEs: string;
     ipa: string;
     tags: string[];
+    deleteCandidate?: boolean;
   };
   ratings: RatingOption[];
   siblingSenses: SiblingSense[];
@@ -116,6 +162,7 @@ interface ReviewSummary {
   againGapCards: number;
   learningCooldownMinutes: number;
   enablePhraseSelection?: boolean;
+  ratingButtons?: RatingButtonsMode;
   mode: "standard" | "varied" | "cram" | "practice" | "directed";
 }
 
@@ -133,7 +180,9 @@ interface SessionCounters {
 interface StoredSessionState {
   id: string;
   scopeKey: string;
+  dateKey: string;
   startedAt: number;
+  extraNew: number;
   skippedIds: string[];
   swappedIds: string[];
   counters: SessionCounters;
@@ -148,7 +197,15 @@ interface UndoRecord {
 }
 
 const SESSION_STORAGE_KEY = "lexicon_review_session_v2";
+const STUDY_MODE_STORAGE_KEY = "lexicon_study_display_mode_v1";
 const SESSION_MAX_IDLE_MS = 2 * 60 * 60 * 1000;
+
+const MASTERY_FILTER_LABELS: Record<string, string> = {
+  new: "Nuevas",
+  learning: "En progreso",
+  mature: "Dominadas",
+  leeches: "Difíciles (fallos)",
+};
 
 const EMPTY_COUNTERS: SessionCounters = {
   reviewed: 0,
@@ -173,17 +230,33 @@ function loadOrCreateSession(
   forceNew = false
 ): StoredSessionState {
   const now = Date.now();
-  if (!forceNew && typeof window !== "undefined") {
+  const todayKey = toBogotaDateKey(new Date(now));
+  let preservedExtraNew = 0;
+
+  if (typeof window !== "undefined") {
     try {
       const raw = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as StoredSessionState;
+        const parsed = JSON.parse(raw) as Partial<StoredSessionState>;
+        preservedExtraNew = resolveStoredExtraNew(parsed, todayKey);
         if (
+          !forceNew &&
           parsed?.id &&
           parsed.scopeKey === scopeKey &&
+          (!parsed.dateKey || parsed.dateKey === todayKey) &&
+          typeof parsed.startedAt === "number" &&
           now - parsed.startedAt < SESSION_MAX_IDLE_MS
         ) {
-          return parsed;
+          return {
+            id: parsed.id,
+            scopeKey: parsed.scopeKey,
+            dateKey: todayKey,
+            startedAt: parsed.startedAt,
+            extraNew: preservedExtraNew,
+            skippedIds: Array.isArray(parsed.skippedIds) ? parsed.skippedIds : [],
+            swappedIds: Array.isArray(parsed.swappedIds) ? parsed.swappedIds : [],
+            counters: { ...EMPTY_COUNTERS, ...(parsed.counters ?? {}) },
+          };
         }
       }
     } catch {
@@ -193,7 +266,9 @@ function loadOrCreateSession(
   const fresh: StoredSessionState = {
     id: createUuid(),
     scopeKey,
+    dateKey: todayKey,
     startedAt: now,
+    extraNew: forceNew ? 0 : preservedExtraNew,
     skippedIds: [],
     swappedIds: [],
     counters: { ...EMPTY_COUNTERS },
@@ -213,7 +288,11 @@ function saveSessionState(state: StoredSessionState): void {
   try {
     window.sessionStorage.setItem(
       SESSION_STORAGE_KEY,
-      JSON.stringify({ ...state, startedAt: Date.now() })
+      JSON.stringify({
+        ...state,
+        dateKey: toBogotaDateKey(),
+        startedAt: Date.now(),
+      })
     );
   } catch {
     // ignore
@@ -261,6 +340,19 @@ function KeyCap({ children }: { children: React.ReactNode }) {
   );
 }
 
+function AudioEqBars() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex items-end justify-center gap-[2px] h-3.5 w-3.5"
+    >
+      <span className="eq-bar h-full w-[2px] rounded-full bg-current" />
+      <span className="eq-bar eq-bar-2 h-full w-[2px] rounded-full bg-current" />
+      <span className="eq-bar eq-bar-3 h-full w-[2px] rounded-full bg-current" />
+    </span>
+  );
+}
+
 function insertAgainCard(
   restQueue: QueueItem[],
   card: QueueItem,
@@ -283,13 +375,22 @@ function insertAgainCard(
 }
 
 function ReviewArena() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const slugParam = searchParams.get("slug");
   const senseIdParam = searchParams.get("senseId");
+  const tagParam = searchParams.get("tag")?.trim() || null;
+  const posParam = searchParams.get("pos")?.trim() || null;
+  const masteryParam = searchParams.get("mastery")?.trim() || null;
   const modeParam = searchParams.get("mode");
   const isUrlPractice = modeParam === "practice";
-  const hasTargetedFilter = Boolean(slugParam || senseIdParam);
-  const scopeKey = `${isUrlPractice ? "practice" : "review"}:${slugParam ?? "all"}:${senseIdParam ?? "all"}`;
+  const isUrlCram = searchParams.get("cram") === "1";
+  const practiceMode = isUrlPractice;
+  const cramMode = isUrlCram;
+  const hasSingleTarget = Boolean(slugParam || senseIdParam);
+  const hasScopedFilter = Boolean(tagParam || posParam || masteryParam);
+  const hasTargetedFilter = hasSingleTarget || hasScopedFilter;
+  const scopeKey = `${practiceMode ? "practice" : cramMode ? "cram" : "review"}:${slugParam ?? "all"}:${senseIdParam ?? "all"}:${tagParam ?? "all"}:${posParam ?? "all"}:${masteryParam ?? "all"}`;
 
   const [sessionState, setSessionState] = useState<StoredSessionState>(() =>
     loadOrCreateSession(scopeKey)
@@ -305,9 +406,7 @@ function ReviewArena() {
   const [showSiblings, setShowSiblings] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [swapping, setSwapping] = useState(false);
-  const [cramMode, setCramMode] = useState(false);
-  const [practiceMode, setPracticeMode] = useState(isUrlPractice);
-  const [extraNew, setExtraNew] = useState(0);
+  const [extraNew, setExtraNew] = useState(() => sessionState.extraNew);
   const [undoState, setUndoState] = useState<UndoRecord | null>(null);
   const [undoing, setUndoing] = useState(false);
   const [toastSnapshot, setToastSnapshot] = useState<{
@@ -320,18 +419,124 @@ function ReviewArena() {
     isPhrase: boolean;
   } | null>(null);
   const [audioFeedback, setAudioFeedback] = useState<string | null>(null);
-  const [hasSentenceAudio, setHasSentenceAudio] = useState(false);
+  const [sentenceAudioState, setSentenceAudioState] = useState<{
+    senseId: string;
+    ready: boolean;
+    exists: boolean;
+  }>({ senseId: "", ready: false, exists: false });
   const [siblingAudioMap, setSiblingAudioMap] = useState<Record<string, boolean>>({});
+  const [studyMode, setStudyMode] = useState<StudyDisplayMode>("reading");
+  const [clozeInput, setClozeInput] = useState("");
+  const [clozeShowHint, setClozeShowHint] = useState(false);
+  const [clozeResult, setClozeResult] = useState<ClozeCheckResult | null>(null);
+  const [listeningTextPeek, setListeningTextPeek] = useState(false);
+  const [cardMenuOpen, setCardMenuOpen] = useState(false);
+  const [confirmHideCurrent, setConfirmHideCurrent] = useState(false);
+  const [mutatingCardAction, setMutatingCardAction] = useState(false);
+  const [zenMode, setZenMode] = useState(false);
+  const [audioPlayback, setAudioPlayback] = useState<AudioPlaybackSnapshot>(() =>
+    getAudioPlaybackSnapshot()
+  );
 
   const cardShownAtRef = useRef<number>(Date.now());
   const pendingReviewRef = useRef<PendingReviewAttempt | null>(null);
   const requestSeqRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
+  const appendAbortRef = useRef<AbortController | null>(null);
   const topUpRef = useRef(false);
+  const queueRef = useRef(queue);
+  queueRef.current = queue;
   const sessionRef = useRef(sessionState);
   sessionRef.current = sessionState;
+  const clozeInputRef = useRef<HTMLInputElement | null>(null);
+  const cardMenuRef = useRef<HTMLDivElement | null>(null);
+  const shortcutsDialogRef = useRef<HTMLDivElement | null>(null);
+  const lastAutoPlayedRef = useRef<string>("");
+
+  useDialogFocus(shortcutsDialogRef, showShortcuts);
 
   const current = queue[0] ?? null;
+  const nextCard = queue[1] ?? null;
+
+  const hasSentenceAudio = Boolean(
+    current &&
+      sentenceAudioState.senseId === current.sense.id &&
+      sentenceAudioState.ready &&
+      sentenceAudioState.exists
+  );
+  const listeningCheckingAudio = Boolean(
+    studyMode === "listening" &&
+      current &&
+      (sentenceAudioState.senseId !== current.sense.id ||
+        !sentenceAudioState.ready)
+  );
+  const effectiveListening = Boolean(
+    studyMode === "listening" && current && hasSentenceAudio
+  );
+  const listeningFallbackToReading = Boolean(
+    studyMode === "listening" &&
+      current &&
+      sentenceAudioState.senseId === current.sense.id &&
+      sentenceAudioState.ready &&
+      !sentenceAudioState.exists
+  );
+
+  const clozeSegments = useMemo(
+    () => (current ? parseRichSegments(current.sense.en) : []),
+    [current]
+  );
+  const clozeTargets = useMemo(
+    () => (current ? extractClozeTargets(current.sense.en) : []),
+    [current]
+  );
+  const effectiveCloze = Boolean(
+    studyMode === "cloze" && current && clozeTargets.length > 0
+  );
+
+  const activeFilterChips = useMemo(() => {
+    const chips: string[] = [];
+    if (tagParam) {
+      for (const t of tagParam
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean)) {
+        chips.push(`#${t}`);
+      }
+    }
+    if (posParam) chips.push(posParam);
+    if (masteryParam) {
+      chips.push(MASTERY_FILTER_LABELS[masteryParam] ?? masteryParam);
+    }
+    return chips;
+  }, [masteryParam, posParam, tagParam]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const saved = window.localStorage.getItem(STUDY_MODE_STORAGE_KEY);
+      if (saved === "reading" || saved === "cloze" || saved === "listening") {
+        setStudyMode(saved);
+      }
+    } catch {
+      // ignore storage failure
+    }
+  }, []);
+
+  const handleSelectStudyMode = useCallback((nextMode: StudyDisplayMode) => {
+    setStudyMode(nextMode);
+    setClozeInput("");
+    setClozeShowHint(false);
+    setClozeResult(null);
+    setListeningTextPeek(false);
+    lastAutoPlayedRef.current = "";
+    if (typeof window !== "undefined") {
+      try {
+        window.localStorage.setItem(STUDY_MODE_STORAGE_KEY, nextMode);
+      } catch {
+        // ignore
+      }
+    }
+  }, []);
 
   const updateSession = useCallback(
     (updater: (prev: StoredSessionState) => StoredSessionState) => {
@@ -364,14 +569,26 @@ function ReviewArena() {
   }, [actionNotice, undoState]);
 
   useEffect(() => {
+    setClozeInput("");
+    setClozeShowHint(false);
+    setClozeResult(null);
+    setListeningTextPeek(false);
+    setCardMenuOpen(false);
+    setConfirmHideCurrent(false);
+
     if (!current) {
-      setHasSentenceAudio(false);
+      setSentenceAudioState({ senseId: "", ready: false, exists: false });
       setSiblingAudioMap({});
       return;
     }
     let cancelled = false;
-    checkSentenceAudioExists(current.sense.id).then((exists) => {
-      if (!cancelled) setHasSentenceAudio(exists);
+    const senseId = current.sense.id;
+    setSentenceAudioState({ senseId, ready: false, exists: false });
+
+    checkSentenceAudioExists(senseId).then((exists) => {
+      if (!cancelled) {
+        setSentenceAudioState({ senseId, ready: true, exists });
+      }
     });
     if (current.siblingSenses.length > 0) {
       Promise.all(
@@ -392,6 +609,58 @@ function ReviewArena() {
     };
   }, [current]);
 
+  useEffect(() => {
+    if (!effectiveListening || revealed || !current) return;
+    const autoPlayKey = `${current.sense.id}:${sessionState.counters.reviewed}:${sessionState.counters.swapped}:${sessionState.counters.skipped}`;
+    if (lastAutoPlayedRef.current === autoPlayKey) return;
+    lastAutoPlayedRef.current = autoPlayKey;
+    playSentenceAudio(current.sense.id, 1.0).catch(() => undefined);
+  }, [
+    current,
+    effectiveListening,
+    revealed,
+    sessionState.counters.reviewed,
+    sessionState.counters.skipped,
+    sessionState.counters.swapped,
+  ]);
+
+  useEffect(() => {
+    return subscribeAudioPlayback(setAudioPlayback);
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    if (zenMode) {
+      document.documentElement.setAttribute("data-zen", "true");
+    } else {
+      document.documentElement.removeAttribute("data-zen");
+    }
+    return () => {
+      document.documentElement.removeAttribute("data-zen");
+    };
+  }, [zenMode]);
+
+  useEffect(() => {
+    if (!nextCard) return;
+    preloadCardAudio({
+      slug: nextCard.entry.slug,
+      senseId: nextCard.sense.id,
+    }).catch(() => undefined);
+  }, [nextCard]);
+
+  useEffect(() => {
+    if (!cardMenuOpen) return;
+    function onPointerDown(e: PointerEvent) {
+      const target = e.target as Node | null;
+      if (cardMenuRef.current && target && !cardMenuRef.current.contains(target)) {
+        setCardMenuOpen(false);
+        setConfirmHideCurrent(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [cardMenuOpen]);
+
   const fetchQueue = useCallback(
     async (opts?: {
       cram?: boolean;
@@ -401,13 +670,15 @@ function ReviewArena() {
       append?: boolean;
     }) => {
       const seq = ++requestSeqRef.current;
-      if (!opts?.append) {
-        abortRef.current?.abort();
-      }
       const controller = new AbortController();
-      abortRef.current = controller;
-
-      if (!opts?.append) {
+      if (opts?.append) {
+        appendAbortRef.current?.abort();
+        appendAbortRef.current = controller;
+      } else {
+        abortRef.current?.abort();
+        appendAbortRef.current?.abort();
+        abortRef.current = controller;
+        topUpRef.current = false;
         setLoading(true);
         pendingReviewRef.current = null;
         setPostFailure(null);
@@ -424,18 +695,26 @@ function ReviewArena() {
       const excluded = new Set([
         ...useSession.skippedIds,
         ...useSession.swappedIds,
-        ...(opts?.append ? queue.map((q) => q.sense.id) : []),
       ]);
+      const queuedAtRequest = new Set(
+        opts?.append ? queueRef.current.map((q) => q.sense.id) : []
+      );
 
       const params = new URLSearchParams();
       params.set("session", useSession.id);
       if (slugParam) params.set("slug", slugParam);
       if (senseIdParam) params.set("senseId", senseIdParam);
+      if (tagParam) params.set("tag", tagParam);
+      if (posParam) params.set("pos", posParam);
+      if (masteryParam) params.set("mastery", masteryParam);
       if (useCram) params.set("cram", "1");
       if (usePractice) params.set("mode", "practice");
       if (useExtra > 0) params.set("extraNew", String(useExtra));
       if (excluded.size > 0) {
         params.set("exclude", Array.from(excluded).join(","));
+      }
+      if (queuedAtRequest.size > 0) {
+        params.set("queued", Array.from(queuedAtRequest).join(","));
       }
 
       try {
@@ -451,17 +730,38 @@ function ReviewArena() {
           data.siblingsBySlug
         );
         if (opts?.append) {
-          setQueue((prev) => {
-            const seen = new Set(prev.map((q) => q.sense.id));
-            return [...prev, ...incoming.filter((q) => !seen.has(q.sense.id))];
-          });
+          const liveQueue = queueRef.current;
+          const seen = new Set(liveQueue.map((q) => q.sense.id));
+          const uniqueIncoming = incoming.filter((q) => !seen.has(q.sense.id));
+          const mergedLength = liveQueue.length + uniqueIncoming.length;
+          if (uniqueIncoming.length > 0) {
+            setQueue((prev) => {
+              const prevSeen = new Set(prev.map((q) => q.sense.id));
+              return [
+                ...prev,
+                ...uniqueIncoming.filter((q) => !prevSeen.has(q.sense.id)),
+              ];
+            });
+          }
+          if (data.summary) {
+            const nextTotalRemaining = computeRemainingAfterAppend({
+              currentQueueIds: liveQueue.map((q) => q.sense.id),
+              excludedAtRequest: queuedAtRequest,
+              mergedQueueLength: mergedLength,
+              serverRemaining: data.summary.totalQueueRemaining,
+            });
+            setSummary({
+              ...data.summary,
+              totalQueueRemaining: nextTotalRemaining,
+            });
+          }
         } else {
           setQueue(incoming);
           setRevealed(false);
           setShowSiblings(false);
           cardShownAtRef.current = Date.now();
+          setSummary(data.summary ?? null);
         }
-        setSummary(data.summary ?? null);
       } catch (err) {
         if (seq !== requestSeqRef.current) return;
         if (!(err instanceof DOMException && err.name === "AbortError")) {
@@ -472,13 +772,25 @@ function ReviewArena() {
           );
         }
       } finally {
-        if (seq === requestSeqRef.current && !opts?.append) {
+        if (opts?.append) {
+          if (appendAbortRef.current === controller) {
+            topUpRef.current = false;
+          }
+        } else if (seq === requestSeqRef.current) {
           setLoading(false);
         }
-        topUpRef.current = false;
       }
     },
-    [cramMode, extraNew, practiceMode, queue, senseIdParam, slugParam]
+    [
+      cramMode,
+      extraNew,
+      masteryParam,
+      posParam,
+      practiceMode,
+      senseIdParam,
+      slugParam,
+      tagParam,
+    ]
   );
 
   const latestFetchRef = useRef(fetchQueue);
@@ -486,15 +798,14 @@ function ReviewArena() {
 
   useEffect(() => {
     const fresh = loadOrCreateSession(scopeKey);
+    const initialExtra = practiceMode ? 0 : fresh.extraNew;
     setSessionState(fresh);
-    setPracticeMode(isUrlPractice);
-    setCramMode(false);
-    setExtraNew(0);
+    setExtraNew(initialExtra);
     setUndoState(null);
     latestFetchRef.current({
-      cram: false,
-      practice: isUrlPractice,
-      extra: 0,
+      cram: cramMode,
+      practice: practiceMode,
+      extra: initialExtra,
       sessionOverride: fresh,
     });
 
@@ -505,32 +816,41 @@ function ReviewArena() {
     return () => {
       window.removeEventListener("lexicon-settings-updated", onSettingsUpdated);
       abortRef.current?.abort();
+      appendAbortRef.current?.abort();
     };
-  }, [isUrlPractice, scopeKey]);
+  }, [cramMode, practiceMode, scopeKey]);
 
-  // Top-up silencioso si quedan tarjetas en servidor y la cola local baja de 5
+  // Top-up silencioso si quedan tarjetas en servidor y la cola local baja de 10
   useEffect(() => {
     if (
-      loading ||
-      practiceMode ||
-      hasTargetedFilter ||
-      topUpRef.current ||
-      queue.length === 0 ||
-      queue.length >= 5
+      !shouldTriggerQueueTopUp({
+        loading,
+        practiceMode,
+        hasTargetedFilter: hasSingleTarget,
+        topUpInFlight: topUpRef.current,
+        localQueueLength: queue.length,
+        totalQueueRemaining: summary?.totalQueueRemaining ?? 0,
+        threshold: 10,
+      })
     ) {
       return;
     }
-    const serverRemaining = summary?.totalQueueRemaining ?? 0;
-    if (serverRemaining > queue.length) {
-      topUpRef.current = true;
-      latestFetchRef.current({ append: true });
-    }
-  }, [hasTargetedFilter, loading, practiceMode, queue.length, summary?.totalQueueRemaining]);
+    topUpRef.current = true;
+    latestFetchRef.current({ append: true });
+  }, [
+    hasSingleTarget,
+    loading,
+    practiceMode,
+    queue.length,
+    summary?.totalQueueRemaining,
+  ]);
 
   const handlePlayWord = useCallback(async () => {
     if (!current) return;
     setAudioFeedback(null);
-    const res = await playHeadwordAudio(current.entry.term, current.entry.slug);
+    const res = await playHeadwordAudio(current.entry.term, current.entry.slug, {
+      toggle: true,
+    });
     if (res.source === "none") {
       setAudioFeedback(
         "Audio de palabra no disponible offline; puedes escucharla en YouGlish."
@@ -539,16 +859,25 @@ function ReviewArena() {
   }, [current]);
 
   const handlePlaySentence = useCallback(
-    async (rate = 1.0) => {
+    async (rate = 1.0, toggle = true) => {
       if (!current) return;
       setAudioFeedback(null);
-      const res = await playSentenceAudio(current.sense.id, rate);
+      const res = await playSentenceAudio(current.sense.id, rate, { toggle });
       if (res.source === "none") {
         setAudioFeedback("Audio de esta oración aún no disponible.");
       }
     },
     [current]
   );
+
+  const handleShadowing = useCallback(async () => {
+    if (!current) return;
+    setAudioFeedback(null);
+    const res = await playShadowingSequence(current.sense.id, 1500);
+    if (res.source === "none") {
+      setAudioFeedback("Audio de esta oración aún no disponible para shadowing.");
+    }
+  }, [current]);
 
   const handleNextPractice = useCallback(() => {
     if (!current) return;
@@ -584,6 +913,9 @@ function ReviewArena() {
     params.set("limit", "1");
     if (slugParam) params.set("slug", slugParam);
     if (senseIdParam) params.set("senseId", senseIdParam);
+    if (tagParam) params.set("tag", tagParam);
+    if (posParam) params.set("pos", posParam);
+    if (masteryParam) params.set("mastery", masteryParam);
     if (cramMode) params.set("cram", "1");
     if (practiceMode) params.set("mode", "practice");
     if (extraNew > 0) params.set("extraNew", String(extraNew));
@@ -626,12 +958,15 @@ function ReviewArena() {
     cramMode,
     current,
     extraNew,
+    masteryParam,
+    posParam,
     practiceMode,
     queue,
     senseIdParam,
     slugParam,
     submitting,
     swapping,
+    tagParam,
     updateSession,
   ]);
 
@@ -668,8 +1003,20 @@ function ReviewArena() {
       });
 
       const skippedId = current.sense.id;
+      const nextQueueLength = Math.max(0, queueRef.current.length - 1);
       pendingReviewRef.current = null;
       setQueue((prev) => prev.slice(1));
+      setSummary((prev) =>
+        prev
+          ? {
+              ...prev,
+              totalQueueRemaining: computeRemainingAfterSkip(
+                prev.totalQueueRemaining,
+                nextQueueLength
+              ),
+            }
+          : prev
+      );
       updateSession((s) => ({
         ...s,
         skippedIds: [...s.skippedIds, skippedId],
@@ -737,6 +1084,7 @@ function ReviewArena() {
 
         let nextQueue = rest;
         let postponedMaxAgain = false;
+        let reInserted = false;
 
         const updatedCard: QueueItem = {
           ...ratedCard,
@@ -749,17 +1097,19 @@ function ReviewArena() {
         };
 
         if (effectiveRating === 1) {
-          if (sessionMode === "varied" && !hasTargetedFilter && !cramMode) {
+          if (sessionMode === "varied" && !hasSingleTarget && !cramMode) {
             if (res.againCountInSession < maxAgain) {
               nextQueue = insertAgainCard(rest, updatedCard, againGap);
+              reInserted = true;
             } else {
               postponedMaxAgain = true;
               setActionNotice(
                 `Alcanzaste el máximo de ${maxAgain} «Otra vez» en esta sesión; queda para la próxima.`
               );
             }
-          } else if (sessionMode === "standard" && !hasTargetedFilter) {
+          } else if (sessionMode === "standard" && !hasSingleTarget) {
             nextQueue = insertAgainCard(rest, updatedCard, 4);
+            reInserted = true;
           }
         }
 
@@ -789,12 +1139,22 @@ function ReviewArena() {
           },
         }));
 
+        const consumedNewCard =
+          ratedCard.sense.fsrsState === 0 && !res.deduplicated;
         setSummary((prev) =>
           prev
             ? {
                 ...prev,
                 reviewedToday: prev.reviewedToday + 1,
-                totalQueueRemaining: nextQueue.length,
+                totalNewLeft: Math.max(
+                  0,
+                  prev.totalNewLeft - (consumedNewCard ? 1 : 0)
+                ),
+                totalQueueRemaining: computeRemainingAfterRate(
+                  prev.totalQueueRemaining,
+                  nextQueue.length,
+                  reInserted
+                ),
               }
             : prev
         );
@@ -819,7 +1179,7 @@ function ReviewArena() {
     [
       cramMode,
       current,
-      hasTargetedFilter,
+      hasSingleTarget,
       practiceMode,
       queue,
       submitting,
@@ -828,6 +1188,113 @@ function ReviewArena() {
       summary?.sessionMode,
       updateSession,
     ]
+  );
+
+  const handleHideCurrentSense = useCallback(async () => {
+    if (!current || mutatingCardAction || submitting) return;
+    setMutatingCardAction(true);
+    setPostError(null);
+    setPostFailure(null);
+    try {
+      await apiFetchJson("/api/library/senses", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "suspend",
+          senseIds: [current.sense.id],
+          suspended: true,
+          reason: "too_easy",
+        }),
+      });
+      const hiddenId = current.sense.id;
+      const nextQueueLength = Math.max(0, queueRef.current.length - 1);
+      pendingReviewRef.current = null;
+      setCardMenuOpen(false);
+      setConfirmHideCurrent(false);
+      setQueue((prev) => prev.filter((q) => q.sense.id !== hiddenId));
+      setSummary((prev) =>
+        prev
+          ? {
+              ...prev,
+              totalQueueRemaining: computeRemainingAfterSkip(
+                prev.totalQueueRemaining,
+                nextQueueLength
+              ),
+            }
+          : prev
+      );
+      setRevealed(false);
+      setShowSiblings(false);
+      setAudioFeedback(null);
+      cardShownAtRef.current = Date.now();
+      setActionNotice(
+        "Uso ocultado de tus repasos diarios (puedes restaurarlo en Biblioteca)."
+      );
+    } catch (err) {
+      setCardMenuOpen(false);
+      setConfirmHideCurrent(false);
+      setActionNotice(
+        err instanceof Error ? err.message : "No se pudo ocultar este uso."
+      );
+    } finally {
+      setMutatingCardAction(false);
+    }
+  }, [current, mutatingCardAction, submitting]);
+
+  const handleToggleDeleteCurrent = useCallback(async () => {
+    if (!current || mutatingCardAction || submitting) return;
+    const slug = current.entry.slug;
+    const nextValue = !current.entry.deleteCandidate;
+    setMutatingCardAction(true);
+    try {
+      await apiFetchJson("/api/library/senses", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "delete_candidate",
+          entrySlug: slug,
+          deleteCandidate: nextValue,
+        }),
+      });
+      setQueue((prev) =>
+        prev.map((item) =>
+          item.entry.slug === slug
+            ? { ...item, entry: { ...item.entry, deleteCandidate: nextValue } }
+            : item
+        )
+      );
+      setCardMenuOpen(false);
+      setConfirmHideCurrent(false);
+      setActionNotice(
+        nextValue
+          ? `«${current.entry.term}» marcada como candidata a borrar.`
+          : `«${current.entry.term}» quitada de candidatas a borrar.`
+      );
+    } catch (err) {
+      setCardMenuOpen(false);
+      setConfirmHideCurrent(false);
+      setActionNotice(
+        err instanceof Error ? err.message : "No se pudo actualizar la marca."
+      );
+    } finally {
+      setMutatingCardAction(false);
+    }
+  }, [current, mutatingCardAction, submitting]);
+
+  const handleClozeSubmit = useCallback(
+    (e: FormEvent) => {
+      e.preventDefault();
+      if (!current || !effectiveCloze) return;
+      const trimmed = clozeInput.trim();
+      if (trimmed) {
+        setClozeResult(compareClozeAnswer(trimmed, clozeTargets));
+      } else {
+        setClozeResult(null);
+      }
+      clozeInputRef.current?.blur();
+      setRevealed(true);
+    },
+    [clozeInput, clozeTargets, current, effectiveCloze]
   );
 
   const handleUndo = useCallback(async () => {
@@ -853,6 +1320,12 @@ function ReviewArena() {
         ...undoState.card,
         ratings: res.ratings.length > 0 ? res.ratings : undoState.card.ratings,
       };
+      const wasAlreadyInQueue = queueRef.current.some(
+        (q) => q.sense.id === restoredCard.sense.id
+      );
+      const nextQueueLength = wasAlreadyInQueue
+        ? queueRef.current.length
+        : queueRef.current.length + 1;
       pendingReviewRef.current = null;
       setQueue((prev) => [
         restoredCard,
@@ -864,6 +1337,7 @@ function ReviewArena() {
 
       const revertedRating = undoState.rating;
       const revertedPostponed = undoState.wasPostponed;
+      const restoredNewCard = restoredCard.sense.fsrsState === 0;
       updateSession((s) => ({
         ...s,
         counters: {
@@ -880,7 +1354,18 @@ function ReviewArena() {
         },
       }));
       setSummary((prev) =>
-        prev ? { ...prev, reviewedToday: Math.max(0, prev.reviewedToday - 1) } : prev
+        prev
+          ? {
+              ...prev,
+              reviewedToday: Math.max(0, prev.reviewedToday - 1),
+              totalNewLeft: prev.totalNewLeft + (restoredNewCard ? 1 : 0),
+              totalQueueRemaining: computeRemainingAfterUndo(
+                prev.totalQueueRemaining,
+                nextQueueLength,
+                wasAlreadyInQueue
+              ),
+            }
+          : prev
       );
       setUndoState(null);
       setActionNotice("Calificación revertida.");
@@ -897,23 +1382,35 @@ function ReviewArena() {
     const fresh = loadOrCreateSession(scopeKey, true);
     setSessionState(fresh);
     setUndoState(null);
-    setCramMode(false);
-    setPracticeMode(isUrlPractice);
     setExtraNew(0);
     fetchQueue({
-      cram: false,
-      practice: isUrlPractice,
+      cram: cramMode,
+      practice: practiceMode,
       extra: 0,
       sessionOverride: fresh,
     });
-  }, [fetchQueue, isUrlPractice, scopeKey]);
+  }, [cramMode, fetchQueue, practiceMode, scopeKey]);
+
+  const ratingButtonsMode: RatingButtonsMode =
+    summary?.ratingButtons === 2 ? 2 : 4;
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
-      if (e.key === "Escape" && showShortcuts) {
-        setShowShortcuts(false);
-        return;
+      if (e.key === "Escape") {
+        if (cardMenuOpen) {
+          setCardMenuOpen(false);
+          setConfirmHideCurrent(false);
+          return;
+        }
+        if (showShortcuts) {
+          setShowShortcuts(false);
+          return;
+        }
+        if (zenMode) {
+          setZenMode(false);
+          return;
+        }
       }
       if (submitting || undoing || lookupCapture || showShortcuts) return;
       if (document.querySelector('[role="dialog"]')) return;
@@ -933,7 +1430,14 @@ function ReviewArena() {
         return;
       }
 
-      if ((e.key.toLowerCase() === "z" || e.key.toLowerCase() === "u") && undoState) {
+      const lower = e.key.toLowerCase();
+      if (lower === "f") {
+        e.preventDefault();
+        setZenMode((v) => !v);
+        return;
+      }
+
+      if ((lower === "z" || lower === "u") && undoState) {
         e.preventDefault();
         handleUndo();
         return;
@@ -951,46 +1455,89 @@ function ReviewArena() {
       } else if (e.key === "Enter" && practiceMode && revealed) {
         e.preventDefault();
         handleNextPractice();
-      } else if (e.key.toLowerCase() === "a") {
+      } else if (lower === "h" && effectiveCloze && !revealed) {
+        e.preventDefault();
+        setClozeShowHint((v) => !v);
+      } else if (lower === "t" && effectiveListening && !revealed) {
+        e.preventDefault();
+        setListeningTextPeek((v) => !v);
+      } else if (
+        lower === "a" &&
+        (revealed || (!effectiveCloze && !effectiveListening))
+      ) {
         handlePlayWord();
-      } else if (e.key.toLowerCase() === "s" && hasSentenceAudio) {
+      } else if (
+        lower === "s" &&
+        hasSentenceAudio &&
+        (revealed || !effectiveCloze)
+      ) {
         handlePlaySentence(1.0);
-      } else if (e.key.toLowerCase() === "d" && hasSentenceAudio) {
+      } else if (
+        lower === "r" &&
+        hasSentenceAudio &&
+        (revealed || !effectiveCloze)
+      ) {
+        e.preventDefault();
+        handlePlaySentence(1.0, false);
+      } else if (
+        lower === "d" &&
+        hasSentenceAudio &&
+        (revealed || !effectiveCloze)
+      ) {
         handlePlaySentence(0.78);
       } else if (
-        !practiceMode &&
-        revealed &&
-        ["1", "2", "3", "4"].includes(e.key)
+        lower === "l" &&
+        hasSentenceAudio &&
+        (revealed || !effectiveCloze)
       ) {
-        handleRate(Number(e.key) as 1 | 2 | 3 | 4);
+        e.preventDefault();
+        handleShadowing();
+      } else if (!practiceMode && revealed) {
+        if (ratingButtonsMode === 2) {
+          if (e.key === "1" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            handleRate(1);
+          } else if (
+            e.key === "2" ||
+            e.key === "3" ||
+            e.key === "ArrowRight" ||
+            e.key === "Enter"
+          ) {
+            e.preventDefault();
+            handleRate(3);
+          }
+        } else if (["1", "2", "3", "4"].includes(e.key)) {
+          handleRate(Number(e.key) as 1 | 2 | 3 | 4);
+        }
       }
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [
+    cardMenuOpen,
     current,
+    effectiveCloze,
+    effectiveListening,
     handleNextPractice,
     handlePlaySentence,
     handlePlayWord,
     handleRate,
+    handleShadowing,
     handleUndo,
     hasSentenceAudio,
     lookupCapture,
     practiceMode,
+    ratingButtonsMode,
     revealed,
     showShortcuts,
     submitting,
     undoState,
     undoing,
+    zenMode,
   ]);
 
   if (loading && !current) {
-    return (
-      <div className="mx-auto max-w-2xl flex flex-col items-center justify-center py-28 gap-3 text-[var(--text-muted)]">
-        <Loader2 className="h-6 w-6 animate-spin text-amber-500" />
-        <p className="text-sm">Preparando tu sesión...</p>
-      </div>
-    );
+    return <ReviewCardSkeleton />;
   }
 
   if (error && !current) {
@@ -1013,7 +1560,9 @@ function ReviewArena() {
 
   const reviewedToday = summary?.reviewedToday ?? 0;
   const sessionDone = sessionState.counters.reviewed;
-  const remainingInQueue = queue.length;
+  const remainingInQueue = practiceMode
+    ? queue.length
+    : Math.max(queue.length, summary?.totalQueueRemaining ?? queue.length);
   const sessionTotal = Math.max(1, sessionDone + remainingInQueue);
   const progressPct = Math.min(
     100,
@@ -1024,75 +1573,200 @@ function ReviewArena() {
   const currentSkipCount = current?.sense.skipCount ?? 0;
   const canSkip = practiceMode || currentSkipCount < 3;
 
+  const wordAudioPlaying = Boolean(
+    current &&
+      audioPlayback.playing &&
+      audioPlayback.activeKey === `term:${current.entry.slug}`
+  );
+  const sentence1xPlaying = Boolean(
+    current &&
+      audioPlayback.playing &&
+      audioPlayback.activeKey === `sentence:${current.sense.id}:1`
+  );
+  const sentenceSlowPlaying = Boolean(
+    current &&
+      audioPlayback.playing &&
+      audioPlayback.activeKey === `sentence:${current.sense.id}:0.78`
+  );
+  const shadowingPlaying = Boolean(
+    current &&
+      audioPlayback.playing &&
+      audioPlayback.activeKey === `shadowing:${current.sense.id}`
+  );
+
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      {/* Progress & Stats Strip */}
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
-              <Flame className="h-3.5 w-3.5 text-amber-500" />
-              {reviewedToday} hoy
-            </span>
-            <span className="text-[var(--text-muted)]">·</span>
-            {practiceMode ? (
-              <span className="font-medium text-sky-700 dark:text-sky-300">
-                Modo práctica ({remainingInQueue} restantes · no altera FSRS)
-              </span>
-            ) : (
-              <span className="text-[var(--text-muted)]">
-                {remainingInQueue} en cola ·{" "}
-                {summary?.sessionMode === "varied"
-                  ? "Sesión variada"
-                  : "Anki estándar"}
-              </span>
-            )}
+      {zenMode ? (
+        <>
+          <div
+            role="progressbar"
+            aria-valuenow={progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Progreso de la sesión"
+            className="fixed top-0 left-0 right-0 z-40 h-0.5 bg-[var(--surface-muted)]"
+          >
+            <div
+              className="h-full bg-amber-500 transition-all duration-300 ease-out"
+              style={{ width: `${progressPct}%` }}
+            />
           </div>
-
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[var(--text-muted)] tabular-nums">
+              <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-300">
+                <Flame className="h-3.5 w-3.5 text-amber-500" />
+                {reviewedToday}
+              </span>
+              <span>·</span>
+              <span>{remainingInQueue} en cola</span>
+              {studyMode !== "reading" && (
+                <>
+                  <span>·</span>
+                  <span className="font-medium text-amber-700 dark:text-amber-300">
+                    {studyMode === "cloze" ? "Cloze" : "Oído"}
+                  </span>
+                </>
+              )}
+            </div>
             <button
               type="button"
-              onClick={() => setShowShortcuts(true)}
-              title="Ver atajos de teclado (?)"
-              aria-label="Ver atajos de teclado"
-              className="hidden md:inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
+              onClick={() => setZenMode(false)}
+              title="Salir del modo enfoque (F o Esc)"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
             >
-              <HelpCircle className="h-3.5 w-3.5" />
-              <span className="font-mono">?</span>
+              <Minimize2 className="h-3.5 w-3.5" />
+              <span>Salir de enfoque</span>
+              <KeyCap>F</KeyCap>
             </button>
-            {hasTargetedFilter && !practiceMode && (
-              <span className="rounded-md bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
-                Repaso dirigido (sí programa)
+          </div>
+        </>
+      ) : (
+        /* Progress & Stats Strip */
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 tabular-nums">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300">
+                <Flame className="h-3.5 w-3.5 text-amber-500" />
+                {reviewedToday} hoy
               </span>
-            )}
-            {(hasTargetedFilter || practiceMode) && (
-              <Link
-                href="/review"
-                onClick={() => {
-                  setPracticeMode(false);
-                  setCramMode(false);
-                }}
-                className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
+              <span className="text-[var(--text-muted)]">·</span>
+              {practiceMode ? (
+                <span className="font-medium text-sky-700 dark:text-sky-300">
+                  Modo práctica ({remainingInQueue} restantes · no altera FSRS)
+                </span>
+              ) : (
+                <span className="text-[var(--text-muted)]">
+                  {remainingInQueue} en cola ·{" "}
+                  {summary?.sessionMode === "varied"
+                    ? "Sesión variada"
+                    : "Anki estándar"}
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Selector de modo activo: Lectura | Cloze | Oído */}
+              <div
+                role="group"
+                aria-label="Modo de estudio"
+                className="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-muted)] p-0.5"
               >
-                {practiceMode ? "Salir de práctica ×" : "Salir de filtro ×"}
-              </Link>
-            )}
+                {(
+                  [
+                    { id: "reading", label: "Lectura", icon: Eye },
+                    { id: "cloze", label: "Cloze", icon: TextCursorInput },
+                    { id: "listening", label: "Oído", icon: Headphones },
+                  ] as const
+                ).map(({ id, label, icon: Icon }) => {
+                  const active = studyMode === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleSelectStudyMode(id)}
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition-all ${
+                        active
+                          ? "bg-[var(--surface)] text-[var(--text)] shadow-sm"
+                          : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-3 w-3 ${
+                          active ? "text-amber-600 dark:text-amber-400" : ""
+                        }`}
+                      />
+                      <span>{label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setZenMode(true)}
+                title="Modo enfoque / Zen (F)"
+                aria-label="Activar modo enfoque"
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Enfoque</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowShortcuts(true)}
+                title="Ver atajos de teclado (?)"
+                aria-label="Ver atajos de teclado"
+                className="hidden md:inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+                <span className="font-mono">?</span>
+              </button>
+              {hasTargetedFilter && !practiceMode && activeFilterChips.length === 0 && (
+                <span className="rounded-md bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                  Repaso dirigido (sí programa)
+                </span>
+              )}
+              {(hasTargetedFilter || practiceMode || cramMode) && (
+                <Link
+                  href="/review"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text)]"
+                >
+                  {practiceMode ? "Salir de práctica ×" : "Salir de filtro ×"}
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {activeFilterChips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span className="text-[var(--text-muted)]">Filtro activo:</span>
+              {activeFilterChips.map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-medium text-amber-800 dark:text-amber-300"
+                >
+                  {chip}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div
+            role="progressbar"
+            aria-valuenow={progressPct}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"
+          >
+            <div
+              className="h-full rounded-full bg-amber-500 transition-all duration-300 ease-out"
+              style={{ width: `${progressPct}%` }}
+            />
           </div>
         </div>
-
-        <div
-          role="progressbar"
-          aria-valuenow={progressPct}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--surface-muted)]"
-        >
-          <div
-            className="h-full rounded-full bg-amber-500 transition-all duration-300 ease-out"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-      </div>
+      )}
 
       {/* Floating feedback / Undo toast with smooth enter and exit */}
       <div
@@ -1188,8 +1862,12 @@ function ReviewArena() {
               <button
                 type="button"
                 onClick={() => {
-                  const nextExtra = extraNew + 10;
+                  const nextExtra = Math.min(100, extraNew + 10);
                   setExtraNew(nextExtra);
+                  updateSession((s) => ({
+                    ...s,
+                    extraNew: nextExtra,
+                  }));
                   fetchQueue({ extra: nextExtra });
                 }}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-400 active:scale-[0.98] transition-all"
@@ -1209,9 +1887,17 @@ function ReviewArena() {
             <button
               type="button"
               onClick={() => {
-                setPracticeMode(true);
-                setCramMode(true);
-                fetchQueue({ cram: true, practice: true });
+                if (practiceMode) {
+                  startFreshSession();
+                } else {
+                  router.push(
+                    buildPracticeReviewHref(slugParam, senseIdParam, {
+                      tag: tagParam,
+                      pos: posParam,
+                      mastery: masteryParam,
+                    })
+                  );
+                }
               }}
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-4 py-2.5 text-sm font-medium hover:border-amber-500/50 transition-colors"
             >
@@ -1229,15 +1915,21 @@ function ReviewArena() {
       ) : (
         <div
           key={current.sense.id}
-          className="card-elevated animate-reveal rounded-3xl overflow-hidden"
+          className="card-elevated animate-reveal rounded-3xl"
         >
           {/* Responsive Card Header */}
           <div className="flex flex-col gap-3 border-b border-[var(--border)] px-5 sm:px-8 py-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-base font-bold tracking-tight">
-                  {current.entry.term}
-                </span>
+                {revealed || (!effectiveCloze && !effectiveListening && !listeningCheckingAudio) ? (
+                  <span className="text-base font-bold tracking-tight">
+                    {current.entry.term}
+                  </span>
+                ) : (
+                  <span className="text-sm font-semibold tracking-tight text-[var(--text-muted)]">
+                    {effectiveCloze ? "Completa el hueco" : "Escucha y recuerda"}
+                  </span>
+                )}
                 <span className="rounded-md bg-[var(--surface-muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
                   {current.entry.pos}
                 </span>
@@ -1251,6 +1943,11 @@ function ReviewArena() {
                 {currentAgainUsed > 0 && summary?.sessionMode === "varied" && (
                   <span className="rounded-full bg-rose-500/10 border border-rose-500/25 px-2 py-0.5 text-[10px] font-medium text-rose-700 dark:text-rose-300">
                     Otra vez {currentAgainUsed}/{maxAgain}
+                  </span>
+                )}
+                {current.entry.deleteCandidate && (
+                  <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold text-rose-700 dark:text-rose-300">
+                    Para borrar
                   </span>
                 )}
               </div>
@@ -1281,41 +1978,173 @@ function ReviewArena() {
                   <SkipForward className="h-3 w-3" />
                   Saltar{!practiceMode && currentSkipCount > 0 ? ` (${currentSkipCount}/3)` : ""}
                 </button>
+
+                <div ref={cardMenuRef} className="relative">
+                  <button
+                    type="button"
+                    aria-label="Más acciones sobre esta tarjeta"
+                    aria-haspopup="menu"
+                    aria-expanded={cardMenuOpen}
+                    onClick={() => {
+                      setCardMenuOpen((v) => !v);
+                      setConfirmHideCurrent(false);
+                    }}
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)] transition-colors"
+                    title="Más acciones"
+                  >
+                    <MoreHorizontal className="h-4 w-4" />
+                  </button>
+
+                  {cardMenuOpen && (
+                    <div
+                      role="menu"
+                      aria-label="Acciones de la tarjeta"
+                      className="card-elevated animate-reveal absolute right-0 top-9 z-30 w-60 rounded-2xl p-1.5 shadow-xl text-xs"
+                    >
+                      {confirmHideCurrent ? (
+                        <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 space-y-2">
+                          <p className="text-[11px] leading-snug text-[var(--text)]">
+                            ¿Ocultar este uso de tus repasos diarios? (Restaurable en Biblioteca)
+                          </p>
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setConfirmHideCurrent(false)}
+                              className="rounded-lg border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--text-muted)] hover:text-[var(--text)]"
+                            >
+                              Cancelar
+                            </button>
+                            <button
+                              type="button"
+                              disabled={mutatingCardAction}
+                              onClick={handleHideCurrentSense}
+                              className="rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-semibold text-slate-950 hover:bg-amber-400 disabled:opacity-50"
+                            >
+                              {mutatingCardAction ? "Ocultando..." : "Sí, ocultar"}
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => setConfirmHideCurrent(true)}
+                          className="w-full flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[var(--text)] hover:bg-[var(--surface-muted)] transition-colors"
+                        >
+                          <Archive className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                          <span>Ya la domino / Ocultar</span>
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={mutatingCardAction}
+                        onClick={handleToggleDeleteCurrent}
+                        className="w-full flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[var(--text)] hover:bg-[var(--surface-muted)] transition-colors disabled:opacity-50"
+                      >
+                        <Trash2 className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
+                        <span>
+                          {current.entry.deleteCandidate
+                            ? "Quitar de borrar"
+                            : "Marcar candidata a borrar"}
+                        </span>
+                      </button>
+
+                      <Link
+                        href={`/library?slug=${encodeURIComponent(current.entry.slug)}`}
+                        role="menuitem"
+                        onClick={() => setCardMenuOpen(false)}
+                        className="w-full flex items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[var(--text)] hover:bg-[var(--surface-muted)] transition-colors"
+                      >
+                        <BookOpen className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
+                        <span>Abrir en Biblioteca</span>
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
+            {(revealed || (!effectiveCloze && !effectiveListening && !listeningCheckingAudio)) && (
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
+                aria-pressed={wordAudioPlaying}
                 onClick={handlePlayWord}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-amber-500/15 hover:text-amber-800 dark:hover:text-amber-300 active:scale-95 transition-all whitespace-nowrap"
-                title="Escuchar palabra (voz neural)"
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium active:scale-95 transition-all whitespace-nowrap ${
+                  wordAudioPlaying
+                    ? "bg-amber-500/20 text-amber-800 dark:text-amber-200 ring-1 ring-amber-500/40"
+                    : "bg-[var(--surface-muted)] text-[var(--text)] hover:bg-amber-500/15 hover:text-amber-800 dark:hover:text-amber-300"
+                }`}
+                title="Escuchar o pausar palabra (A)"
               >
                 <KeyCap>A</KeyCap>
-                <Volume2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                {wordAudioPlaying ? (
+                  <AudioEqBars />
+                ) : (
+                  <Volume2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                )}
                 Palabra
               </button>
               {hasSentenceAudio && (
                 <>
                   <button
                     type="button"
+                    aria-pressed={sentence1xPlaying}
                     onClick={() => handlePlaySentence(1.0)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-sky-500/15 hover:text-sky-800 dark:hover:text-sky-300 active:scale-95 transition-all whitespace-nowrap"
-                    title="Escuchar oración completa (voz neural)"
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium active:scale-95 transition-all whitespace-nowrap ${
+                      sentence1xPlaying
+                        ? "bg-sky-500/20 text-sky-800 dark:text-sky-200 ring-1 ring-sky-500/40"
+                        : "bg-[var(--surface-muted)] text-[var(--text)] hover:bg-sky-500/15 hover:text-sky-800 dark:hover:text-sky-300"
+                    }`}
+                    title="Escuchar o pausar oración completa (S · R para repetir)"
                   >
                     <KeyCap>S</KeyCap>
-                    <Volume2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+                    {sentence1xPlaying ? (
+                      <AudioEqBars />
+                    ) : (
+                      <Volume2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
+                    )}
                     Oración
                   </button>
                   <button
                     type="button"
+                    aria-pressed={sentenceSlowPlaying}
                     onClick={() => handlePlaySentence(0.78)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--surface-muted)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] active:scale-95 transition-all whitespace-nowrap"
-                    title="Escuchar lento (0.78x)"
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium active:scale-95 transition-all whitespace-nowrap ${
+                      sentenceSlowPlaying
+                        ? "bg-sky-500/20 text-sky-800 dark:text-sky-200 ring-1 ring-sky-500/40"
+                        : "bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text)]"
+                    }`}
+                    title="Escuchar lento 0.78x (D)"
                   >
                     <KeyCap>D</KeyCap>
-                    <Gauge className="h-3.5 w-3.5" />
+                    {sentenceSlowPlaying ? (
+                      <AudioEqBars />
+                    ) : (
+                      <Gauge className="h-3.5 w-3.5" />
+                    )}
                     0.8x
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={shadowingPlaying}
+                    onClick={handleShadowing}
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium active:scale-95 transition-all whitespace-nowrap ${
+                      shadowingPlaying
+                        ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 ring-1 ring-emerald-500/40"
+                        : "bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text)]"
+                    }`}
+                    title="Shadowing: 1.0x → pausa 1.5s → 0.78x (L)"
+                  >
+                    <KeyCap>L</KeyCap>
+                    {shadowingPlaying ? (
+                      <AudioEqBars />
+                    ) : (
+                      <Repeat className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                    )}
+                    Shadowing
                   </button>
                 </>
               )}
@@ -1330,19 +2159,28 @@ function ReviewArena() {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>
+            )}
           </div>
 
           {/* Card Content */}
           <div className="px-5 sm:px-8 py-7 sm:py-9 space-y-6">
-            <div className="inline-flex w-fit max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-[var(--surface-muted)] px-3.5 py-2 text-xs">
-              <span className="font-mono font-semibold text-amber-800 dark:text-amber-300">
-                {current.entry.pronunciationEs}
-              </span>
-              <span className="text-[var(--text-muted)]/40">·</span>
-              <span className="font-mono text-[var(--text-muted)]">
-                {current.entry.ipa}
-              </span>
-            </div>
+            {(revealed || (!effectiveCloze && !effectiveListening && !listeningCheckingAudio)) && (
+              <div className="inline-flex w-fit max-w-full flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl bg-[var(--surface-muted)] px-3.5 py-2 text-xs">
+                <span className="font-mono font-semibold text-amber-800 dark:text-amber-300">
+                  {current.entry.pronunciationEs}
+                </span>
+                <span className="text-[var(--text-muted)]/40">·</span>
+                <span className="font-mono text-[var(--text-muted)]">
+                  {current.entry.ipa}
+                </span>
+              </div>
+            )}
+
+            {listeningFallbackToReading && !revealed && (
+              <p className="text-[11px] text-[var(--text-muted)]">
+                Esta oración aún no tiene MP3 neural; se muestra en modo Lectura.
+              </p>
+            )}
 
             {audioFeedback && (
               <p className="rounded-xl bg-[var(--surface-muted)] px-3.5 py-2 text-xs text-[var(--text-muted)]">
@@ -1350,26 +2188,213 @@ function ReviewArena() {
               </p>
             )}
 
-            <p
-              lang="en"
-              className="text-[21px] sm:text-[26px] leading-[1.6] font-medium tracking-[-0.015em] break-words"
-            >
-              <RichText
-                text={current.sense.en}
-                interactive
-                enablePhraseSelection={Boolean(summary?.enablePhraseSelection)}
-                onWordClick={(w) => setLookupCapture({ word: w, isPhrase: false })}
-                onPhraseSelect={(phrase) =>
-                  setLookupCapture({ word: phrase, isPhrase: true })
-                }
-              />
-            </p>
+            {listeningCheckingAudio && !revealed ? (
+              <div className="flex items-center gap-2 py-8 text-sm text-[var(--text-muted)]">
+                <Loader2 className="h-4 w-4 animate-spin text-amber-500" />
+                Preparando audio de la oración...
+              </div>
+            ) : effectiveListening && !revealed ? (
+              <div className="space-y-5">
+                <div className="rounded-2xl border border-sky-500/25 bg-sky-500/5 p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-sky-700 dark:text-sky-300">
+                    <Headphones className="h-4 w-4" />
+                    Escucha la oración y comprueba si entiendes la expresión
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      aria-pressed={sentence1xPlaying}
+                      onClick={() => handlePlaySentence(1.0)}
+                      className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold active:scale-[0.98] transition-all ${
+                        sentence1xPlaying
+                          ? "bg-sky-500/25 border-sky-500/60 text-sky-900 dark:text-sky-100"
+                          : "bg-sky-500/15 border-sky-500/35 text-sky-800 dark:text-sky-200 hover:bg-sky-500/25"
+                      }`}
+                    >
+                      <KeyCap>S</KeyCap>
+                      {sentence1xPlaying ? (
+                        <AudioEqBars />
+                      ) : (
+                        <Volume2 className="h-4 w-4" />
+                      )}
+                      Escuchar
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={sentenceSlowPlaying}
+                      onClick={() => handlePlaySentence(0.78)}
+                      className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium active:scale-[0.98] transition-all ${
+                        sentenceSlowPlaying
+                          ? "border-sky-500/50 bg-sky-500/15 text-sky-800 dark:text-sky-200"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-sky-500/40"
+                      }`}
+                    >
+                      <KeyCap>D</KeyCap>
+                      {sentenceSlowPlaying ? (
+                        <AudioEqBars />
+                      ) : (
+                        <Gauge className="h-4 w-4 text-[var(--text-muted)]" />
+                      )}
+                      0.78x
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={shadowingPlaying}
+                      onClick={handleShadowing}
+                      className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium active:scale-[0.98] transition-all ${
+                        shadowingPlaying
+                          ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+                          : "border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-emerald-500/40"
+                      }`}
+                      title="Shadowing: 1.0x → pausa 1.5s → 0.78x (L)"
+                    >
+                      <KeyCap>L</KeyCap>
+                      {shadowingPlaying ? (
+                        <AudioEqBars />
+                      ) : (
+                        <Repeat className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                      )}
+                      Shadowing
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setListeningTextPeek((v) => !v)}
+                      className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] transition-colors"
+                    >
+                      <KeyCap>T</KeyCap>
+                      <Eye className="h-3.5 w-3.5" />
+                      {listeningTextPeek ? "Ocultar texto" : "Ver texto"}
+                    </button>
+                  </div>
+                </div>
+
+                {listeningTextPeek && (
+                  <p
+                    lang="en"
+                    className="animate-reveal text-[clamp(1.25rem,2.2vw+0.85rem,1.75rem)] leading-[1.6] font-medium tracking-[-0.015em] break-words"
+                  >
+                    <RichText
+                      text={current.sense.en}
+                      interactive
+                      enablePhraseSelection={Boolean(summary?.enablePhraseSelection)}
+                      onWordClick={(w) => setLookupCapture({ word: w, isPhrase: false })}
+                      onPhraseSelect={(phrase) =>
+                        setLookupCapture({ word: phrase, isPhrase: true })
+                      }
+                    />
+                  </p>
+                )}
+              </div>
+            ) : effectiveCloze && !revealed ? (
+              <div className="space-y-5">
+                <p
+                  lang="en"
+                  className="text-[clamp(1.25rem,2.2vw+0.85rem,1.75rem)] leading-[1.7] font-medium tracking-[-0.015em] break-words"
+                >
+                  {clozeSegments.map((seg, segIdx) => {
+                    const text = seg.tokens.map((t) => t.text).join("");
+                    if (!seg.isBold) {
+                      return <Fragment key={segIdx}>{text}</Fragment>;
+                    }
+                    const widthCh = buildClozeBlankWidthCh(text);
+                    return (
+                      <button
+                        key={segIdx}
+                        type="button"
+                        onClick={() => clozeInputRef.current?.focus()}
+                        style={{ minWidth: `${widthCh}ch` }}
+                        aria-label="Hueco por completar"
+                        className="mx-1 inline-flex items-center justify-center rounded-lg border-2 border-dashed border-amber-500/60 bg-amber-500/10 px-2.5 py-0.5 align-baseline text-base font-mono text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 transition-colors"
+                      >
+                        &nbsp;
+                      </button>
+                    );
+                  })}
+                </p>
+
+                {clozeShowHint && (
+                  <div className="animate-reveal flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs">
+                    <Lightbulb className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                    <span className="font-semibold text-[var(--text)]">
+                      {current.sense.meaningEs}
+                    </span>
+                    <span className="font-mono text-amber-800 dark:text-amber-300">
+                      ({buildClozeHint(clozeTargets)})
+                    </span>
+                  </div>
+                )}
+
+                <form
+                  onSubmit={handleClozeSubmit}
+                  className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+                >
+                  <label htmlFor="cloze-recall-input" className="sr-only">
+                    Escribe la palabra o expresión faltante
+                  </label>
+                  <input
+                    id="cloze-recall-input"
+                    ref={clozeInputRef}
+                    type="text"
+                    value={clozeInput}
+                    onChange={(e) => setClozeInput(e.target.value)}
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    placeholder="Escribe la palabra o expresión (opcional)..."
+                    className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3.5 py-2.5 text-base sm:text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 transition-all"
+                  />
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setClozeShowHint((v) => !v)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:border-amber-500/40 transition-colors"
+                      title="Mostrar pista (H)"
+                    >
+                      <KeyCap>H</KeyCap>
+                      <Lightbulb className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                      Pista
+                    </button>
+                    {clozeInput.trim().length > 0 && (
+                      <button
+                        type="submit"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors"
+                      >
+                        <Check className="h-3.5 w-3.5" />
+                        Comprobar
+                      </button>
+                    )}
+                  </div>
+                </form>
+              </div>
+            ) : (
+              <p
+                lang="en"
+                className="text-[clamp(1.25rem,2.2vw+0.85rem,1.75rem)] leading-[1.6] font-medium tracking-[-0.015em] break-words"
+              >
+                <RichText
+                  text={current.sense.en}
+                  interactive
+                  enablePhraseSelection={Boolean(summary?.enablePhraseSelection)}
+                  onWordClick={(w) => setLookupCapture({ word: w, isPhrase: false })}
+                  onPhraseSelect={(phrase) =>
+                    setLookupCapture({ word: phrase, isPhrase: true })
+                  }
+                />
+              </p>
+            )}
 
             {!revealed ? (
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => setRevealed(true)}
+                  onClick={() => {
+                    if (effectiveCloze && clozeInput.trim()) {
+                      setClozeResult(
+                        compareClozeAnswer(clozeInput.trim(), clozeTargets)
+                      );
+                    }
+                    setRevealed(true);
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-xl bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 hover:bg-amber-400 active:scale-[0.98] transition-all shadow-sm"
                 >
                   <Eye className="h-4 w-4" />
@@ -1381,6 +2406,47 @@ function ReviewArena() {
               </div>
             ) : (
               <div className="animate-reveal space-y-5 pt-6 border-t border-[var(--border)]">
+                {clozeResult && (
+                  <div
+                    className={`rounded-xl border px-3.5 py-2.5 text-xs space-y-1 ${
+                      clozeResult.isExact
+                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+                        : "border-rose-500/30 bg-rose-500/10 text-rose-800 dark:text-rose-200"
+                    }`}
+                  >
+                    {clozeResult.isExact ? (
+                      <p className="font-semibold flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5" />
+                        ¡Exacto! «{clozeResult.expected}»
+                      </p>
+                    ) : (
+                      <>
+                        <p className="font-mono text-sm tracking-wide">
+                          {clozeResult.diff.map((d, idx) => (
+                            <span
+                              key={idx}
+                              className={
+                                d.status === "match"
+                                  ? "text-emerald-700 dark:text-emerald-300 font-semibold"
+                                  : d.status === "missing"
+                                    ? "text-amber-700 dark:text-amber-300 underline decoration-dotted"
+                                    : "text-rose-700 dark:text-rose-300 line-through"
+                              }
+                            >
+                              {d.char}
+                            </span>
+                          ))}
+                        </p>
+                        <p className="text-[11px] text-[var(--text-muted)]">
+                          Esperado:{" "}
+                          <strong className="text-[var(--text)]">
+                            {clozeResult.expected}
+                          </strong>
+                        </p>
+                      </>
+                    )}
+                  </div>
+                )}
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:border-emerald-500/25 dark:bg-emerald-500/15 dark:text-emerald-300">
                     <Sparkles className="h-3.5 w-3.5" />
@@ -1508,27 +2574,53 @@ function ReviewArena() {
                   </div>
                 ) : (
                   <div className="pt-1">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      {current.ratings.map((r) => (
-                        <button
-                          key={r.rating}
-                          type="button"
-                          disabled={submitting}
-                          onClick={() => handleRate(r.rating)}
-                          className={`flex flex-col items-center justify-center rounded-xl border px-3 py-3.5 sm:py-3 active:scale-[0.97] transition-all disabled:opacity-50 ${
-                            RATING_STYLE[r.rating]
-                          }`}
-                        >
-                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
-                            <KeyCap>{r.rating}</KeyCap>
-                            <span>{r.label}</span>
-                          </span>
-                          <span className="mt-1 text-[11px] font-mono opacity-80">
-                            En {r.intervalText}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
+                    {ratingButtonsMode === 2 ? (
+                      <div className="grid grid-cols-2 gap-3">
+                        {current.ratings
+                          .filter((r) => r.rating === 1 || r.rating === 3)
+                          .map((r) => (
+                            <button
+                              key={r.rating}
+                              type="button"
+                              disabled={submitting}
+                              onClick={() => handleRate(r.rating)}
+                              className={`flex flex-col items-center justify-center rounded-xl border px-4 py-3.5 active:scale-[0.97] transition-all disabled:opacity-50 ${
+                                RATING_STYLE[r.rating]
+                              }`}
+                            >
+                              <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+                                <KeyCap>{r.rating === 1 ? "1" : "2"}</KeyCap>
+                                <span>{r.label}</span>
+                              </span>
+                              <span className="mt-1 text-[11px] font-mono tabular-nums opacity-80">
+                                En {r.intervalText}
+                              </span>
+                            </button>
+                          ))}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        {current.ratings.map((r) => (
+                          <button
+                            key={r.rating}
+                            type="button"
+                            disabled={submitting}
+                            onClick={() => handleRate(r.rating)}
+                            className={`flex flex-col items-center justify-center rounded-xl border px-3 py-3.5 sm:py-3 active:scale-[0.97] transition-all disabled:opacity-50 ${
+                              RATING_STYLE[r.rating]
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+                              <KeyCap>{r.rating}</KeyCap>
+                              <span>{r.label}</span>
+                            </span>
+                            <span className="mt-1 text-[11px] font-mono tabular-nums opacity-80">
+                              En {r.intervalText}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -1552,10 +2644,12 @@ function ReviewArena() {
             onClick={() => setShowShortcuts(false)}
           >
             <div
+              ref={shortcutsDialogRef}
+              tabIndex={-1}
               role="dialog"
               aria-modal="true"
               aria-label="Atajos de teclado"
-              className="card-elevated animate-reveal w-full max-w-sm rounded-2xl p-5 space-y-4"
+              className="card-elevated animate-reveal w-full max-w-sm rounded-2xl p-5 space-y-4 focus:outline-none"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between gap-2">
@@ -1574,9 +2668,16 @@ function ReviewArena() {
               <div className="space-y-2 text-xs">
                 {[
                   ["Espacio", "Mostrar respuesta (o siguiente en práctica)"],
-                  ["1 · 2 · 3 · 4", "Otra vez · Difícil · Bien · Fácil"],
-                  ["A", "Escuchar palabra"],
-                  ["S / D", "Escuchar oración normal / lenta (0.78x)"],
+                  ratingButtonsMode === 2
+                    ? ["1 / ← · 2 / →", "Otra vez · Bien (modo 2 botones)"]
+                    : ["1 · 2 · 3 · 4", "Otra vez · Difícil · Bien · Fácil"],
+                  ["A", "Escuchar / pausar palabra"],
+                  ["S / D", "Oración normal / lenta (0.78x)"],
+                  ["R", "Repetir oración desde el inicio"],
+                  ["L", "Shadowing (1.0x → pausa → 0.78x)"],
+                  ["H", "Mostrar u ocultar pista en modo Cloze"],
+                  ["T", "Ver u ocultar texto en modo Oído"],
+                  ["F", "Activar o salir de modo enfoque (Zen)"],
                   ["Z / U", "Deshacer última calificación"],
                   ["?", "Abrir o cerrar esta ayuda"],
                 ].map(([key, desc]) => (
@@ -1601,13 +2702,7 @@ function ReviewArena() {
 
 export default function ReviewPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex items-center justify-center py-24 text-sm text-[var(--text-muted)]">
-          Cargando sesión...
-        </div>
-      }
-    >
+    <Suspense fallback={<ReviewCardSkeleton />}>
       <ReviewArena />
     </Suspense>
   );

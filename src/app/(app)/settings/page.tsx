@@ -5,17 +5,20 @@ import {
   Check,
   Database,
   Download,
+  FileSpreadsheet,
   Loader2,
   MousePointerClick,
   Save,
   SlidersHorizontal,
   Volume2,
 } from "lucide-react";
+import { SettingsPageSkeleton } from "@/components/ui/Skeleton";
 import { apiFetchJson } from "@/lib/api-client";
 import { getAudioCoverageCounts } from "@/lib/speech";
 import {
   DEFAULT_STUDY_SETTINGS,
   STEP_PRESETS,
+  type RatingButtonsMode,
   type SessionMode,
   type StepPresetId,
   type StudySettings,
@@ -43,7 +46,7 @@ export default function SettingsPage() {
       apiFetchJson<StudySettings>("/api/settings"),
       getAudioCoverageCounts(),
       apiFetchJson<{ totalEntries?: number; totalSenses?: number }>(
-        "/api/library?limit=1"
+        "/api/library?countsOnly=1"
       ).catch(() => null),
     ])
       .then(([data, audioCounts, libTotals]) => {
@@ -102,12 +105,7 @@ export default function SettingsPage() {
   }
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center py-24 gap-2 text-sm text-[var(--text-muted)]">
-        <Loader2 className="h-5 w-5 animate-spin text-amber-500" />
-        Cargando configuración...
-      </div>
-    );
+    return <SettingsPageSkeleton />;
   }
 
   const audioDone = audioProgress
@@ -273,6 +271,53 @@ export default function SettingsPage() {
             </div>
           </div>
         )}
+
+        <div className="space-y-2 pt-2 border-t border-[var(--border)]">
+          <div>
+            <p className="text-xs font-semibold">Botones de calificación</p>
+            <p className="text-[11px] text-[var(--text-muted)] mt-0.5">
+              Reduce la fatiga de decisión eligiendo el clásico FSRS de 4 niveles o el modo simplificado de 2 botones.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {(
+              [
+                {
+                  id: 4 as RatingButtonsMode,
+                  title: "4 botones (estándar FSRS)",
+                  desc: "Otra vez (1) · Difícil (2) · Bien (3) · Fácil (4).",
+                },
+                {
+                  id: 2 as RatingButtonsMode,
+                  title: "2 botones simplificado",
+                  desc: "Solo «Otra vez» (1 / ←) y «Bien» (2 / → / Enter). Menos fricción mental.",
+                },
+              ] as const
+            ).map((opt) => {
+              const active = settings.ratingButtons === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() =>
+                    setSettings((s) => ({ ...s, ratingButtons: opt.id }))
+                  }
+                  className={`text-left rounded-xl border p-3.5 transition-all ${
+                    active
+                      ? "border-amber-500 bg-amber-500/10"
+                      : "border-[var(--border)] bg-[var(--surface-muted)]/50 hover:border-amber-500/40"
+                  }`}
+                >
+                  <p className="text-xs font-semibold">{opt.title}</p>
+                  <p className="text-[11px] text-[var(--text-muted)] mt-1 leading-relaxed">
+                    {opt.desc}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </section>
 
       {/* 2. Algoritmo FSRS */}
@@ -405,23 +450,34 @@ export default function SettingsPage() {
 
       {/* 4. Audios y respaldo */}
       <section className="card-elevated rounded-2xl p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-sm font-bold tracking-tight flex items-center gap-2">
             <Database className="h-4 w-4 text-sky-600 dark:text-sky-400" />
             Audios MP3 y respaldo de progreso
           </h2>
-          <a
-            href="/api/backup"
-            download
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-xs font-semibold hover:border-amber-500/50 transition-colors"
-          >
-            <Download className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
-            Descargar Backup JSON
-          </a>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href="/api/backup"
+              download
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-xs font-semibold hover:border-amber-500/50 transition-colors"
+            >
+              <Download className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              Descargar Backup JSON
+            </a>
+            <a
+              href="/api/stats/export"
+              download
+              title="Exportar historial de repasos en formato FSRS Optimizer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-muted)] px-3 py-2 text-xs font-semibold hover:border-emerald-500/50 transition-colors"
+            >
+              <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+              Exportar CSV FSRS
+            </a>
+          </div>
         </div>
 
         {audioProgress && (
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4 space-y-2">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-muted)]/60 p-4 space-y-2 tabular-nums">
             <div className="flex items-center justify-between gap-2 text-xs">
               <span className="font-semibold flex items-center gap-1.5">
                 <Volume2 className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
