@@ -10974,6 +10974,14 @@
         "es": "Procura no **encariñarte** demasiado con este prototipo inicial; podríamos replantear todo el diseño.",
         "note": "También existe la expresión fija 'no strings attached' (sin ataduras ni condiciones ocultas).",
         "id": "attach-3"
+      },
+      {
+        "meaningEs": "archivo adjunto o apego emocional (sustantivo)",
+        "pattern": "email attachment / emotional attachment",
+        "en": "Please double-check the **attachment** before sending—it holds the final budget numbers.",
+        "es": "Por favor revisa bien el **archivo adjunto** antes de enviar; trae las cifras finales del presupuesto.",
+        "note": "Si lo anotaste como 'attacthment', la ortografía correcta es 'attachment'. En psicología también significa 'apego' (opuesto a 'detachment').",
+        "id": "attach-4"
       }
     ],
     "id": "attach"
@@ -15654,6 +15662,14 @@
         "es": "Adelántense sin mí; me ato las agujetas y los **alcanzo** en la esquina.",
         "note": null,
         "id": "catch-up-3"
+      },
+      {
+        "meaningEs": "ponerse al día después de mucho tiempo (in a spell)",
+        "pattern": "catch up in a spell",
+        "en": "We haven't **caught up in a spell**, have we? Grab a chair and tell me everything.",
+        "es": "Hace **un buen rato que no nos poníamos al día**, ¿cierto? Toma asiento y cuéntamelo todo.",
+        "note": "En inglés regional o expresivo, 'in a spell' significa 'en una temporada / en mucho tiempo' (similar a 'in a while').",
+        "id": "catch-up-4"
       }
     ],
     "id": "catch-up"
@@ -17819,7 +17835,7 @@
       {
         "meaningEs": "una vez que / en cuanto (conector temporal condicional)",
         "pattern": "once + subject + verb",
-        "en": "**Once** all the unit tests pass, we can safely deploy the update.",
+        "en": "**Once all** the unit tests pass, we can safely deploy the update.",
         "es": "**Una vez que** pasen todas las pruebas unitarias, podemos desplegar la actualización con seguridad.",
         "note": "Si anotaste 'Once all...', aquí 'once' funciona como conector ('en cuanto todos...'). No lo confundas con 'one time'.",
         "id": "once-1"
@@ -18751,6 +18767,14 @@
         "es": "Todo empleado tiene el **derecho** a desconectarse después del horario laboral.",
         "note": "En plural ('human rights', 'privacy rights') significa 'derechos'. Como dirección significa 'derecha' ('turn right').",
         "id": "right-3"
+      },
+      {
+        "meaningEs": "legítimo, justo o que corresponde por derecho",
+        "pattern": "rightful + owner / heir / place",
+        "en": "After months of legal review, the painting was returned to its **rightful** owner.",
+        "es": "Tras meses de revisión legal, la pintura volvió a su dueño **legítimo**.",
+        "note": "Adjetivo formado a partir de 'right' (derecho); muy común en dramas y películas ('rightful throne').",
+        "id": "right-4"
       }
     ]
   },
@@ -18911,6 +18935,1014 @@
         "es": "Intenté terminar el episodio después de cenar, pero me la pasaba **cabeceando** en el sofá.",
         "note": "Phrasal verb muy frecuente en conversación diaria para cuando te vence el sueño sentado.",
         "id": "nod-3"
+      }
+    ]
+  },
+  {
+    "slug": "bid-farewell",
+    "id": "bid-farewell",
+    "term": "bid / farewell",
+    "pos": "phrase",
+    "pronunciationEs": "BÍD / fer-UÉL",
+    "ipa": "/bɪd/ · /ˌfɛrˈwɛl/",
+    "tags": [
+      "formal",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "bid-farewell-1",
+        "meaningEs": "despedirse o decir adiós formalmente",
+        "pattern": "bid (someone) farewell / a farewell party",
+        "en": "Before moving abroad, he gathered his close friends to **bid farewell** to the city.",
+        "es": "Antes de mudarse al extranjero, reunió a sus amigos cercanos para **despedirse** de la ciudad.",
+        "note": "Reúne 'bid' (expresar un saludo/despedida) y 'farewell' (adiós más formal que 'goodbye'). También verás 'farewell party' (despedida)."
+      },
+      {
+        "id": "bid-farewell-2",
+        "meaningEs": "oferta o puja (en subastas o contratos)",
+        "pattern": "place / win a bid (for)",
+        "en": "Two local studios submitted a **bid** to redesign the city museum's website.",
+        "es": "Dos estudios locales presentaron una **oferta** para rediseñar el sitio web del museo de la ciudad.",
+        "note": "Como verbo también significa 'pujar' u 'ofertar' ('bid on a house')."
+      }
+    ]
+  },
+  {
+    "slug": "assortment",
+    "id": "assortment",
+    "term": "assortment",
+    "pos": "noun",
+    "pronunciationEs": "a-SÓRT-ment",
+    "ipa": "/əˈsɔːrtmənt/",
+    "tags": [
+      "daily",
+      "noun"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "assortment-1",
+        "meaningEs": "surtido o variedad de cosas distintas",
+        "pattern": "an assortment of + plural noun",
+        "en": "The bakery sells a fresh **assortment** of pastries every morning before eight.",
+        "es": "La panadería vende un **surtido** fresco de pastelitos cada mañana antes de las ocho.",
+        "note": "Sinónimo más específico de 'variety' cuando hay varios tipos mezclados juntos."
+      }
+    ]
+  },
+  {
+    "slug": "dwarf",
+    "id": "dwarf",
+    "term": "dwarf",
+    "pos": "noun",
+    "pronunciationEs": "DUÓRF",
+    "ipa": "/dwɔːrf/",
+    "tags": [
+      "daily",
+      "work"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "dwarf-1",
+        "meaningEs": "enano (personaje de fantasía o ser diminuto)",
+        "pattern": "a dwarf / dwarves",
+        "en": "In fantasy stories, a **dwarf** is usually a stubborn blacksmith living under the mountains.",
+        "es": "En las historias de fantasía, un **enano** suele ser un herrero terco que vive bajo las montañas.",
+        "note": "En plural se acepta 'dwarfs' (cotidiano) y 'dwarves' (popularizado por Tolkien y películas)."
+      },
+      {
+        "id": "dwarf-2",
+        "meaningEs": "empequeñecer o dejar muy atrás en tamaño/escala (verbo)",
+        "pattern": "A dwarfs B",
+        "en": "Last quarter's revenue **dwarfs** everything the company earned in its first year.",
+        "es": "Los ingresos del último trimestre **dejan enanos** a todo lo que la empresa ganó en su primer año.",
+        "note": "Uso muy común en noticias y tecnología."
+      }
+    ]
+  },
+  {
+    "slug": "slaughter",
+    "id": "slaughter",
+    "term": "slaughter",
+    "pos": "verb",
+    "pronunciationEs": "SLÓ-ter",
+    "ipa": "/ˈslɔːtər/",
+    "tags": [
+      "spoken",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "slaughter-1",
+        "meaningEs": "masacrar o arrasar (en combate o competencia)",
+        "pattern": "slaughter + enemy / opponent",
+        "en": "Our rivals completely **slaughtered** us in the second half and won by thirty points.",
+        "es": "Nuestros rivales nos **arrasaron** por completo en la segunda mitad y ganaron por treinta puntos.",
+        "note": "Literalmente significa sacrificar animales o cometer una matanza; en deportes o videojuegos se usa como 'paliza'."
+      }
+    ]
+  },
+  {
+    "slug": "mock",
+    "id": "mock",
+    "term": "mock",
+    "pos": "verb",
+    "pronunciationEs": "MÓK",
+    "ipa": "/mɑːk/",
+    "tags": [
+      "daily",
+      "spoken",
+      "tech"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "mock-1",
+        "meaningEs": "burlarse de alguien o imitar con sorna",
+        "pattern": "mock + someone / stop mocking me",
+        "en": "Stop **mocking me** just because I mispronounced one word during the presentation.",
+        "es": "Deja de **burlarte de mí** solo porque pronuncié mal una palabra durante la presentación.",
+        "note": "En programación, 'mock' (adjetivo/verbo) significa simular ('mock data' / 'mock an API')."
+      }
+    ]
+  },
+  {
+    "slug": "stab",
+    "id": "stab",
+    "term": "stab",
+    "pos": "verb",
+    "pronunciationEs": "STÁB",
+    "ipa": "/stæb/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "stab-1",
+        "meaningEs": "apuñalar o clavar un cuchillo",
+        "pattern": "stab + someone (in the back)",
+        "en": "He felt betrayed after his former co-founder **stabbed** him in the back.",
+        "es": "Se sintió traicionado después de que su exsocio lo **apuñalara** por la espalda.",
+        "note": "Además de literal, 'stab in the back' = traicionar; 'take a stab at it' = hacer un intento."
+      }
+    ]
+  },
+  {
+    "slug": "wipe-out",
+    "id": "wipe-out",
+    "term": "wipe out",
+    "pos": "phrasal verb",
+    "pronunciationEs": "UÁIP áut",
+    "ipa": "/waɪp aʊt/",
+    "tags": [
+      "phrasal-verb",
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "wipe-out-1",
+        "meaningEs": "aniquilar, borrar por completo o eliminar",
+        "pattern": "wipe out + population / data / savings",
+        "en": "One careless script almost **wiped out** the entire staging database overnight.",
+        "es": "Un script descuidado casi **borra por completo** toda la base de datos de pruebas durante la noche.",
+        "note": "Cubre 'wiping out' y 'wipes out'. En informal, 'be wiped out' también significa estar agotadísimo."
+      }
+    ]
+  },
+  {
+    "slug": "wipers",
+    "id": "wipers",
+    "term": "wipers",
+    "pos": "noun",
+    "pronunciationEs": "UÁI-pers",
+    "ipa": "/ˈwaɪpərz/",
+    "tags": [
+      "daily",
+      "travel"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "wipers-1",
+        "meaningEs": "limpiaparabrisas (del auto)",
+        "pattern": "(windshield) wipers",
+        "en": "Turn on the **wipers**—the rain just got heavy enough that I can barely see the road.",
+        "es": "Enciende los **limpiaparabrisas**; la lluvia se puso tan fuerte que casi no veo el camino.",
+        "note": "Nombre completo: 'windshield wipers' (EE. UU.) o 'windscreen wipers' (Reino Unido)."
+      }
+    ]
+  },
+  {
+    "slug": "pony-up",
+    "id": "pony-up",
+    "term": "pony up",
+    "pos": "phrasal verb",
+    "pronunciationEs": "PÓU-ni áp",
+    "ipa": "/ˈpoʊni ʌp/",
+    "tags": [
+      "phrasal-verb",
+      "spoken",
+      "money"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "pony-up-1",
+        "meaningEs": "soltar el dinero / pagar (casi siempre a regañadientes)",
+        "pattern": "pony up (+ amount / for something)",
+        "en": "If we want seats right by the stage, we'll have to **pony up** an extra forty bucks.",
+        "es": "Si queremos asientos justo al lado del escenario, tendremos que **soltar** cuarenta dólares extra.",
+        "note": "Expresión coloquial estadounidense muy usada en series y películas."
+      }
+    ]
+  },
+  {
+    "slug": "beam-up",
+    "id": "beam-up",
+    "term": "beam up",
+    "pos": "phrasal verb",
+    "pronunciationEs": "BÍM áp",
+    "ipa": "/biːm ʌp/",
+    "tags": [
+      "phrasal-verb",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "beam-up-1",
+        "meaningEs": "teletransportar hacia arriba (con un haz de luz)",
+        "pattern": "beam (someone) up",
+        "en": "The alien ship hovered over the street and tried to **beam** him **up** into orbit.",
+        "es": "La nave alienígena flotó sobre la calle e intentó **teletransportarlo** hacia arriba en un haz de luz.",
+        "note": "Popularizado por Star Trek ('Beam me up'). Suelto, 'beam' es un rayo de luz o una viga, y 'beam with pride' = irradiar orgullo."
+      }
+    ]
+  },
+  {
+    "slug": "corpse",
+    "id": "corpse",
+    "term": "corpse",
+    "pos": "noun",
+    "pronunciationEs": "KÓRPS",
+    "ipa": "/kɔːrps/",
+    "tags": [
+      "daily",
+      "noun"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "corpse-1",
+        "meaningEs": "cadáver o cuerpo sin vida",
+        "pattern": "a corpse / discover a corpse",
+        "en": "The detective knelt beside the **corpse** and noticed a tiny key tucked inside the coat pocket.",
+        "es": "El detective se arrodilló junto al **cadáver** y notó una pequeña llave escondida en el bolsillo del abrigo.",
+        "note": "En inglés más formal o médico también verás 'remains' o 'body'."
+      }
+    ]
+  },
+  {
+    "slug": "quaint",
+    "id": "quaint",
+    "term": "quaint",
+    "pos": "adjective",
+    "pronunciationEs": "KUÉINT",
+    "ipa": "/kweɪnt/",
+    "tags": [
+      "daily",
+      "travel"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "quaint-1",
+        "meaningEs": "pintoresco, encantador y con aire antiguo",
+        "pattern": "a quaint + village / café / street",
+        "en": "We spent the weekend in a **quaint** mountain town with cobblestone streets and tiny cafés.",
+        "es": "Pasamos el fin de semana en un pueblo **pintoresco** de montaña con calles empedradas y cafés pequeñitos.",
+        "note": "Casi siempre es positivo (encanto tradicional), aunque a veces puede sonar ligeramente anticuado o condescendiente."
+      }
+    ]
+  },
+  {
+    "slug": "trespass",
+    "id": "trespass",
+    "term": "trespass",
+    "pos": "verb",
+    "pronunciationEs": "TRÉS-pas",
+    "ipa": "/ˈtrɛspæs/",
+    "tags": [
+      "daily",
+      "legal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "trespass-1",
+        "meaningEs": "entrar sin permiso en propiedad privada",
+        "pattern": "No trespassing / trespass on + property",
+        "en": "The security guard reminded us that hopping the fence counts as **trespassing**.",
+        "es": "El guardia de seguridad nos recordó que saltar la cerca cuenta como **invasión de propiedad privada**.",
+        "note": "Lo verás en letreros por todas partes en EE. UU.: 'No Trespassing'."
+      }
+    ]
+  },
+  {
+    "slug": "look-alive",
+    "id": "look-alive",
+    "term": "look alive!",
+    "pos": "idiom",
+    "pronunciationEs": "LÚK a-LÁIV",
+    "ipa": "/lʊk əˈlaɪv/",
+    "tags": [
+      "idiom",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "look-alive-1",
+        "meaningEs": "¡espabila!, ¡muévete! o ¡ponte pilas!",
+        "pattern": "Look alive (+ people / everyone)!",
+        "en": "**Look alive**, everyone—the VIP guests arrive in five minutes and the lobby isn't ready.",
+        "es": "¡**Espabilen**, todos! Los invitados VIP llegan en cinco minutos y el vestíbulo no está listo.",
+        "note": "Se usa para despertar energía y rapidez en un equipo o grupo."
+      }
+    ]
+  },
+  {
+    "slug": "fall-out",
+    "id": "fall-out",
+    "term": "fall out",
+    "pos": "phrasal verb",
+    "pronunciationEs": "FÓL áut",
+    "ipa": "/fɔːl aʊt/",
+    "tags": [
+      "phrasal-verb",
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "fall-out-1",
+        "meaningEs": "pelearse o distanciarse fuerte con alguien",
+        "pattern": "fall out (hard) with + someone",
+        "en": "They were best friends for years until they **fell out** hard over money.",
+        "es": "Fueron mejores amigos durante años hasta que se **pelearon fuerte** por dinero.",
+        "note": "Como sustantivo unido, 'fallout' significa las consecuencias negativas o secuelas de una crisis."
+      }
+    ]
+  },
+  {
+    "slug": "douchebag",
+    "id": "douchebag",
+    "term": "douchebag",
+    "pos": "noun",
+    "pronunciationEs": "DÚSH-bag",
+    "ipa": "/ˈduːʃbæɡ/",
+    "tags": [
+      "slang",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "douchebag-1",
+        "meaningEs": "idiota, cretino o imbécil (insulto coloquial)",
+        "pattern": "a total douchebag",
+        "en": "Don't mind him—he acted like a total **douchebag** during the entire meeting.",
+        "es": "No le hagas caso; se portó como un completo **cretino** durante toda la reunión.",
+        "note": "Slang grosero/informal para alguien arrogante y molesto; evítalo en entornos formales."
+      }
+    ]
+  },
+  {
+    "slug": "dairy",
+    "id": "dairy",
+    "term": "dairy",
+    "pos": "noun",
+    "pronunciationEs": "DÉ-ri",
+    "ipa": "/ˈdɛri/",
+    "tags": [
+      "daily",
+      "food"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "dairy-1",
+        "meaningEs": "lácteo o productos lácteos (leche, queso, yogur)",
+        "pattern": "dairy products / dairy-free",
+        "en": "She switched to **dairy**-free milk last year after noticing it upset her stomach.",
+        "es": "El año pasado se cambió a leche sin **lácteos** tras notar que le caía mal al estómago.",
+        "note": "No confundir en pronunciación ni escritura con 'diary' (diario personal, /ˈdaɪəri/)."
+      }
+    ]
+  },
+  {
+    "slug": "oath",
+    "id": "oath",
+    "term": "oath",
+    "pos": "noun",
+    "pronunciationEs": "ÓUZ",
+    "ipa": "/oʊθ/",
+    "tags": [
+      "formal",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "oath-1",
+        "meaningEs": "juramento o promesa solemne",
+        "pattern": "take / swear / keep an oath",
+        "en": "Every doctor takes an **oath** to put the patient's well-being first.",
+        "es": "Todo médico hace un **juramento** de poner primero el bienestar del paciente.",
+        "note": "Plural: 'oaths'. En tribunales, 'under oath' = bajo juramento."
+      }
+    ]
+  },
+  {
+    "slug": "hitherto",
+    "id": "hitherto",
+    "term": "hitherto",
+    "pos": "adverb",
+    "pronunciationEs": "ji-der-TÚ",
+    "ipa": "/ˌhɪðərˈtuː/",
+    "tags": [
+      "formal",
+      "academic"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "hitherto-1",
+        "meaningEs": "hasta ahora o hasta este momento (muy formal)",
+        "pattern": "hitherto + adjective / participle",
+        "en": "Scientists uncovered a species **hitherto** unknown to modern marine biology.",
+        "es": "Los científicos descubrieron una especie **hasta ahora** desconocida para la biología marina moderna.",
+        "note": "Palabra muy formal/literaria (como en Avengers: Infinity War). En habla diaria usa 'so far' o 'until now'."
+      }
+    ]
+  },
+  {
+    "slug": "hurtle",
+    "id": "hurtle",
+    "term": "hurtle",
+    "pos": "verb",
+    "pronunciationEs": "JÉR-tol",
+    "ipa": "/ˈhɜːrtəl/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "hurtle-1",
+        "meaningEs": "precipitarse o desplazarse a toda velocidad (sin mucho control)",
+        "pattern": "hurtle + toward / through / down",
+        "en": "We watched the comet **hurtle** across the night sky in a bright streak of light.",
+        "es": "Vimos el cometa **precipitarse** por el cielo nocturno en una estela brillante de luz.",
+        "note": "No confundir con 'hurdle' (obstáculo / valla de atletismo)."
+      }
+    ]
+  },
+  {
+    "slug": "oversell",
+    "id": "oversell",
+    "term": "oversell",
+    "pos": "verb",
+    "pronunciationEs": "ou-ver-SÉL",
+    "ipa": "/ˌoʊvərˈsɛl/",
+    "tags": [
+      "work",
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "oversell-1",
+        "meaningEs": "exagerar las virtudes / prometer de más",
+        "pattern": "oversell + product / idea / yourself",
+        "en": "Be honest about the beta limits—if you **oversell** the app, users will churn fast.",
+        "es": "Sé honesto con los límites de la beta; si **exageras lo que ofrece** la app, los usuarios se irán rápido.",
+        "note": "Se traduce muy bien como 'vender humo' o 'exagerar' cuando alguien infla expectativas. También significa sobrevender boletos/cupos."
+      }
+    ]
+  },
+  {
+    "slug": "show-off",
+    "id": "show-off",
+    "term": "show off",
+    "pos": "phrasal verb",
+    "pronunciationEs": "SHÓU óf",
+    "ipa": "/ʃoʊ ɔːf/",
+    "tags": [
+      "phrasal-verb",
+      "spoken",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "show-off-1",
+        "meaningEs": "presumir, alardear o fanfarronear",
+        "pattern": "show off (+ skill / car / to someone)",
+        "en": "He always drives too fast through the parking lot just to **show off** his new car.",
+        "es": "Siempre maneja demasiado rápido por el estacionamiento solo para **presumir** su auto nuevo.",
+        "note": "Como sustantivo con guion ('a show-off'), es una persona presumida."
+      }
+    ]
+  },
+  {
+    "slug": "detach",
+    "id": "detach",
+    "term": "detachable / detachment",
+    "pos": "adjective",
+    "pronunciationEs": "di-TÁ-cha-bol / di-TÁCH-ment",
+    "ipa": "/dɪˈtætʃəbəl/ · /dɪˈtætʃmənt/",
+    "tags": [
+      "daily",
+      "formal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "detach-1",
+        "meaningEs": "desmontable o separable",
+        "pattern": "a detachable + strap / keyboard / battery",
+        "en": "I picked that tablet because it comes with a **detachable** keyboard for long flights.",
+        "es": "Elegí esa tableta porque viene con un teclado **desmontable** para vuelos largos.",
+        "note": "Opuesto directo de 'attached' (fijado/unido)."
+      },
+      {
+        "id": "detach-2",
+        "meaningEs": "desapego o distancia emocional (sustantivo)",
+        "pattern": "emotional detachment / sense of detachment",
+        "en": "Doctors often develop a healthy **detachment** so they can stay calm in emergencies.",
+        "es": "Los médicos suelen desarrollar un **desapego** saludable para mantener la calma en emergencias.",
+        "note": "También se usa como 'destacamento' en contexto militar."
+      }
+    ]
+  },
+  {
+    "slug": "apropos",
+    "id": "apropos",
+    "term": "apropos",
+    "pos": "adverb",
+    "pronunciationEs": "a-pro-PÓU",
+    "ipa": "/ˌæprəˈpoʊ/",
+    "tags": [
+      "formal",
+      "academic"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "apropos-1",
+        "meaningEs": "a propósito de / oportuno respecto a algo",
+        "pattern": "apropos of + noun / apropos of nothing",
+        "en": "**Apropos** of nothing, he suddenly asked if we wanted to move the entire office to Lisbon.",
+        "es": "**Sin venir a cuento**, de pronto preguntó si queríamos mudar toda la oficina a Lisboa.",
+        "note": "La 's' final es muda. 'Apropos of nothing' significa 'de la nada / sin relación con lo anterior'."
+      }
+    ]
+  },
+  {
+    "slug": "ramble",
+    "id": "ramble",
+    "term": "ramble",
+    "pos": "verb",
+    "pronunciationEs": "RÁM-bol",
+    "ipa": "/ˈræmbəl/",
+    "tags": [
+      "spoken",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "ramble-1",
+        "meaningEs": "divagar o hablar sin parar y sin ir al punto",
+        "pattern": "ramble (on) about + topic",
+        "en": "I know I'm **rambling**, so let me summarize the three main takeaways in one minute.",
+        "es": "Sé que estoy **divagando**, así que déjame resumir las tres conclusiones principales en un minuto.",
+        "note": "Muy común en presentaciones, entrevistas y conversaciones casuales ('stop rambling')."
+      }
+    ]
+  },
+  {
+    "slug": "buck",
+    "id": "buck",
+    "term": "buck",
+    "pos": "noun",
+    "pronunciationEs": "BÁK",
+    "ipa": "/bʌk/",
+    "tags": [
+      "spoken",
+      "daily",
+      "money"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "buck-1",
+        "meaningEs": "dólar (informal, muy común en EE. UU.)",
+        "pattern": "a few bucks / five bucks",
+        "en": "This coffee shop charges eight **bucks** for a plain latte, which feels crazy.",
+        "es": "Esta cafetería cobra ocho **dólares** por un latte sencillo, lo cual parece una locura.",
+        "note": "Coloquial para 'dollar'; también se oye en 'make a quick buck' (ganar dinero rápido)."
+      },
+      {
+        "id": "buck-2",
+        "meaningEs": "resistirse o ir en contra de (una tendencia o regla)",
+        "pattern": "buck the trend / buck authority",
+        "en": "Our startup decided to **buck** the trend and build a simple offline-first tool.",
+        "es": "Nuestra startup decidió **ir contra** la corriente y construir una herramienta sencilla offline-first.",
+        "note": "También significa 'ciervo macho' y 'corcovear' (caballos/toros)."
+      }
+    ]
+  },
+  {
+    "slug": "undying",
+    "id": "undying",
+    "term": "undying",
+    "pos": "adjective",
+    "pronunciationEs": "an-DÁI-ing",
+    "ipa": "/ʌnˈdaɪɪŋ/",
+    "tags": [
+      "formal",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "undying-1",
+        "meaningEs": "eterno, inagotable o inmortal",
+        "pattern": "undying + love / loyalty / gratitude",
+        "en": "She swore **undying** loyalty to the team that backed her during the hardest year.",
+        "es": "Juró lealtad **eterna** al equipo que la respaldó durante el año más difícil.",
+        "note": "Se usa de forma enfática o dramática (películas, discursos, bromas exageradas)."
+      }
+    ]
+  },
+  {
+    "slug": "hereby",
+    "id": "hereby",
+    "term": "hereby",
+    "pos": "adverb",
+    "pronunciationEs": "jir-BÁI",
+    "ipa": "/ˌhɪrˈbaɪ/",
+    "tags": [
+      "formal",
+      "legal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "hereby-1",
+        "meaningEs": "por la presente / mediante esto (solemne o legal)",
+        "pattern": "I hereby + declare / pronounce / resign",
+        "en": "By signing below, you **hereby** agree to the updated confidentiality terms.",
+        "es": "Al firmar abajo, **por la presente** aceptas los términos de confidencialidad actualizados.",
+        "note": "Fórmula oficial en contratos, ceremonias y escenas solemnes."
+      }
+    ]
+  },
+  {
+    "slug": "mischief",
+    "id": "mischief",
+    "term": "mischief",
+    "pos": "noun",
+    "pronunciationEs": "MÍS-chif",
+    "ipa": "/ˈmɪstʃɪf/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "mischief-1",
+        "meaningEs": "travesura, picardía o malicia juguetona",
+        "pattern": "get into mischief / god of mischief",
+        "en": "Whenever the twins go quiet in the living room, you know they're up to some **mischief**.",
+        "es": "Cada vez que los gemelos se quedan callados en la sala, sabes que traman alguna **travesura**.",
+        "note": "Es incontable (no digas *'a mischief'*). Famosa por Loki ('God of Mischief')."
+      }
+    ]
+  },
+  {
+    "slug": "grasp",
+    "id": "grasp",
+    "term": "grasp",
+    "pos": "noun",
+    "pronunciationEs": "GRÁSP",
+    "ipa": "/ɡræsp/",
+    "tags": [
+      "daily",
+      "formal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "grasp-1",
+        "meaningEs": "alcance o control (también agarrar con fuerza)",
+        "pattern": "within (your) grasp / beyond my grasp",
+        "en": "After two years of study, the scholarship finally feels within your **grasp**.",
+        "es": "Después de dos años de estudio, la beca por fin se siente a tu **alcance**.",
+        "note": "Frase de Infinity War: 'The universe lies within your grasp' (el universo está a tu alcance)."
+      },
+      {
+        "id": "grasp-2",
+        "meaningEs": "captar o comprender (una idea compleja)",
+        "pattern": "grasp + concept / have a good grasp of",
+        "en": "It took me a few examples to truly **grasp** how asynchronous queues work.",
+        "es": "Me tomó unos cuantos ejemplos **comprender** de verdad cómo funcionan las colas asíncronas.",
+        "note": "Muy frecuente en trabajo y estudio ('have a solid grasp of English')."
+      }
+    ]
+  },
+  {
+    "slug": "wield",
+    "id": "wield",
+    "term": "wield",
+    "pos": "verb",
+    "pronunciationEs": "UÍLD",
+    "ipa": "/wiːld/",
+    "tags": [
+      "formal",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "wield-1",
+        "meaningEs": "empuñar (un arma) o ejercer (poder e influencia)",
+        "pattern": "wield + sword / power / influence",
+        "en": "Only a handful of executives **wield** real influence over the company's roadmap.",
+        "es": "Solo un puñado de ejecutivos **ejerce** influencia real sobre la hoja de ruta de la empresa.",
+        "note": "En fantasía y acción suele usarse con armas ('wield a hammer/sword'); en prensa, con poder o autoridad."
+      }
+    ]
+  },
+  {
+    "slug": "nay",
+    "id": "nay",
+    "term": "nay",
+    "pos": "adverb",
+    "pronunciationEs": "NÉI",
+    "ipa": "/neɪ/",
+    "tags": [
+      "formal",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "nay-1",
+        "meaningEs": "no (arcaico) / es más, más aún",
+        "pattern": "nay, + stronger word",
+        "en": "Winning that contract was difficult—**nay**, almost impossible with such a tight deadline.",
+        "es": "Ganar ese contrato fue difícil; **es más**, casi imposible con un plazo tan corto.",
+        "note": "Hoy suena teatral o irónico; también se usa en votaciones formales ('yeas and nays' = votos a favor y en contra)."
+      }
+    ]
+  },
+  {
+    "slug": "bow",
+    "id": "bow",
+    "term": "bow",
+    "pos": "verb",
+    "pronunciationEs": "BÁU (reverencia) · BÓU (arco/moño)",
+    "ipa": "/baʊ/ · /boʊ/",
+    "tags": [
+      "daily",
+      "grammar"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "bow-1",
+        "meaningEs": "hacer una reverencia o inclinarse (/baʊ/)",
+        "pattern": "bow (to / before + someone)",
+        "en": "At the end of the play, the whole cast stepped forward and **bowed** to the audience.",
+        "es": "Al final de la obra, todo el elenco dio un paso al frente e hizo una **reverencia** al público.",
+        "note": "Heterónimo: se pronuncia /baʊ/ (como 'cow') para reverencia/inclinarse, y /boʊ/ (como 'go') para arco o moño."
+      },
+      {
+        "id": "bow-2",
+        "meaningEs": "arco, lazo o moño (/boʊ/)",
+        "pattern": "bow and arrow / tie a bow",
+        "en": "She wrapped the birthday gift neatly and tied a gold **bow** on top.",
+        "es": "Envolvió el regalo de cumpleaños con cuidado y le hizo un **moño** dorado arriba.",
+        "note": "También se usa en 'bow tie' (corbatín / pajarita) y 'bow and arrow' (arco y flecha)."
+      }
+    ]
+  },
+  {
+    "slug": "misplaced",
+    "id": "misplaced",
+    "term": "misplaced",
+    "pos": "adjective",
+    "pronunciationEs": "mis-PLÉIST",
+    "ipa": "/ˌmɪsˈpleɪst/",
+    "tags": [
+      "daily",
+      "formal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "misplaced-1",
+        "meaningEs": "extraviado o mal depositado / fuera de lugar",
+        "pattern": "misplaced + keys / trust / optimism",
+        "en": "Looking back, our confidence in that vendor was completely **misplaced**.",
+        "es": "Mirando atrás, nuestra confianza en ese proveedor estuvo completamente **mal depositada**.",
+        "note": "Como verbo, 'misplace' significa perder temporalmente algo porque lo dejaste donde no era ('I misplaced my charger')."
+      }
+    ]
+  },
+  {
+    "slug": "assure",
+    "id": "assure",
+    "term": "assure",
+    "pos": "verb",
+    "pronunciationEs": "a-SHÚR",
+    "ipa": "/əˈʃʊr/",
+    "tags": [
+      "work",
+      "formal",
+      "grammar"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "assure-1",
+        "meaningEs": "asegurar o tranquilizar a alguien (con certeza)",
+        "pattern": "assure + someone (that + clause)",
+        "en": "I can **assure** you that your backup files are safe and completely intact.",
+        "es": "Te puedo **asegurar** que tus archivos de respaldo están a salvo y completamente intactos.",
+        "note": "Trío clave: 'assure' + persona (tranquilizar); 'ensure' + hecho (garantizar); 'insure' (asegurar con póliza/seguro)."
+      }
+    ]
+  },
+  {
+    "slug": "dread-frightening",
+    "id": "dread-frightening",
+    "term": "dread / frightening",
+    "pos": "phrase",
+    "pronunciationEs": "DRÉD / FRÁI-te-ning",
+    "ipa": "/drɛd/ · /ˈfraɪtənɪŋ/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "dread-frightening-1",
+        "meaningEs": "temer algo inevitable (dread) · aterrador (frightening)",
+        "pattern": "dread + noun / it's frightening",
+        "en": "**Dread** it all you want—losing half our savings overnight is truly **frightening**.",
+        "es": "**Témele** todo lo que quieras; perder la mitad de nuestros ahorros de la noche a la mañana es realmente **aterrador**.",
+        "note": "Agrupadas en 1 oración (escena de Infinity War: 'Dread it... it's frightening'). 'Dread' = temor anticipado; 'frightening' = lo que causa miedo."
+      }
+    ]
+  },
+  {
+    "slug": "to-what-end",
+    "id": "to-what-end",
+    "term": "to what end?",
+    "pos": "phrase",
+    "pronunciationEs": "tu UÁT énd",
+    "ipa": "/tu wʌt ɛnd/",
+    "tags": [
+      "formal",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "to-what-end-1",
+        "meaningEs": "¿con qué fin? o ¿para qué?",
+        "pattern": "To what end?",
+        "en": "They worked eighty-hour weeks all summer—and **to what end**, if the project got canceled?",
+        "es": "Trabajaron ochenta horas semanales todo el verano, ¿y **con qué fin**, si cancelaron el proyecto?",
+        "note": "Aquí 'end' no significa 'final' sino 'propósito / objetivo'. Equivalente formal de 'what's the point?'."
+      }
+    ]
+  },
+  {
+    "slug": "nonetheless",
+    "id": "nonetheless",
+    "term": "nonetheless",
+    "pos": "connector",
+    "pronunciationEs": "nan-de-LÉS",
+    "ipa": "/ˌnʌnðəˈlɛs/",
+    "tags": [
+      "connector",
+      "formal",
+      "work"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "nonetheless-1",
+        "meaningEs": "sin embargo, aun así o no obstante",
+        "pattern": "clause; nonetheless, + clause",
+        "en": "The launch hit two minor bugs; **nonetheless**, the new design has yet to fail a real user.",
+        "es": "El lanzamiento tuvo dos errores menores; **sin embargo**, el nuevo diseño aún no le ha fallado a ningún usuario real.",
+        "note": "Sinónimo formal de 'nevertheless' o 'still'. En la misma oración incluimos 'has yet to' (ya cubierta en la ficha 'have-yet-to')."
+      }
+    ]
+  },
+  {
+    "slug": "tip",
+    "id": "tip",
+    "term": "tip",
+    "pos": "verb",
+    "pronunciationEs": "TÍP",
+    "ipa": "/tɪp/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "tip-1",
+        "meaningEs": "inclinarse o inclinar la balanza hacia un lado",
+        "pattern": "tip (the scales) toward + noun",
+        "en": "One strong customer review was enough to **tip** the scales toward signing the deal.",
+        "es": "Una buena reseña de cliente bastó para **inclinar** la balanza hacia firmar el acuerdo.",
+        "note": "En Infinity War: 'the universal scales tip toward balance'. También significa volcarse ('tip over')."
+      },
+      {
+        "id": "tip-2",
+        "meaningEs": "propina o consejo práctico (sustantivo)",
+        "pattern": "leave a tip / a quick tip",
+        "en": "Don't forget to leave a **tip**—our waiter kept checking on us all evening.",
+        "es": "No olvides dejar **propina**; nuestro mesero estuvo pendiente de nosotros toda la noche.",
+        "note": "En tech y tutoriales también significa 'consejo' ('pro tip')."
+      }
+    ]
+  },
+  {
+    "slug": "vessel-range",
+    "id": "vessel-range",
+    "term": "vessel / range",
+    "pos": "phrase",
+    "pronunciationEs": "VÉ-sol / ui-DÍN réinch",
+    "ipa": "/ˈvɛsəl/ · /wɪˈðɪn reɪndʒ/",
+    "tags": [
+      "daily",
+      "travel"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "vessel-range-1",
+        "meaningEs": "nave o embarcación (vessel) · dentro del alcance (within range)",
+        "pattern": "any vessel within range",
+        "en": "The rescue **vessel** finally moved **within range** of the station's distress signal.",
+        "es": "La **embarcación** de rescate finalmente entró **dentro del alcance** de la señal de auxilio de la estación.",
+        "note": "Agrupadas en 1 oración (Infinity War: 'any vessel within range'). 'Vessel' también significa 'vasija' o 'vaso sanguíneo' ('blood vessel'); 'range' también es 'gama / variedad'."
+      }
+    ]
+  },
+  {
+    "slug": "aid",
+    "id": "aid",
+    "term": "aid",
+    "pos": "noun",
+    "pronunciationEs": "ÉID",
+    "ipa": "/eɪd/",
+    "tags": [
+      "daily",
+      "formal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "aid-1",
+        "meaningEs": "ayuda, auxilio o socorro (también verbo: ayudar)",
+        "pattern": "come to someone's aid / first aid",
+        "en": "Neighbors rushed to the driver's **aid** right after the fender bender on Fifth Street.",
+        "es": "Los vecinos corrieron en **auxilio** del conductor justo después del choque leve en la calle Quinta.",
+        "note": "Es más formal que 'help'. Muy común en 'first aid' (primeros auxilios) y 'visual aid' (apoyo visual)."
       }
     ]
   }
