@@ -162,20 +162,12 @@
         "id": "throw-off-1"
       },
       {
-        "meaningEs": "confundir o dar una impresión equivocada",
-        "pattern": "throw someone off",
-        "en": "His friendly attitude at first really **threw me off**; I thought he disliked me.",
-        "es": "Su actitud amigable al principio realmente me **desconcertó**; pensé que le caía mal.",
-        "note": null,
-        "id": "throw-off-2"
-      },
-      {
         "meaningEs": "despistar o hacer perder el rastro",
         "pattern": "throw someone off one's trail",
         "en": "The spy changed cars three times to **throw the agents off** his trail.",
         "es": "El espía cambió de auto tres veces para **despistar** a los agentes.",
         "note": "También se usa en 'throw someone off balance' (desequilibrar / desconcertar).",
-        "id": "throw-off-3"
+        "id": "throw-off-2"
       }
     ],
     "id": "throw-off"
@@ -361,20 +353,12 @@
         "id": "quite-2"
       },
       {
-        "meaningEs": "todo un personaje / algo excepcional",
-        "pattern": "quite the + singular noun",
-        "en": "She's **quite the** character—she always knows how to make the whole room laugh.",
-        "es": "Ella es **todo un** personaje; siempre sabe cómo hacer reír a todo el mundo.",
-        "note": "'Quite the' suena aún más enfático o admirativo que 'quite a' (ej. 'quite the adventure', 'quite the sight').",
-        "id": "quite-3"
-      },
-      {
         "meaningEs": "bastantes / un buen número de",
         "pattern": "quite a few + plural noun",
         "en": "We've had **quite a few** customers ask about that new feature this week.",
         "es": "Hemos tenido **bastantes** clientes preguntando por esa nueva función esta semana.",
         "note": "Trampa común: 'a few' es 'unos pocos', pero 'quite a few' significa lo contrario: 'bastantes' o 'varios'.",
-        "id": "quite-4"
+        "id": "quite-3"
       }
     ],
     "id": "quite"
@@ -527,20 +511,12 @@
         "id": "make-it-1"
       },
       {
-        "meaningEs": "llegar a tiempo a un lugar",
-        "pattern": "make it to + [place]",
-        "en": "Despite the awful traffic, we **made it** to the airport just in time.",
-        "es": "A pesar del tráfico horrible, **llegamos** al aeropuerto justo a tiempo.",
-        "note": null,
-        "id": "make-it-2"
-      },
-      {
         "meaningEs": "lograr cruzar o atravesar",
         "pattern": "make it across / down",
         "en": "We **made it across** the river safely before dark.",
         "es": "**Logramos cruzar** el río a salvo antes de que oscureciera.",
         "note": "Puedes cambiar la preposición según el movimiento: 'make it up' (subir), 'make it down' (bajar), 'make it back' (volver).",
-        "id": "make-it-3"
+        "id": "make-it-2"
       },
       {
         "meaningEs": "sobrevivir o superar una crisis o etapa difícil",
@@ -548,7 +524,7 @@
         "en": "The doctors were worried at first, but he **made it through** the surgery.",
         "es": "Al principio los médicos estaban preocupados, pero él **logró superar** la cirugía.",
         "note": "También se usa solo para etapas difíciles: 'It was a brutal year, but we made it through'.",
-        "id": "make-it-4"
+        "id": "make-it-3"
       },
       {
         "meaningEs": "triunfar o abrirse paso en un sector",
@@ -556,7 +532,7 @@
         "en": "He finally **made it** in the music industry after years of hard work.",
         "es": "Finalmente **triunfó** en la industria musical después de años de esfuerzo.",
         "note": "Suele decirse también 'We made it!' = '¡Lo logramos!'.",
-        "id": "make-it-5"
+        "id": "make-it-4"
       }
     ],
     "id": "make-it"
@@ -665,14 +641,6 @@
         "es": "**Ser** honesto es fundamental en cualquier relación cercana.",
         "note": "Cuando un verbo funciona como sujeto al principio de la oración ('Ser honesto es...'), en inglés se usa en gerundio ('-ing'), no 'To be'.",
         "id": "being-3"
-      },
-      {
-        "meaningEs": "estar portándose cruel, pesado o grosero en este momento",
-        "pattern": "be + being (so) mean",
-        "en": "Stop **being** so **mean** to your little brother—he was only trying to help.",
-        "es": "Deja de **ser** tan **grosero** con tu hermanito; solo estaba intentando ayudar.",
-        "note": "Aclara tu duda sobre 'being mean': aquí 'mean' no es el verbo 'significar', sino el adjetivo 'cruel / mala onda / pesado' (ficha 'mean-1'), y 'is/are being' indica una actitud puntual en este momento, distinta de cómo es la persona siempre.",
-        "id": "being-4"
       }
     ],
     "id": "being"
@@ -1280,30 +1248,6 @@
     "id": "otherwise"
   },
   {
-    "slug": "brand-awareness",
-    "term": "brand awareness",
-    "pos": "phrase",
-    "pronunciationEs": "BRÁND a-UÉR-nes",
-    "ipa": "/brænd əˈwernəs/",
-    "tags": [
-      "work"
-    ],
-    "sourceIds": [
-      34
-    ],
-    "senses": [
-      {
-        "meaningEs": "reconocimiento o notoriedad de marca entre el público",
-        "pattern": "raise / build brand awareness",
-        "en": "The company conducted an ad campaign to raise **brand awareness** among young consumers.",
-        "es": "La empresa llevó a cabo una campaña publicitaria para aumentar el **reconocimiento de marca** entre los consumidores jóvenes.",
-        "note": "En marketing, 'brand awareness' mide qué tanto conoce y recuerda la gente una marca. Verbos típicos: 'raise', 'build' o 'boost' + 'brand awareness'.",
-        "id": "brand-awareness-1"
-      }
-    ],
-    "id": "brand-awareness"
-  },
-  {
     "slug": "deadline",
     "term": "deadline",
     "pos": "noun",
@@ -1433,27 +1377,19 @@
         "id": "so-much-as-1"
       },
       {
-        "meaningEs": "sino más bien (para redefinir algo)",
-        "pattern": "not A, so much as B",
-        "en": "AI isn't a replacement for good teachers **so much as** a tool to support them.",
-        "es": "La IA no es un reemplazo de los buenos profesores, **sino más bien** una herramienta para apoyarlos.",
-        "note": null,
-        "id": "so-much-as-2"
-      },
-      {
         "meaningEs": "ni siquiera (después de 'without' o una negación)",
         "pattern": "without so much as + noun",
         "en": "He walked right past me without **so much as** a hello.",
         "es": "Pasó justo frente a mí sin **ni siquiera** decir hola.",
         "note": "Uso enfático muy común en series para remarcar que alguien no hizo ni lo mínimo.",
-        "id": "so-much-as-3"
+        "id": "so-much-as-2"
       }
     ],
     "id": "so-much-as"
   },
   {
     "slug": "along",
-    "term": "along",
+    "term": "along / go along with",
     "pos": "adverb",
     "pronunciationEs": "a-LÓNG",
     "ipa": "/əˈlɔːŋ/",
@@ -1751,14 +1687,6 @@
         "es": "**Hasta ahora**, hemos completado la mitad del proyecto y todo va según lo previsto.",
         "note": "Suele combinarse con presente perfecto ('have completed') para hablar de avances acumulados hasta hoy.",
         "id": "so-far-1"
-      },
-      {
-        "meaningEs": "hasta ahora, por lo que va de",
-        "pattern": "clause + so far",
-        "en": "How are you liking the new series **so far**?",
-        "es": "¿Qué te está pareciendo la nueva serie **hasta ahora**?",
-        "note": "Otra frase hecha muy común: 'So far, so good' ('Hasta ahora, todo bien').",
-        "id": "so-far-2"
       }
     ],
     "id": "so-far"
@@ -1794,20 +1722,12 @@
         "id": "wrap-up-2"
       },
       {
-        "meaningEs": "resumir o sintetizar (puntos clave)",
-        "pattern": "wrap up + findings/points",
-        "en": "Can you **wrap up** the main findings of the report in two minutes?",
-        "es": "¿Puedes **resumir** los hallazgos principales del informe en dos minutos?",
-        "note": null,
-        "id": "wrap-up-3"
-      },
-      {
         "meaningEs": "abrigarse bien (ponerse ropa de abrigo)",
         "pattern": "wrap up (warm)",
         "en": "Make sure to **wrap up** before heading outside—it's freezing.",
         "es": "Asegúrate de **abrigarte bien** antes de salir; está helando.",
         "note": "También significa envolver algo, especialmente un regalo ('wrap up a present').",
-        "id": "wrap-up-4"
+        "id": "wrap-up-3"
       }
     ],
     "id": "wrap-up"
@@ -1886,28 +1806,12 @@
         "id": "steady-2"
       },
       {
-        "meaningEs": "continuo, constante, ininterrumpido",
-        "pattern": "steady + flow/pace",
-        "en": "There was a **steady** flow of traffic on the highway all afternoon.",
-        "es": "Hubo un flujo **continuo** de tráfico en la autopista durante toda la tarde.",
-        "note": "Para el adverbio estándar se usa 'steadily' ('The rain fell steadily throughout the night').",
-        "id": "steady-3"
-      },
-      {
         "meaningEs": "estabilizar, sostener firme (verbo)",
         "pattern": "steady + object / oneself",
         "en": "He **steadied** the ladder against the wall before climbing up.",
         "es": "**Estabilizó** la escalera contra la pared antes de subir.",
         "note": "Reflexivo: 'She steadied herself by grabbing the railing' (se afirmó agarrándose del barandal).",
-        "id": "steady-4"
-      },
-      {
-        "meaningEs": "mantenerse quieto o firme",
-        "pattern": "hold steady",
-        "en": "**Hold steady** for a second and don't move while I take the photo.",
-        "es": "**Mantente firme** un segundo y no te muevas mientras tomo la foto.",
-        "note": null,
-        "id": "steady-5"
+        "id": "steady-3"
       },
       {
         "meaningEs": "mantener el rumbo, seguir firme y sin cambios (modismo)",
@@ -1915,7 +1819,7 @@
         "en": "The captain ordered, '**Steady as she goes**,' as the ship pushed through the storm.",
         "es": "El capitán ordenó: '**Mantengan el rumbo**', mientras el barco avanzaba en medio de la tormenta.",
         "note": "Expresión náutica que también se usa en el trabajo para decir 'sigamos así, con calma y sin desvíos'.",
-        "id": "steady-6"
+        "id": "steady-4"
       }
     ],
     "id": "steady"
@@ -1983,22 +1887,6 @@
         "es": "Estudió durante semanas y aprobó el examen final **con honores**.",
         "note": "Proviene del lenguaje naval antiguo, cuando los barcos regresaban victoriosos con sus banderas ('colors') ondeando en lo alto.",
         "id": "with-flying-colors-1"
-      },
-      {
-        "meaningEs": "con éxito rotundo, sin ningún problema",
-        "pattern": "pass an audit/test with flying colors",
-        "en": "The new software passed the security audit **with flying colors**.",
-        "es": "El nuevo software superó la auditoría de seguridad **con éxito rotundo**.",
-        "note": null,
-        "id": "with-flying-colors-2"
-      },
-      {
-        "meaningEs": "de maravilla, saliendo perfecto de algo difícil",
-        "pattern": "come through ... with flying colors",
-        "en": "Everyone was nervous before the operation, but he came through the surgery **with flying colors**.",
-        "es": "Todos estaban nerviosos antes de la operación, pero él salió de la cirugía **de maravilla**.",
-        "note": null,
-        "id": "with-flying-colors-3"
       }
     ],
     "id": "with-flying-colors"
@@ -2081,22 +1969,6 @@
         "es": "**Se las arreglaron** con lo poco que tenían.",
         "note": "Sin objeto directo, 'manage' significa arreglárselas o poder con la situación (por ejemplo, 'I can manage' = 'yo me las arreglo').",
         "id": "manage-3"
-      },
-      {
-        "meaningEs": "lograr conseguir (en contextos competitivos)",
-        "pattern": "manage to + [verb]",
-        "en": "He **managed to** get a job despite the tough competition.",
-        "es": "**Logró** conseguir un trabajo a pesar de la dura competencia.",
-        "note": null,
-        "id": "manage-4"
-      },
-      {
-        "meaningEs": "bien gestionado, bien administrado",
-        "pattern": "well-managed + [noun]",
-        "en": "It is a **well-managed** organization with clear goals.",
-        "es": "Es una organización **bien gestionada** con objetivos claros.",
-        "note": "Se forma el adjetivo compuesto 'well-managed' (con guion antes del sustantivo) para hablar de empresas o equipos organizados.",
-        "id": "manage-5"
       }
     ],
     "id": "manage"
@@ -2122,30 +1994,6 @@
         "es": "Ella realmente **se parece** a su madre; tienen los mismos ojos.",
         "note": "Es inseparable: siempre va 'take after + persona' (nunca 'take someone after'). Solo se usa con familiares de generaciones anteriores, no con amigos ni desconocidos.",
         "id": "take-after-1"
-      },
-      {
-        "meaningEs": "parecerse en carácter o hábitos",
-        "pattern": "take after + [family member]",
-        "en": "He **takes after** his father when it comes to being organized.",
-        "es": "**Se parece** a su padre en lo organizado que es.",
-        "note": null,
-        "id": "take-after-2"
-      },
-      {
-        "meaningEs": "heredar un talento o habilidad de alguien",
-        "pattern": "take after + [family member] + with",
-        "en": "You **take after** your grandfather with your talent for music.",
-        "es": "**Te pareces** a tu abuelo en tu talento para la música.",
-        "note": null,
-        "id": "take-after-3"
-      },
-      {
-        "meaningEs": "parecerse a (en pregunta)",
-        "pattern": "take after + [family member]",
-        "en": "Do you think I **take after** my dad?",
-        "es": "¿Crees que **me parezco** a mi papá?",
-        "note": null,
-        "id": "take-after-4"
       }
     ],
     "id": "take-after"
@@ -2260,14 +2108,6 @@
         "es": "Esta aplicación es el **complemento** perfecto para el software principal.",
         "note": "También se ve en 'companion guide' o 'companion app' para herramientas o libros complementarios.",
         "id": "companion-2"
-      },
-      {
-        "meaningEs": "acompañante (en un evento o viaje)",
-        "pattern": "bring a companion",
-        "en": "All guests are invited to bring a **companion** to the gala.",
-        "es": "Todos los invitados pueden traer a un **acompañante** a la gala.",
-        "note": "En eventos informales también se usa mucho 'plus-one' ('bring a plus-one').",
-        "id": "companion-3"
       }
     ],
     "id": "companion"
@@ -2359,22 +2199,6 @@
         "es": "Es un plan complicado, pero creo que podemos **lograrlo**.",
         "note": "Es separable; cuando el objeto es un pronombre como 'it', debe ir en medio ('pull it off', nunca 'pull off it').",
         "id": "pull-off-1"
-      },
-      {
-        "meaningEs": "conseguir una hazaña o resultado inesperado",
-        "pattern": "pull + [it] + off",
-        "en": "No one thought the team could win, but they somehow **pulled** it **off**.",
-        "es": "Nadie pensó que el equipo pudiera ganar, pero de alguna manera lo **consiguieron**.",
-        "note": null,
-        "id": "pull-off-2"
-      },
-      {
-        "meaningEs": "sacar adelante con éxito (una actuación, evento o estilo)",
-        "pattern": "pull off + [noun]",
-        "en": "Only a true professional can **pull off** a performance like that.",
-        "es": "Solo un verdadero profesional puede **sacar adelante** una actuación como esa.",
-        "note": "También se usa con ropa o estilos para decir que alguien sabe lucir algo difícil: 'She can really pull off that jacket'.",
-        "id": "pull-off-3"
       }
     ],
     "id": "pull-off"
@@ -2400,22 +2224,6 @@
         "es": "Es tan **arrogante**; cree que es mejor que todos los demás.",
         "note": "Adjetivo informal con matiz negativo: indica exceso de confianza que resulta molesto.",
         "id": "cocky-1"
-      },
-      {
-        "meaningEs": "presumido, engreído, petulante",
-        "pattern": "a cocky smile / attitude",
-        "en": "She walked into the room with a **cocky** smile on her face.",
-        "es": "Entró en la habitación con una sonrisa **presumida** en el rostro.",
-        "note": null,
-        "id": "cocky-2"
-      },
-      {
-        "meaningEs": "creído, confiado de más",
-        "pattern": "get too cocky",
-        "en": "Don't get too **cocky** just because you won one game.",
-        "es": "No te pongas tan **creído** solo porque ganaste un partido.",
-        "note": null,
-        "id": "cocky-3"
       }
     ],
     "id": "cocky"
@@ -2443,20 +2251,12 @@
         "id": "rain-check-1"
       },
       {
-        "meaningEs": "posponer un plan específico para otro momento",
-        "pattern": "take a rain check (this time)",
-        "en": "Thanks for inviting me to the movies, but I'll have to **take a rain check** this time.",
-        "es": "Gracias por invitarme al cine, pero esta vez tendré que **dejarlo para otra ocasión**.",
-        "note": "El origen viene del béisbol en EE. UU.: si llovía, daban un boleto ('rain check') para entrar a un partido futuro.",
-        "id": "rain-check-2"
-      },
-      {
         "meaningEs": "vale para comprar un producto agotado al precio de oferta",
         "pattern": "give someone a rain check",
         "en": "The item you want is out of stock, but we can give you a **rain check**.",
         "es": "El artículo que buscas está agotado, pero podemos darte un **vale para comprarlo más adelante**.",
         "note": "Uso comercial literal en tiendas de Norteamérica cuando se agota un producto en promoción.",
-        "id": "rain-check-3"
+        "id": "rain-check-2"
       }
     ],
     "id": "rain-check"
@@ -2489,14 +2289,6 @@
         "es": "Perdí el tren **anterior**.",
         "note": "Adjetivo delante de un sustantivo para referirse a un evento, turno o versión previa.",
         "id": "earlier-2"
-      },
-      {
-        "meaningEs": "antes, hace un rato, más temprano",
-        "pattern": "[verb] + earlier",
-        "en": "We discussed this **earlier**.",
-        "es": "Hablamos de esto **antes**.",
-        "note": "También es adverbio cuando va solo al final de la frase para referirse a algo ocurrido más temprano ese mismo día o en una charla previa (no es sustantivo).",
-        "id": "earlier-3"
       }
     ],
     "id": "earlier"
@@ -2522,22 +2314,6 @@
         "es": "Varios problemas inesperados **surgieron** durante el proyecto.",
         "note": "Verbo irregular: arise - arose - arisen. Es algo más formal que 'come up'.",
         "id": "arise-1"
-      },
-      {
-        "meaningEs": "presentarse o surgir (una oportunidad)",
-        "pattern": "the opportunity arises",
-        "en": "I accepted the offer as soon as the opportunity **arose**.",
-        "es": "Acepté la oferta tan pronto como **surgió** la oportunidad.",
-        "note": null,
-        "id": "arise-2"
-      },
-      {
-        "meaningEs": "surgir (dudas, preguntas o imprevistos)",
-        "pattern": "if any questions arise",
-        "en": "If any further questions **arise**, please do not hesitate to contact us.",
-        "es": "Si **surge** alguna otra pregunta, por favor no dude en contactarnos.",
-        "note": "Fórmula muy común en correos formales y atención al cliente.",
-        "id": "arise-3"
       }
     ],
     "id": "arise"
@@ -2564,28 +2340,12 @@
         "id": "beg-1"
       },
       {
-        "meaningEs": "suplicar o pedir algo (comida, ayuda, perdón)",
-        "pattern": "beg for + [noun]",
-        "en": "The stray dog looked so hungry that it seemed to **beg** for food.",
-        "es": "El perro callejero parecía tan hambriento que daba la impresión de estar **suplicando** comida.",
-        "note": "También significa 'mendigar' en la calle ('beg for money').",
-        "id": "beg-2"
-      },
-      {
-        "meaningEs": "te lo ruego, te lo suplico",
-        "pattern": "I beg you",
-        "en": "**I beg you**, don't forget to lock the door before leaving.",
-        "es": "**Te lo ruego**, no olvides cerrar la puerta con llave antes de salir.",
-        "note": null,
-        "id": "beg-3"
-      },
-      {
         "meaningEs": "plantear o hacer surgir una pregunta obvia",
         "pattern": "beg the question",
         "en": "This situation **begs the question**: what should we do next?",
         "es": "Esta situación **plantea la pregunta**: ¿qué deberíamos hacer ahora?",
         "note": "En el inglés actual suele usarse como 'suscitar la pregunta', aunque en lógica formal significa dar por sentado aquello que se intenta demostrar.",
-        "id": "beg-4"
+        "id": "beg-2"
       }
     ],
     "id": "beg"
@@ -2647,20 +2407,12 @@
     ],
     "senses": [
       {
-        "meaningEs": "pedir o encargar a alguien que haga algo (en futuro)",
-        "pattern": "will have + [someone] + [base verb]",
-        "en": "Leave the invoice on my desk and I'll **have** accounting **process** it right away.",
-        "es": "Deja la factura en mi escritorio y **haré que** contabilidad la **procese** de inmediato.",
-        "note": "Estructura causativa: 'have + persona + verbo base SIN to' (nunca 'to process'). Ideal para delegar sin sonar autoritario.",
-        "id": "have-someone-do-1"
-      },
-      {
         "meaningEs": "hacer que un profesional o técnico arregle algo",
         "pattern": "have + [someone] + [base verb]",
         "en": "They **had** the technician **fix** the issue before the event started.",
         "es": "**Hicieron que** el técnico **solucionara** el problema antes de que empezara el evento.",
         "note": null,
-        "id": "have-someone-do-2"
+        "id": "have-someone-do-1"
       },
       {
         "meaningEs": "pedir amablemente que alguien envíe o devuelva algo",
@@ -2668,15 +2420,7 @@
         "en": "Could you just **have** her **send** me the signed documents by the end of the day?",
         "es": "¿Podrías **pedirle que** me **envíe** los documentos firmados antes del final del día?",
         "note": "A diferencia de 'have', con 'ask' o 'tell' sí se usa 'to': 'ask her to send me...'.",
-        "id": "have-someone-do-3"
-      },
-      {
-        "meaningEs": "pedir que alguien te devuelva la llamada",
-        "pattern": "have him/her + call back",
-        "en": "When Mark gets out of his meeting, could you **have** him **call** me back?",
-        "es": "Cuando Mark salga de su reunión, ¿podrías **pedirle que** me **devuelva** la llamada?",
-        "note": null,
-        "id": "have-someone-do-4"
+        "id": "have-someone-do-2"
       }
     ],
     "id": "have-someone-do"
@@ -2701,14 +2445,6 @@
         "es": "**Con el tiempo**, se volvió más seguro de sus habilidades.",
         "note": "Indica un cambio gradual a lo largo de semanas, meses o años. No confundir con 'overtime' (junto), que significa horas extras de trabajo.",
         "id": "over-time-1"
-      },
-      {
-        "meaningEs": "a lo largo del tiempo, con el paso del tiempo",
-        "pattern": "[verb] + over time",
-        "en": "The landscape has changed significantly **over time**.",
-        "es": "El paisaje ha cambiado significativamente **con el tiempo**.",
-        "note": null,
-        "id": "over-time-2"
       }
     ],
     "id": "over-time"
@@ -2734,22 +2470,6 @@
         "es": "En el aniversario, un grupo local **recreará** la fundación del pueblo.",
         "note": "También puede verse escrito como 're-enact' con guion.",
         "id": "reenact-1"
-      },
-      {
-        "meaningEs": "reconstruir o volver a representar una escena",
-        "pattern": "reenact + [what happened]",
-        "en": "The police asked the witness to **reenact** what he saw.",
-        "es": "La policía le pidió al testigo que **recreara** lo que vio.",
-        "note": null,
-        "id": "reenact-2"
-      },
-      {
-        "meaningEs": "imitar o actuar de nuevo un momento vivido",
-        "pattern": "reenact + [moment]",
-        "en": "He loves to **reenact** that funny moment from our vacation.",
-        "es": "Le encanta **recrear** ese momento gracioso de nuestras vacaciones.",
-        "note": null,
-        "id": "reenact-3"
       }
     ],
     "id": "reenact"
@@ -2784,28 +2504,12 @@
         "id": "peep-2"
       },
       {
-        "meaningEs": "asomarse apenas",
-        "pattern": "peep out (from)",
-        "en": "The sun **peeped out** from behind the clouds.",
-        "es": "El sol se **asomó** por detrás de las nubes.",
-        "note": null,
-        "id": "peep-3"
-      },
-      {
-        "meaningEs": "echar un vistazo rápido",
-        "pattern": "take a peep at + [something]",
-        "en": "**Take a peep** at this new book I bought.",
-        "es": "**Echa un vistazo** a este libro nuevo que compré.",
-        "note": "En EE. UU. también es muy común decir 'take a peek at'.",
-        "id": "peep-4"
-      },
-      {
         "meaningEs": "mirilla de una puerta",
         "pattern": "peephole",
         "en": "Look through the **peephole** before opening the door.",
         "es": "Mira por la **mirilla** antes de abrir la puerta.",
         "note": "Se escribe en una sola palabra: 'peephole'.",
-        "id": "peep-5"
+        "id": "peep-3"
       }
     ],
     "id": "peep"
@@ -2864,22 +2568,6 @@
         "es": "Estoy agotado; solo necesito **acostarme** unos veinte minutos.",
         "note": "No confundir 'lie' (recostarse: lie - lay - lain) con 'lay' (poner algo sobre una superficie: lay - laid - laid).",
         "id": "lie-down-1"
-      },
-      {
-        "meaningEs": "recostarse (en un diván o camilla)",
-        "pattern": "lie down on + [surface]",
-        "en": "The doctor asked me to **lie down** on the exam table.",
-        "es": "El médico me pidió que me **recostara** en la camilla.",
-        "note": null,
-        "id": "lie-down-2"
-      },
-      {
-        "meaningEs": "acostarse (en el diván de un terapeuta)",
-        "pattern": "line up to lie down",
-        "en": "They may have plenty of issues, but I doubt they're lining up to **lie down** on Dr. Phil's couch.",
-        "es": "Puede que tengan muchos problemas, pero dudo que estén haciendo fila para **acostarse** en el diván de Dr. Phil.",
-        "note": "'Line up' significa hacer fila. 'Couch' se usa tanto para sofá como para diván psicológico.",
-        "id": "lie-down-3"
       }
     ],
     "id": "lie-down"
@@ -2971,20 +2659,12 @@
         "id": "wide-1"
       },
       {
-        "meaningEs": "amplio, vasto (en conocimientos o cultura)",
-        "pattern": "a wide knowledge of + [subject]",
-        "en": "He has a **wide** knowledge of literature.",
-        "es": "Él tiene un conocimiento **amplio** de la literatura.",
-        "note": null,
-        "id": "wide-2"
-      },
-      {
         "meaningEs": "amplio (en variedad o gama)",
         "pattern": "a wide range of + [noun]",
         "en": "The store offers a **wide** range of local products.",
         "es": "La tienda ofrece una **amplia** variedad de productos locales.",
         "note": "'A wide range of' o 'a wide variety of' son expresiones clave en inglés cotidiano y laboral.",
-        "id": "wide-3"
+        "id": "wide-2"
       }
     ],
     "id": "wide"
@@ -3046,28 +2726,12 @@
         "id": "regard-1"
       },
       {
-        "meaningEs": "en cuanto a, respecto a",
-        "pattern": "in regard to + [noun]",
-        "en": "**In regard to** your proposal, we have some concerns about its feasibility.",
-        "es": "**En cuanto a** su propuesta, tenemos algunas dudas sobre su viabilidad.",
-        "note": "También existe 'with regard to'. En escritura formal se evita agregar 's' ('in regards to').",
-        "id": "regard-2"
-      },
-      {
         "meaningEs": "ser considerado como",
         "pattern": "be regarded as + noun",
         "en": "He is **regarded as** the best cardiologist in the city.",
         "es": "Es **considerado** el mejor cardiólogo de la ciudad.",
         "note": "En pasado/participio ('regarded') se pronuncia ri-GÁR-did (/rɪˈɡɑːrdɪd/). Siempre lleva 'as'.",
-        "id": "regard-3"
-      },
-      {
-        "meaningEs": "muy respetado o prestigioso",
-        "pattern": "highly regarded + noun",
-        "en": "She is a **highly regarded** scientist for her groundbreaking research.",
-        "es": "Es una científica **muy respetada** por su investigación innovadora.",
-        "note": "'Groundbreaking' significa pionero o innovador.",
-        "id": "regard-4"
+        "id": "regard-2"
       },
       {
         "meaningEs": "observar o mirar a alguien con cierta actitud",
@@ -3075,7 +2739,7 @@
         "en": "The teacher **regarded** the late student with suspicion.",
         "es": "El profesor **observó** al estudiante que llegó tarde con sospecha.",
         "note": null,
-        "id": "regard-5"
+        "id": "regard-3"
       },
       {
         "meaningEs": "respeto / sin importar",
@@ -3083,7 +2747,7 @@
         "en": "She treats everyone with **regard**, **regardless** of their background.",
         "es": "Ella trata a todos con **respeto**, **independientemente** de su origen.",
         "note": "'Regardless of' equivale a 'sin importar'.",
-        "id": "regard-6"
+        "id": "regard-4"
       }
     ],
     "id": "regard"
@@ -3168,30 +2832,6 @@
         "es": "Pasamos toda la tarde **haciendo turismo** en el casco antiguo.",
         "note": "Es un sustantivo incontable (nunca lleva 's'). Se combina muy seguido con 'go': 'go sightseeing'.",
         "id": "sightseeing-1"
-      },
-      {
-        "meaningEs": "turismo, visitas turísticas",
-        "pattern": "sightseeing in + [place]",
-        "en": "**Sightseeing** in New York includes visiting the Statue of Liberty and Central Park.",
-        "es": "**Hacer turismo** en Nueva York incluye visitar la Estatua de la Libertad y Central Park.",
-        "note": null,
-        "id": "sightseeing-2"
-      },
-      {
-        "meaningEs": "recorrido turístico",
-        "pattern": "sightseeing tour",
-        "en": "They hired a guide for their **sightseeing** tour around the city.",
-        "es": "Contrataron a un guía para su recorrido **turístico** por la ciudad.",
-        "note": null,
-        "id": "sightseeing-3"
-      },
-      {
-        "meaningEs": "salir a conocer lugares (en contraste con descansar)",
-        "pattern": "prefer X to sightseeing",
-        "en": "I prefer relaxing at the beach to **sightseeing** when I'm on vacation.",
-        "es": "Prefiero relajarme en la playa a **hacer turismo** cuando estoy de vacaciones.",
-        "note": "Después de 'prefer + gerundio' se usa 'to + gerundio' ('prefer relaxing to sightseeing').",
-        "id": "sightseeing-4"
       }
     ],
     "id": "sightseeing"
@@ -3220,20 +2860,12 @@
         "id": "rely-on-1"
       },
       {
-        "meaningEs": "contar con o depender de la ayuda de alguien",
-        "pattern": "relying on + [help/someone]",
-        "en": "Early explorers survived by **relying on** the help of Native American guides.",
-        "es": "Los primeros exploradores sobrevivieron **contando con** la ayuda de guías nativos americanos.",
-        "note": "No confundir 'rely on' (depender de / apoyarse en alguien) con 'trust' (confiar en la honestidad o palabra de alguien).",
-        "id": "rely-on-2"
-      },
-      {
         "meaningEs": "poder contar con alguien (confianza práctica)",
         "pattern": "rely on + [someone] + (to verb)",
         "en": "You can always **rely on** Sarah to finish her part on time.",
         "es": "Siempre puedes **contar con** Sarah para que termine su parte a tiempo.",
         "note": null,
-        "id": "rely-on-3"
+        "id": "rely-on-2"
       }
     ],
     "id": "rely-on"
@@ -3320,55 +2952,6 @@
     "id": "involved"
   },
   {
-    "slug": "suitability",
-    "term": "suitability",
-    "pos": "noun",
-    "pronunciationEs": "su-ta-BÍ-la-ti",
-    "ipa": "/ˌsuːtəˈbɪləti/",
-    "tags": [
-      "work",
-      "formal"
-    ],
-    "sourceIds": [
-      81
-    ],
-    "senses": [
-      {
-        "meaningEs": "idoneidad (qué tan apto es alguien o algo)",
-        "pattern": "the suitability of + [someone/something] + for",
-        "en": "Evaluating the **suitability** of candidates for the job is a crucial part of the hiring process.",
-        "es": "Evaluar la **idoneidad** de los candidatos para el puesto es una parte crucial del proceso de contratación.",
-        "note": "Sustantivo derivado de 'suitable' (adecuado). Muy usado en entrevistas, recursos humanos y evaluaciones.",
-        "id": "suitability-1"
-      },
-      {
-        "meaningEs": "idoneidad o conveniencia de una herramienta",
-        "pattern": "the suitability of + [tool] + for",
-        "en": "The **suitability** of this software for educational purposes was thoroughly tested by the development team.",
-        "es": "La **idoneidad** de este software para fines educativos fue probada a fondo por el equipo de desarrollo.",
-        "note": "'Thoroughly' significa minuciosamente o a fondo.",
-        "id": "suitability-2"
-      },
-      {
-        "meaningEs": "aptitud o perfil adecuado para un rol",
-        "pattern": "determine someone's suitability for",
-        "en": "Her experience and skills were considered when determining her **suitability** for the leadership role.",
-        "es": "Se tuvieron en cuenta su experiencia y habilidades al determinar su **aptitud** para el puesto de liderazgo.",
-        "note": null,
-        "id": "suitability-3"
-      },
-      {
-        "meaningEs": "adecuación de un lugar o espacio",
-        "pattern": "the suitability of the venue",
-        "en": "The **suitability** of the venue for the conference depends on its capacity and technical facilities.",
-        "es": "La **adecuación** del lugar para la conferencia depende de su capacidad y equipamiento técnico.",
-        "note": "Ojo con el falso amigo: 'technical facilities' significa instalaciones o equipamiento técnico, no 'facilidades'.",
-        "id": "suitability-4"
-      }
-    ],
-    "id": "suitability"
-  },
-  {
     "slug": "other-than",
     "term": "other than",
     "pos": "connector",
@@ -3390,20 +2973,12 @@
         "id": "other-than-1"
       },
       {
-        "meaningEs": "excepto, salvo (con cosas)",
-        "pattern": "any/no + [noun] + other than",
-        "en": "She doesn't like any fruit **other than** apples.",
-        "es": "A ella no le gusta ninguna fruta **excepto** las manzanas.",
-        "note": null,
-        "id": "other-than-2"
-      },
-      {
         "meaningEs": "aparte de, más allá de (con acciones en -ing)",
         "pattern": "other than + [verb-ing]",
         "en": "I have no plans for the weekend **other than** studying.",
         "es": "No tengo planes para el fin de semana **aparte de** estudiar.",
         "note": "Cuando va seguido de un verbo, ese verbo suele ir en forma '-ing'.",
-        "id": "other-than-3"
+        "id": "other-than-2"
       }
     ],
     "id": "other-than"
@@ -3431,20 +3006,12 @@
         "id": "toil-1"
       },
       {
-        "meaningEs": "bregar o trabajar sin descanso",
-        "pattern": "toil from dawn to dusk",
-        "en": "He **toiled** from dawn to dusk.",
-        "es": "**Trabajó sin descanso** desde el amanecer hasta el anochecer.",
-        "note": null,
-        "id": "toil-2"
-      },
-      {
         "meaningEs": "esfuerzo duro, faena agotadora",
         "pattern": "years of toil",
         "en": "After years of hard **toil**, she finally built a successful company.",
         "es": "Tras años de **duro esfuerzo**, por fin construyó una empresa exitosa.",
         "note": "También puede usarse como sustantivo incontable para referirse a un trabajo muy pesado.",
-        "id": "toil-3"
+        "id": "toil-2"
       }
     ],
     "id": "toil"
@@ -3521,20 +3088,12 @@
         "id": "pressing-1"
       },
       {
-        "meaningEs": "urgente, imperiosa (una necesidad)",
-        "pattern": "a pressing need to + [verb]",
-        "en": "She felt a **pressing** need to finish her assignment before the deadline.",
-        "es": "Sintió la **urgente** necesidad de terminar su tarea antes de la fecha límite.",
-        "note": null,
-        "id": "pressing-2"
-      },
-      {
         "meaningEs": "ir justo o corto de tiempo (frase relacionada con 'press')",
         "pattern": "be pressed for time",
         "en": "I'd love to stay and chat, but I'm a bit **pressed** for time.",
         "es": "Me encantaría quedarme a charlar, pero voy un poco **corto de tiempo**.",
         "note": "Expresión muy natural en inglés hablado con el participio 'pressed'.",
-        "id": "pressing-3"
+        "id": "pressing-2"
       }
     ],
     "id": "pressing"
@@ -3560,22 +3119,6 @@
         "es": "Estaba **un poco** decepcionado con los resultados.",
         "note": "En conversación informal suele sonar más natural usar 'a little' o 'a bit' ('a bit disappointed'); 'somewhat' es algo más formal.",
         "id": "somewhat-1"
-      },
-      {
-        "meaningEs": "algo, medianamente",
-        "pattern": "somewhat + [adjective]",
-        "en": "The final exam was **somewhat** difficult.",
-        "es": "El examen final fue **algo** difícil.",
-        "note": "En inglés hablado cotidiano suelen preferirse 'kind of' o 'pretty' ('pretty difficult').",
-        "id": "somewhat-2"
-      },
-      {
-        "meaningEs": "un tanto, en cierta medida",
-        "pattern": "somewhat different from",
-        "en": "The new version of the software is **somewhat** different from the old one.",
-        "es": "La nueva versión del software es **un tanto** diferente de la antigua.",
-        "note": "En contextos informales también funciona muy bien 'a little' o 'slightly'.",
-        "id": "somewhat-3"
       }
     ],
     "id": "somewhat"
@@ -3601,22 +3144,6 @@
         "es": "El título del artículo estaba diseñado para **engañar** a los lectores.",
         "note": "Verbo irregular: mislead - misled - misled. No siempre implica una mentira directa, sino dar una impresión falsa.",
         "id": "mislead-1"
-      },
-      {
-        "meaningEs": "dar una idea equivocada, ilusionar sin querer",
-        "pattern": "mislead + [someone]",
-        "en": "I'm sorry if I **misled** you, but I only see you as a friend.",
-        "es": "Siento si te **di una idea equivocada**, pero solo te veo como un amigo.",
-        "note": "Muy común en relaciones personales cuando alguien malinterpreta las intenciones de otro.",
-        "id": "mislead-2"
-      },
-      {
-        "meaningEs": "confundir o llevar a conclusiones erróneas",
-        "pattern": "mislead + [people]",
-        "en": "Statistics can **mislead** people if you don't provide the full context.",
-        "es": "Las estadísticas pueden **confundir** a la gente si no proporcionas el contexto completo.",
-        "note": "El adjetivo relacionado es 'misleading' (engañoso).",
-        "id": "mislead-3"
       }
     ],
     "id": "mislead"
@@ -3650,22 +3177,6 @@
         "es": "El tiempo puede ayudar a **sanar** las heridas emocionales.",
         "note": null,
         "id": "heal-2"
-      },
-      {
-        "meaningEs": "cicatrizar, sanar por completo",
-        "pattern": "the wound heals",
-        "en": "The doctor said the wound would **heal** completely in two weeks.",
-        "es": "El doctor dijo que la herida **sanaría** por completo en dos semanas.",
-        "note": null,
-        "id": "heal-3"
-      },
-      {
-        "meaningEs": "recuperarse o sanar física y emocionalmente",
-        "pattern": "heal physically and emotionally",
-        "en": "After the accident, it took him a long time to **heal** both physically and emotionally.",
-        "es": "Después del accidente, le tomó mucho tiempo **sanar** tanto física como emocionalmente.",
-        "note": null,
-        "id": "heal-4"
       }
     ],
     "id": "heal"
@@ -3732,30 +3243,6 @@
         "es": "¿Puedes decirme cuál es la capital de Kazajistán **de memoria**?",
         "note": "Es una expresión idiomática (no literal): significa responder al instante de memoria, sin consultar datos ni pensarlo mucho. El posesivo cambia según la persona (my, your, his, her).",
         "id": "off-the-top-of-my-head-1"
-      },
-      {
-        "meaningEs": "así de memoria, de cabeza",
-        "pattern": "not know + [something] + off the top of my head",
-        "en": "I don't know the exact number **off the top of my head**, but I know it's a lot.",
-        "es": "No sé el número exacto **de memoria**, pero sé que es muchísimo.",
-        "note": null,
-        "id": "off-the-top-of-my-head-2"
-      },
-      {
-        "meaningEs": "calculando de memoria, así sin más",
-        "pattern": "Off the top of my head, I'd say...",
-        "en": "**Off the top of my head**, I would say that the movie was released in 2008.",
-        "es": "**Así de memoria**, diría que la película se estrenó en 2008.",
-        "note": null,
-        "id": "off-the-top-of-my-head-3"
-      },
-      {
-        "meaningEs": "de forma improvisada o sin verificar",
-        "pattern": "give an answer off the top of my head",
-        "en": "I can't give you an exact answer **off the top of my head**, but I'll look it up and get back to you.",
-        "es": "No puedo darte una respuesta exacta **de buenas a primeras**, pero lo busco y te aviso.",
-        "note": "'Get back to someone' significa responderle o volver a comunicarse con esa persona más tarde.",
-        "id": "off-the-top-of-my-head-4"
       }
     ],
     "id": "off-the-top-of-my-head"
@@ -3887,28 +3374,12 @@
         "id": "such-2"
       },
       {
-        "meaningEs": "tan grande, tremendo (antes de un sustantivo sin adjetivo)",
-        "pattern": "such a/an + [noun]",
-        "en": "It was **such** a surprise to see her at the party.",
-        "es": "Fue una sorpresa **tan grande** verla en la fiesta.",
-        "note": "Puede acompañar directamente a un sustantivo contable singular sin necesidad de adjetivo para dar énfasis.",
-        "id": "such-3"
-      },
-      {
         "meaningEs": "tal, tanta (con sustantivos incontables)",
         "pattern": "such + [uncountable noun]",
         "en": "**Such** kindness is rare these days.",
         "es": "**Tal** amabilidad es rara en estos días.",
         "note": "Con sustantivos incontables (como 'kindness', 'luck' o 'weather') no lleva 'a/an'.",
-        "id": "such-4"
-      },
-      {
-        "meaningEs": "tales, tantas (con sustantivos plurales)",
-        "pattern": "such + [plural noun]",
-        "en": "They are facing **such** difficulties with the new project.",
-        "es": "Están enfrentando **tantas** dificultades con el nuevo proyecto.",
-        "note": "Con sustantivos en plural tampoco se usa 'a/an'.",
-        "id": "such-5"
+        "id": "such-3"
       }
     ],
     "id": "such"
@@ -4013,7 +3484,7 @@
         "pattern": "Is that okay with you?",
         "en": "We need to reschedule the meeting to 3 p.m. **Is that okay with you**?",
         "es": "Necesitamos reprogramar la reunión para las 3 p. m. **¿Te parece bien?**",
-        "note": "También se usa 'Is that alright with you?' exactamente con el mismo sentido.",
+        "note": "También se usa 'Is that alright with you?' exactamente con el mismo sentido. Variantes equivalentes: 'Are you okay/fine with that?', 'Would that be okay with you?' y 'Is that acceptable to you?' (más formal).",
         "id": "is-that-okay-with-you-1"
       },
       {
@@ -4023,38 +3494,6 @@
         "es": "¿Qué tal si nos vemos en la cafetería al mediodía? **¿Te queda bien?**",
         "note": "Muy común en EE. UU. para confirmar horarios, fechas o planes; una respuesta natural es 'Yes, that works for me!'.",
         "id": "is-that-okay-with-you-2"
-      },
-      {
-        "meaningEs": "¿Estás de acuerdo con eso? / ¿Te parece bien?",
-        "pattern": "Are you okay with that?",
-        "en": "I decided to order pizza for dinner. **Are you okay with that**?",
-        "es": "Decidí pedir pizza para cenar. **¿Te parece bien?**",
-        "note": null,
-        "id": "is-that-okay-with-you-3"
-      },
-      {
-        "meaningEs": "¿Te parece bien? / ¿No tienes problema con eso?",
-        "pattern": "Are you fine with that?",
-        "en": "—I'll take the morning shift on Friday. **Are you fine with that?** —Yeah, works for me.",
-        "es": "—Yo tomo el turno de la mañana el viernes. **¿No tienes problema con eso?** —Sí, me viene bien.",
-        "note": "Equivale a 'Are you okay with that?' y suena muy natural en diálogos cotidianos o de trabajo.",
-        "id": "is-that-okay-with-you-4"
-      },
-      {
-        "meaningEs": "¿Te parecería bien? (petición más amable o tentativa)",
-        "pattern": "Would that be okay with you?",
-        "en": "I'd love to invite Sarah along too—**would that be okay with you**?",
-        "es": "Me encantaría invitar también a Sarah, **¿te parecería bien?**",
-        "note": "El uso de 'would' suaviza la pregunta cuando pides permiso o quieres ser muy considerado.",
-        "id": "is-that-okay-with-you-5"
-      },
-      {
-        "meaningEs": "¿Le parece aceptable? (registro formal o de negociación)",
-        "pattern": "Is that acceptable to you?",
-        "en": "We can offer a 5% discount instead of 10%. **Is that acceptable to you**?",
-        "es": "Podemos ofrecer un descuento del 5 % en lugar del 10 %. **¿Le parece aceptable?**",
-        "note": "Uso formal apropiado para negociaciones, acuerdos o atención al cliente.",
-        "id": "is-that-okay-with-you-6"
       }
     ],
     "id": "is-that-okay-with-you"
@@ -4080,22 +3519,6 @@
         "es": "No vas a ser **impecable** desde el primer día, pero puedes **mejorar** cada día.",
         "note": "'Flawless' viene de 'flaw' (defecto o falla) + '-less' (sin). 'Improve' significa mejorar.",
         "id": "flawless-1"
-      },
-      {
-        "meaningEs": "impecable (nivel de idioma o habilidad)",
-        "pattern": "practically flawless",
-        "en": "Her English is practically **flawless**, even though she moved here just two years ago.",
-        "es": "Su inglés es prácticamente **impecable**, aunque se mudó aquí hace apenas dos años.",
-        "note": null,
-        "id": "flawless-2"
-      },
-      {
-        "meaningEs": "impecable, sin errores (ejecución o presentación)",
-        "pattern": "a flawless + [performance/presentation]",
-        "en": "The team delivered a **flawless** presentation for the new client.",
-        "es": "El equipo hizo una presentación **impecable** para el nuevo cliente.",
-        "note": null,
-        "id": "flawless-3"
       }
     ],
     "id": "flawless"
@@ -4123,28 +3546,12 @@
         "id": "remain-1"
       },
       {
-        "meaningEs": "quedarse en un lugar",
-        "pattern": "remain at + [place]",
-        "en": "He **remained** at home while his family went out.",
-        "es": "Él **se quedó** en casa mientras su familia salía.",
-        "note": "En conversación cotidiana suele usarse más 'stay at home'.",
-        "id": "remain-2"
-      },
-      {
         "meaningEs": "quedar o subsistir después de algo",
         "pattern": "[things] + remain",
         "en": "Only a few ruins **remained** after the fire.",
         "es": "Solo **quedaron** unas pocas ruinas después del incendio.",
         "note": null,
-        "id": "remain-3"
-      },
-      {
-        "meaningEs": "seguir igual, permanecer sin cambios",
-        "pattern": "remain unchanged",
-        "en": "The facts **remained** unchanged despite further investigation.",
-        "es": "Los hechos **permanecieron** sin cambios a pesar de la investigación adicional.",
-        "note": null,
-        "id": "remain-4"
+        "id": "remain-2"
       },
       {
         "meaningEs": "restante o que queda disponible o pendiente (adjetivo)",
@@ -4152,7 +3559,7 @@
         "en": "We divided the **remaining** tasks evenly so everyone could log off before five.",
         "es": "Repartimos las tareas **restantes** de manera equitativa para que todos pudieran desconectarse antes de las cinco.",
         "note": "Como adjetivo, 'remaining' normalmente va antes del sustantivo ('the remaining time/items/budget'). En frases formales o técnicas también aparece después ('with three steps remaining').",
-        "id": "remain-5"
+        "id": "remain-3"
       }
     ],
     "id": "remain"
@@ -4261,36 +3668,12 @@
         "id": "kinda-1"
       },
       {
-        "meaningEs": "un poco / medio",
-        "pattern": "kinda + adjective",
-        "en": "That movie was **kinda** weird, honestly.",
-        "es": "Esa película estuvo **un poco** rara, la verdad.",
-        "note": null,
-        "id": "kinda-2"
-      },
-      {
         "meaningEs": "como que / más o menos (suaviza un verbo)",
         "pattern": "kinda + verb",
         "en": "I **kinda** think we should leave before traffic gets worse.",
         "es": "**Como que** pienso que deberíamos irnos antes de que empeore el tráfico.",
         "note": null,
-        "id": "kinda-3"
-      },
-      {
-        "meaningEs": "como que tener ganas de",
-        "pattern": "kinda feel like",
-        "en": "I **kinda** feel like ordering pizza tonight.",
-        "es": "**Como que** tengo ganas de pedir pizza esta noche.",
-        "note": null,
-        "id": "kinda-4"
-      },
-      {
-        "meaningEs": "bastante / algo (agradable)",
-        "pattern": "kinda + adjective",
-        "en": "It was **kinda** nice seeing everyone again after so long.",
-        "es": "Fue **algo** agradable volver a ver a todos después de tanto tiempo.",
-        "note": null,
-        "id": "kinda-5"
+        "id": "kinda-2"
       }
     ],
     "id": "kinda"
@@ -4318,20 +3701,12 @@
         "id": "likelihood-1"
       },
       {
-        "meaningEs": "posibilidad / probabilidad",
-        "pattern": "what's the likelihood that",
-        "en": "What's the **likelihood** that we'll get a refund if we cancel now?",
-        "es": "¿Cuál es la **probabilidad** de que nos reembolsen si cancelamos ahora?",
-        "note": null,
-        "id": "likelihood-2"
-      },
-      {
         "meaningEs": "con toda probabilidad",
         "pattern": "in all likelihood",
         "en": "In all **likelihood**, the flight will be delayed because of the storm.",
         "es": "Con toda **probabilidad**, el vuelo se retrasará por la tormenta.",
         "note": "'In all likelihood' es una expresión muy natural equivalente a 'most likely'.",
-        "id": "likelihood-3"
+        "id": "likelihood-2"
       }
     ],
     "id": "likelihood"
@@ -4411,47 +3786,6 @@
     "id": "further"
   },
   {
-    "slug": "pretty-much",
-    "term": "pretty much",
-    "pos": "adverb",
-    "pronunciationEs": "PRÍ-ti MÁCH",
-    "ipa": "/ˈprɪti mʌtʃ/",
-    "tags": [
-      "spoken",
-      "daily"
-    ],
-    "sourceIds": [
-      106
-    ],
-    "senses": [
-      {
-        "meaningEs": "casi / prácticamente (a punto de terminar)",
-        "pattern": "pretty much + past participle",
-        "en": "I've **pretty much** finished packing—I just need to grab my charger.",
-        "es": "Ya **casi** termino de empacar; solo me falta agarrar mi cargador.",
-        "note": null,
-        "id": "pretty-much-1"
-      },
-      {
-        "meaningEs": "prácticamente / casi por completo (acuerdo)",
-        "pattern": "pretty much + verb",
-        "en": "I **pretty much** agree with everything she said at the meeting.",
-        "es": "Estoy **prácticamente** de acuerdo con todo lo que dijo en la reunión.",
-        "note": null,
-        "id": "pretty-much-2"
-      },
-      {
-        "meaningEs": "básicamente / en esencia",
-        "pattern": "pretty much + clause",
-        "en": "That's **pretty much** how the whole argument started.",
-        "es": "Así fue **básicamente** como empezó toda la discusión.",
-        "note": "Es una de las expresiones más usadas en inglés hablado para decir 'basically' o 'almost'.",
-        "id": "pretty-much-3"
-      }
-    ],
-    "id": "pretty-much"
-  },
-  {
     "slug": "follow-my-lead",
     "term": "follow my lead",
     "pos": "idiom",
@@ -4472,22 +3806,6 @@
         "es": "Este siguiente paso es algo complicado, así que solo **sigan mi ejemplo** y lo lograrán.",
         "note": null,
         "id": "follow-my-lead-1"
-      },
-      {
-        "meaningEs": "seguir mis indicaciones (en una situación tensa)",
-        "pattern": "follow my lead",
-        "en": "Stay calm and **follow my lead**. We'll get out of here safely.",
-        "es": "Mantengan la calma y **sigan mis pasos**. Saldremos de aquí a salvo.",
-        "note": null,
-        "id": "follow-my-lead-2"
-      },
-      {
-        "meaningEs": "imitar la estrategia o iniciativa de alguien",
-        "pattern": "follow someone's lead",
-        "en": "I wasn't sure how to handle the client, so I just **followed his lead**.",
-        "es": "No sabía bien cómo tratar al cliente, así que simplemente **seguí su ejemplo**.",
-        "note": "Puedes cambiar el posesivo según la persona: 'follow his/her/their lead'.",
-        "id": "follow-my-lead-3"
       }
     ],
     "id": "follow-my-lead"
@@ -4811,28 +4129,12 @@
     ],
     "senses": [
       {
-        "meaningEs": "lograr llegar / clasificar a",
-        "pattern": "make it to",
-        "en": "She **made it to** the final round of the competition.",
-        "es": "**Llegó** a la ronda final de la competencia.",
-        "note": null,
-        "id": "make-phrasal-verbs-1"
-      },
-      {
-        "meaningEs": "escapar / huir",
-        "pattern": "make away",
-        "en": "The thief **made away** before the police arrived.",
-        "es": "El ladrón **escapó** antes de que llegara la policía.",
-        "note": "Hoy en día es más frecuente 'make off' (huir) o 'make away with' (llevarse robado).",
-        "id": "make-phrasal-verbs-2"
-      },
-      {
         "meaningEs": "salir huyendo rápidamente",
         "pattern": "make off",
         "en": "They **made off** as soon as they saw the patrol car.",
         "es": "**Salieron huyendo** en cuanto vieron la patrulla.",
         "note": null,
-        "id": "make-phrasal-verbs-3"
+        "id": "make-phrasal-verbs-1"
       },
       {
         "meaningEs": "escapar llevándose algo (robar)",
@@ -4840,7 +4142,7 @@
         "en": "The burglars **made off with** a valuable painting.",
         "es": "Los ladrones **se llevaron** una pintura valiosa.",
         "note": null,
-        "id": "make-phrasal-verbs-4"
+        "id": "make-phrasal-verbs-2"
       },
       {
         "meaningEs": "opinar / pensar acerca de algo",
@@ -4848,7 +4150,7 @@
         "en": "What do you **make of** his sudden change in behavior?",
         "es": "¿Qué **opinas** de su cambio repentino de actitud?",
         "note": "Se usa casi siempre en preguntas con 'what' para pedir una interpretación u opinión.",
-        "id": "make-phrasal-verbs-5"
+        "id": "make-phrasal-verbs-3"
       },
       {
         "meaningEs": "distinguir / alcanzar a leer o ver",
@@ -4856,7 +4158,7 @@
         "en": "I could barely **make out** the words on the faded sign.",
         "es": "Apenas pude **distinguir** las palabras del cartel descolorido.",
         "note": null,
-        "id": "make-phrasal-verbs-6"
+        "id": "make-phrasal-verbs-4"
       },
       {
         "meaningEs": "besarse apasionadamente / fajar",
@@ -4864,7 +4166,7 @@
         "en": "They were **making out** in the back seat of the car.",
         "es": "Se estaban **besando** apasionadamente en el asiento trasero del auto.",
         "note": "Uso coloquial muy común en series y conversaciones informales.",
-        "id": "make-phrasal-verbs-7"
+        "id": "make-phrasal-verbs-5"
       },
       {
         "meaningEs": "emitir / extender un cheque a nombre de",
@@ -4872,7 +4174,7 @@
         "en": "Please **make out** the check to Sarah Miller.",
         "es": "Por favor, **extienda** el cheque a nombre de Sarah Miller.",
         "note": null,
-        "id": "make-phrasal-verbs-8"
+        "id": "make-phrasal-verbs-6"
       }
     ],
     "id": "make-phrasal-verbs"
@@ -4901,20 +4203,12 @@
         "id": "hesitate-1"
       },
       {
-        "meaningEs": "dudar en hacer algo (por precaución)",
-        "pattern": "hesitate to + verb",
-        "en": "I **hesitate** to spend that much money on a single pair of shoes.",
-        "es": "**Dudo** en gastar tanto dinero en un solo par de zapatos.",
-        "note": null,
-        "id": "hesitate-2"
-      },
-      {
         "meaningEs": "no dudar en (fórmula cortés)",
         "pattern": "do not hesitate to",
         "en": "Please do not **hesitate** to contact me if you need anything else.",
         "es": "Por favor, no **dude** en contactarme si necesita cualquier otra cosa.",
         "note": "Frase estándar y muy cortés para cerrar correos profesionales.",
-        "id": "hesitate-3"
+        "id": "hesitate-2"
       }
     ],
     "id": "hesitate"
@@ -4941,22 +4235,6 @@
         "es": "**Francamente**, no creo que sea una buena idea.",
         "note": "'Candid' en inglés significa franco o sincero, no 'ingenuo' (falso amigo con 'cándido' en español).",
         "id": "candidly-1"
-      },
-      {
-        "meaningEs": "con sinceridad / abiertamente",
-        "pattern": "speak candidly about",
-        "en": "She spoke **candidly** about the challenges she faced in her career.",
-        "es": "Habló **con sinceridad** sobre los desafíos que enfrentó en su carrera.",
-        "note": null,
-        "id": "candidly-2"
-      },
-      {
-        "meaningEs": "abiertamente / sin rodeos",
-        "pattern": "candidly admit",
-        "en": "He **candidly** admitted that he wasn't prepared for the meeting.",
-        "es": "Admitió **abiertamente** que no estaba preparado para la reunión.",
-        "note": null,
-        "id": "candidly-3"
       }
     ],
     "id": "candidly"
@@ -5010,38 +4288,6 @@
     "id": "nail"
   },
   {
-    "slug": "even-though",
-    "term": "even though",
-    "pos": "connector",
-    "pronunciationEs": "Í-ven DÓU",
-    "ipa": "/ˈiːvən ðoʊ/",
-    "tags": [
-      "daily"
-    ],
-    "sourceIds": [
-      120
-    ],
-    "senses": [
-      {
-        "meaningEs": "aunque / a pesar de que",
-        "pattern": "even though + clause",
-        "en": "He doesn't believe me, **even though** I'm telling the truth.",
-        "es": "Él no me cree, **aunque** estoy diciendo la verdad.",
-        "note": "Siempre va seguido de sujeto + verbo, a diferencia de 'despite' (que lleva sustantivo o -ing).",
-        "id": "even-though-1"
-      },
-      {
-        "meaningEs": "aun cuando / aunque",
-        "pattern": "even though + clause",
-        "en": "We decided to go hiking **even though** the forecast called for rain.",
-        "es": "Decidimos salir a caminar a la montaña **aunque** el pronóstico anunciaba lluvia.",
-        "note": null,
-        "id": "even-though-2"
-      }
-    ],
-    "id": "even-though"
-  },
-  {
     "slug": "outcome",
     "term": "outcome",
     "pos": "noun",
@@ -5063,22 +4309,6 @@
         "es": "Todavía es demasiado pronto para predecir el **resultado** final de las elecciones.",
         "note": null,
         "id": "outcome-1"
-      },
-      {
-        "meaningEs": "resultado (esperado o logrado)",
-        "pattern": "a positive outcome",
-        "en": "We're all working hard to achieve a positive **outcome**.",
-        "es": "Todos estamos trabajando duro para lograr un **resultado** positivo.",
-        "note": null,
-        "id": "outcome-2"
-      },
-      {
-        "meaningEs": "efecto / resultado (de un proceso o estudio)",
-        "pattern": "measure the outcome",
-        "en": "The study will measure the **outcome** of the new treatment on patients.",
-        "es": "El estudio medirá el **resultado** del nuevo tratamiento en los pacientes.",
-        "note": null,
-        "id": "outcome-3"
       }
     ],
     "id": "outcome"
@@ -5145,14 +4375,6 @@
         "es": "Avísame si necesitas a alguien que **ayude** con los preparativos de la fiesta.",
         "note": null,
         "id": "help-out-2"
-      },
-      {
-        "meaningEs": "sacar de un apuro / ayudar con un problema",
-        "pattern": "help someone out",
-        "en": "I'll **help you out** with that math problem—it's easy once you get the hang of it.",
-        "es": "Te **ayudo** con ese problema de matemáticas; es fácil una vez que le agarras la onda.",
-        "note": null,
-        "id": "help-out-3"
       }
     ],
     "id": "help-out"
@@ -5252,29 +4474,13 @@
         "es": "Ya revisé mis diapositivas, así que **estoy listo** para la reunión.",
         "note": null,
         "id": "all-set-1"
-      },
-      {
-        "meaningEs": "listo para salir o empezar",
-        "pattern": "all set to + verb",
-        "en": "Once I grab my coat, I'm **all set** to go.",
-        "es": "En cuanto agarre mi abrigo, **estoy listo** para irme.",
-        "note": null,
-        "id": "all-set-2"
-      },
-      {
-        "meaningEs": "tener todo arreglado / estar listo",
-        "pattern": "be all set for",
-        "en": "We've got the tickets and everything, so we're **all set** for the concert.",
-        "es": "Ya tenemos los boletos y todo, así que **estamos listos** para el concierto.",
-        "note": "En tiendas o restaurantes, 'No, I'm all set, thanks' significa 'No, así estoy bien, gracias'.",
-        "id": "all-set-3"
       }
     ],
     "id": "all-set"
   },
   {
     "slug": "sort-of",
-    "term": "sort of / sorta",
+    "term": "sort of / sorta / some sort of",
     "pos": "adverb",
     "pronunciationEs": "SÓRT av",
     "ipa": "/ˈsɔːrt əv/",
@@ -5295,18 +4501,18 @@
         "id": "sort-of-1"
       },
       {
-        "meaningEs": "algo / más o menos",
-        "pattern": "sort of + adjective",
-        "en": "Her argument was **sort of** convincing, but I still had my doubts.",
-        "es": "Su argumento fue **algo** convincente, pero yo aún tenía mis dudas.",
-        "note": null,
-        "id": "sort-of-2"
-      },
-      {
         "meaningEs": "más o menos / vagamente",
         "pattern": "sort of + verb",
         "en": "I **sort of** remember meeting him once, but it's all a blur.",
         "es": "**Más o menos recuerdo** haberlo conocido una vez, pero todo está muy borroso.",
+        "note": null,
+        "id": "sort-of-2"
+      },
+      {
+        "meaningEs": "algún tipo de / una especie de",
+        "pattern": "some sort of + noun",
+        "en": "She's having **some sort of** allergic reaction to the new medication.",
+        "es": "Está teniendo **algún tipo de** reacción alérgica al nuevo medicamento.",
         "note": null,
         "id": "sort-of-3"
       }
@@ -5384,14 +4590,6 @@
         "es": "Es **poco probable** que el equipo gane sin su máximo goleador.",
         "note": null,
         "id": "doubtful-2"
-      },
-      {
-        "meaningEs": "muy improbable / dudoso",
-        "pattern": "highly doubtful",
-        "en": "With these numbers, that outcome seems **highly doubtful**.",
-        "es": "Con estas cifras, ese resultado parece **muy poco probable**.",
-        "note": null,
-        "id": "doubtful-3"
       }
     ],
     "id": "doubtful"
@@ -5425,14 +4623,6 @@
         "es": "Todavía guarda resentimiento **hacia** su antiguo jefe por haberla pasado por alto.",
         "note": null,
         "id": "toward-2"
-      },
-      {
-        "meaningEs": "hacia / con (actitud afectuosa)",
-        "pattern": "a soft spot toward",
-        "en": "Despite his tough exterior, he has a soft spot **toward** stray cats and dogs.",
-        "es": "A pesar de su apariencia ruda, tiene debilidad **por** los gatos y perros callejeros.",
-        "note": null,
-        "id": "toward-3"
       }
     ],
     "id": "toward"
@@ -5483,20 +4673,12 @@
         "id": "as-far-as-4"
       },
       {
-        "meaningEs": "hasta ahora / hasta el momento",
-        "pattern": "so far",
-        "en": "**So far**, we haven't had any issues with the new system.",
-        "es": "**Hasta ahora**, no hemos tenido problemas con el nuevo sistema.",
-        "note": null,
-        "id": "as-far-as-5"
-      },
-      {
         "meaningEs": "por todas partes / por doquier",
         "pattern": "far and wide",
         "en": "They searched **far and wide** for the missing dog.",
         "es": "Buscaron **por todas partes** al perro perdido.",
         "note": null,
-        "id": "as-far-as-6"
+        "id": "as-far-as-5"
       },
       {
         "meaningEs": "lejos de eso / para nada",
@@ -5504,7 +4686,7 @@
         "en": "\"Is he upset?\" \"**Far from it**—he's actually thrilled.\"",
         "es": "\"¿Está molesto?\" \"**Lejos de eso**, de hecho está encantado.\"",
         "note": null,
-        "id": "as-far-as-7"
+        "id": "as-far-as-6"
       }
     ],
     "id": "as-far-as"
@@ -5541,70 +4723,6 @@
       }
     ],
     "id": "flesh-and-blood"
-  },
-  {
-    "slug": "get-by-on-your-own",
-    "term": "get by on your own",
-    "pos": "phrase",
-    "pronunciationEs": "guet BÁI on yur ÓUN",
-    "ipa": "/ɡɛt baɪ ɑːn jʊr oʊn/",
-    "tags": [
-      "daily"
-    ],
-    "sourceIds": [
-      134
-    ],
-    "senses": [
-      {
-        "meaningEs": "apañárselas / defenderse por cuenta propia",
-        "pattern": "get by on one's own",
-        "en": "My English isn't perfect, but I can **get by on my own** when I travel.",
-        "es": "Mi inglés no es perfecto, pero puedo **apañármelas solo** cuando viajo.",
-        "note": "'Get by' significa defenderse con lo justo o salir del paso.",
-        "id": "get-by-on-your-own-1"
-      },
-      {
-        "meaningEs": "arreglárselas solo / manejarlo sin ayuda",
-        "pattern": "manage on one's own",
-        "en": "Thanks for offering to help, but I think I can **manage on my own** from here.",
-        "es": "Gracias por ofrecer ayuda, pero creo que puedo **arreglármelas solo** a partir de aquí.",
-        "note": null,
-        "id": "get-by-on-your-own-2"
-      },
-      {
-        "meaningEs": "cuidarse / valerse por sí mismo",
-        "pattern": "take care of oneself",
-        "en": "Moving to a new city taught me how to **take care of myself** without relying on anyone.",
-        "es": "Mudarme a otra ciudad me enseñó a **valerme por mí mismo** sin depender de nadie.",
-        "note": null,
-        "id": "get-by-on-your-own-3"
-      },
-      {
-        "meaningEs": "defenderse / hacerse respetar",
-        "pattern": "stand up for oneself",
-        "en": "If someone talks down to you at work, you have to **stand up for yourself**.",
-        "es": "Si alguien te habla con superioridad en el trabajo, tienes que **hacerte respetar**.",
-        "note": "Implica defender tus derechos o postura frente a alguien, no solo salir adelante.",
-        "id": "get-by-on-your-own-4"
-      },
-      {
-        "meaningEs": "mantener el nivel / estar a la altura",
-        "pattern": "hold one's own",
-        "en": "It was her first big tournament, yet she **held her own** against much more experienced players.",
-        "es": "Era su primer gran torneo y aun así **estuvo a la altura** frente a jugadoras mucho más experimentadas.",
-        "note": null,
-        "id": "get-by-on-your-own-5"
-      },
-      {
-        "meaningEs": "valerse por sí mismo / buscarse la vida solo",
-        "pattern": "fend for oneself",
-        "en": "After graduating, he had to **fend for himself** and pay all his own bills.",
-        "es": "Después de graduarse, tuvo que **valerse por sí mismo** y pagar todas sus cuentas.",
-        "note": "'Fend' (/fɛnd/, 'FÉND') suele implicar salir adelante sin apoyo externo.",
-        "id": "get-by-on-your-own-6"
-      }
-    ],
-    "id": "get-by-on-your-own"
   },
   {
     "slug": "expect",
@@ -5799,22 +4917,6 @@
         "es": "**A pesar de** sus reservas iniciales, decidió invertir en el proyecto tras ver su potencial.",
         "note": "Nunca lleva 'of' después (es incorrecto decir 'despite of'); equivale a 'in spite of'.",
         "id": "despite-1"
-      },
-      {
-        "meaningEs": "a pesar de (tiempo o circunstancias)",
-        "pattern": "despite + noun phrase",
-        "en": "**Despite** her busy schedule, she always finds time to volunteer at the local animal shelter.",
-        "es": "**A pesar de** su apretada agenda, siempre encuentra tiempo para hacer voluntariado en el refugio local.",
-        "note": null,
-        "id": "despite-2"
-      },
-      {
-        "meaningEs": "a pesar de (críticas o desacuerdo)",
-        "pattern": "despite the criticism",
-        "en": "**Despite** the criticism from some quarters, the artist remained true to his vision.",
-        "es": "**A pesar de** las críticas de algunos sectores, el artista permaneció fiel a su visión.",
-        "note": null,
-        "id": "despite-3"
       }
     ],
     "id": "despite"
@@ -5843,20 +4945,12 @@
         "id": "plenty-1"
       },
       {
-        "meaningEs": "muchos / abundantes (con contables)",
-        "pattern": "plenty of + plural noun",
-        "en": "The garden has **plenty** of flowers blooming in the spring.",
-        "es": "El jardín tiene **muchas** flores brotando en primavera.",
-        "note": "'Plenty of' sirve tanto con sustantivos contables como incontables.",
-        "id": "plenty-2"
-      },
-      {
         "meaningEs": "suficiente / bastante (sin sustantivo)",
         "pattern": "have had plenty",
         "en": "No more coffee for me, thanks—I've had **plenty**.",
         "es": "Ya no más café para mí, gracias; ya tomé **bastante**.",
         "note": null,
-        "id": "plenty-3"
+        "id": "plenty-2"
       }
     ],
     "id": "plenty"
@@ -6078,47 +5172,6 @@
     "id": "lead"
   },
   {
-    "slug": "some-sort-of",
-    "term": "some sort of",
-    "pos": "phrase",
-    "pronunciationEs": "sam SÓRT av",
-    "ipa": "/sʌm ˈsɔːrt əv/",
-    "tags": [
-      "spoken",
-      "daily"
-    ],
-    "sourceIds": [
-      148
-    ],
-    "senses": [
-      {
-        "meaningEs": "algún tipo de / una especie de",
-        "pattern": "some sort of + noun",
-        "en": "She's having **some sort of** allergic reaction to the new medication.",
-        "es": "Está teniendo **algún tipo de** reacción alérgica al nuevo medicamento.",
-        "note": null,
-        "id": "some-sort-of-1"
-      },
-      {
-        "meaningEs": "alguna clase de / cierto",
-        "pattern": "some sort of + singular noun",
-        "en": "There was **some sort of** misunderstanding between them, though they worked it out.",
-        "es": "Hubo **algún tipo de** malentendido entre ellos, aunque lograron resolverlo.",
-        "note": null,
-        "id": "some-sort-of-2"
-      },
-      {
-        "meaningEs": "una especie de (cuando no sabes el nombre exacto)",
-        "pattern": "some sort of + noun",
-        "en": "He received **some sort of** award for his volunteer work in the community.",
-        "es": "Recibió **una especie de** premio por su trabajo voluntario en la comunidad.",
-        "note": null,
-        "id": "some-sort-of-3"
-      }
-    ],
-    "id": "some-sort-of"
-  },
-  {
     "slug": "come",
     "term": "come",
     "pos": "verb",
@@ -6156,28 +5209,12 @@
         "id": "come-3"
       },
       {
-        "meaningEs": "acompañar / venir con alguien",
-        "pattern": "come along",
-        "en": "We're grabbing tacos after class—would you like to **come along** with us?",
-        "es": "Vamos por unos tacos después de clase, ¿te gustaría **acompañarnos**?",
-        "note": null,
-        "id": "come-4"
-      },
-      {
-        "meaningEs": "avanzar / progresar",
-        "pattern": "come along",
-        "en": "How is your new project **coming along**?",
-        "es": "¿Cómo **va** tu proyecto nuevo?",
-        "note": null,
-        "id": "come-5"
-      },
-      {
         "meaningEs": "bajar (precios, nivel, fiebre)",
         "pattern": "come down",
         "en": "Gas prices have finally **come down** a little recently.",
         "es": "El precio de la gasolina por fin ha **bajado** un poco últimamente.",
         "note": null,
-        "id": "come-6"
+        "id": "come-4"
       },
       {
         "meaningEs": "salir a la luz / revelarse",
@@ -6185,7 +5222,7 @@
         "en": "The truth about what happened finally **came out**.",
         "es": "La verdad sobre lo que pasó finalmente **salió a la luz**.",
         "note": null,
-        "id": "come-7"
+        "id": "come-5"
       },
       {
         "meaningEs": "pasarse por casa de alguien / venir de visita",
@@ -6193,15 +5230,7 @@
         "en": "Why don't you **come over** for dinner this Friday?",
         "es": "¿Por qué no **vienes** a cenar este viernes?",
         "note": null,
-        "id": "come-8"
-      },
-      {
-        "meaningEs": "surgir / presentarse (un imprevisto o tema)",
-        "pattern": "come up",
-        "en": "Sorry I have to cancel—an urgent issue just **came up** at work.",
-        "es": "Perdón, tengo que cancelar; acaba de **surgir** un problema urgente en el trabajo.",
-        "note": null,
-        "id": "come-9"
+        "id": "come-6"
       },
       {
         "meaningEs": "idear / ocurrírsele algo a alguien",
@@ -6209,7 +5238,7 @@
         "en": "She **came up with** a brilliant solution right before the deadline.",
         "es": "Ella **ideó** una solución brillante justo antes de la fecha límite.",
         "note": null,
-        "id": "come-10"
+        "id": "come-7"
       },
       {
         "meaningEs": "salir bien / resultar según lo planeado",
@@ -6217,7 +5246,7 @@
         "en": "Despite the rain, the outdoor event **came off** as planned.",
         "es": "A pesar de la lluvia, el evento al aire libre **salió** según lo planeado.",
         "note": null,
-        "id": "come-11"
+        "id": "come-8"
       },
       {
         "meaningEs": "cambiar de opinión / terminar aceptando",
@@ -6225,15 +5254,7 @@
         "en": "He disagreed at first, but he finally **came around** to our point of view.",
         "es": "Al principio no estaba de acuerdo, pero finalmente **cambió de opinión** y aceptó nuestro punto de vista.",
         "note": null,
-        "id": "come-12"
-      },
-      {
-        "meaningEs": "responder / cumplir cuando hace falta",
-        "pattern": "come through",
-        "en": "I wasn't sure he'd finish on time, but he really **came through** for the team.",
-        "es": "No estaba seguro de que terminara a tiempo, pero de verdad **cumplió** con el equipo.",
-        "note": null,
-        "id": "come-13"
+        "id": "come-9"
       },
       {
         "meaningEs": "ascender a / sumar un total de",
@@ -6241,7 +5262,7 @@
         "en": "With tax and tip, it **comes to** a total of $50.",
         "es": "Con impuestos y propina, **da** un total de $50.",
         "note": null,
-        "id": "come-14"
+        "id": "come-10"
       },
       {
         "meaningEs": "suceder / originarse",
@@ -6249,7 +5270,7 @@
         "en": "How did this whole situation **come about**?",
         "es": "¿Cómo **sucedió** toda esta situación?",
         "note": null,
-        "id": "come-15"
+        "id": "come-11"
       },
       {
         "meaningEs": "abalanzarse sobre / atacar",
@@ -6257,7 +5278,7 @@
         "en": "The stray dog **came at** me out of nowhere.",
         "es": "El perro callejero **se abalanzó sobre** mí de la nada.",
         "note": null,
-        "id": "come-16"
+        "id": "come-12"
       },
       {
         "meaningEs": "heredar / recibir una fortuna inesperada",
@@ -6265,7 +5286,7 @@
         "en": "She **came into** a small fortune when her grandfather passed away.",
         "es": "Ella **heredó** una pequeña fortuna cuando falleció su abuelo.",
         "note": null,
-        "id": "come-17"
+        "id": "come-13"
       }
     ],
     "id": "come"
@@ -6300,14 +5321,6 @@
         "es": "El costo **total** del viaje fue más bajo de lo que esperábamos.",
         "note": null,
         "id": "overall-2"
-      },
-      {
-        "meaningEs": "en conjunto / en líneas generales",
-        "pattern": "overall, + clause",
-        "en": "**Overall**, it was a solid trip despite the rain.",
-        "es": "**En conjunto**, fue un buen viaje a pesar de la lluvia.",
-        "note": "¡Ojo! 'Overall' significa 'en general / total', nunca 'por todas partes' (para eso se usa 'all over', como en 'all over the house').",
-        "id": "overall-3"
       }
     ],
     "id": "overall"
@@ -6453,7 +5466,7 @@
   },
   {
     "slug": "awareness",
-    "term": "awareness",
+    "term": "awareness / brand awareness",
     "pos": "noun",
     "pronunciationEs": "a-WÉR-nes",
     "ipa": "/əˈwɛrnəs/",
@@ -6492,11 +5505,11 @@
         "id": "awareness-3"
       },
       {
-        "meaningEs": "conciencia cada vez mayor o percepción creciente de algo",
-        "pattern": "a growing awareness of",
-        "en": "There is a growing **awareness** of how sleep quality affects overall health.",
-        "es": "Hay una **conciencia** cada vez mayor de cómo la calidad del sueño afecta la salud general.",
-        "note": "No confundir 'awareness' (conocimiento o percepción de algo) con 'conscience' (conciencia moral entre el bien y el mal).",
+        "meaningEs": "reconocimiento o notoriedad de marca entre el público",
+        "pattern": "raise / build brand awareness",
+        "en": "The company conducted an ad campaign to raise **brand awareness** among young consumers.",
+        "es": "La empresa llevó a cabo una campaña publicitaria para aumentar el **reconocimiento de marca** entre los consumidores jóvenes.",
+        "note": "En marketing, 'brand awareness' mide qué tanto conoce y recuerda la gente una marca. Verbos típicos: 'raise', 'build' o 'boost' + 'brand awareness'.",
         "id": "awareness-4"
       }
     ],
@@ -6699,20 +5712,12 @@
         "id": "worth-1"
       },
       {
-        "meaningEs": "que vale la pena intentar o probar",
-        "pattern": "be worth trying",
-        "en": "I'm not sure this shortcut will fix the error, but it's definitely **worth** trying.",
-        "es": "No estoy seguro de que este atajo corrija el error, pero sin duda **vale la pena** intentarlo.",
-        "note": "También puedes decir 'It's worth a try' (Vale la pena intentarlo) o 'It's worth it' (Vale la pena).",
-        "id": "worth-2"
-      },
-      {
         "meaningEs": "(sustantivo) valía personal o valor real de algo",
         "pattern": "know your worth",
         "en": "Don't accept less than you deserve in negotiations—you need to know your own **worth**.",
         "es": "No aceptes menos de lo que mereces en una negociación; tienes que conocer tu propia **valía**.",
         "note": "Como sustantivo también aparece en finanzas: 'net worth' (patrimonio neto).",
-        "id": "worth-3"
+        "id": "worth-2"
       }
     ],
     "id": "worth"
@@ -6863,20 +5868,12 @@
         "id": "depart-1"
       },
       {
-        "meaningEs": "partir o emprender viaje hacia un destino",
-        "pattern": "depart for + destination",
-        "en": "The delegation **departed** for Paris early yesterday morning.",
-        "es": "La delegación **partió** hacia París ayer temprano por la mañana.",
-        "note": "En conversación diaria lo más natural sería decir 'left for Paris' ('leave for' también usa 'for' antes del destino).",
-        "id": "depart-2"
-      },
-      {
         "meaningEs": "(adjetivo) fallecido o difunto (en tono afectuoso o respetuoso)",
         "pattern": "dearly departed",
         "en": "Every November, the family gathers to remember our dearly **departed** grandfather.",
         "es": "Cada noviembre la familia se reúne para recordar a nuestro querido abuelo **fallecido**.",
         "note": "La expresión fija 'dearly departed' es una forma respetuosa y clásica de referirse a seres queridos que ya fallecieron.",
-        "id": "depart-3"
+        "id": "depart-2"
       }
     ],
     "id": "depart"
@@ -6901,16 +5898,8 @@
         "pattern": "as many + plural noun + as you can",
         "en": "I'm trying to pick up **as many** practical phrases **as I can** before my trip.",
         "es": "Estoy tratando de aprender **tantas** frases prácticas **como pueda** antes de mi viaje.",
-        "note": "Usa 'as many' con sustantivos contables en plural (tasks, emails, phrases) y 'as much' con incontables (time, work, money).",
+        "note": "Usa 'as many' con sustantivos contables en plural (tasks, emails, phrases) y 'as much' con incontables (time, work, money). Con incontables usa 'as much ... as you can'; con adjetivos también existe 'as clear as possible'.",
         "id": "as-as-you-can-1"
-      },
-      {
-        "meaningEs": "tanto ... como puedas (con incontables o cantidad de trabajo)",
-        "pattern": "as much + noun + as you can",
-        "en": "Let's get **as much** of the report done **as we can** before lunch.",
-        "es": "Adelantemos **tanto** del informe **como podamos** antes del almuerzo.",
-        "note": null,
-        "id": "as-as-you-can-2"
       },
       {
         "meaningEs": "lo antes posible o tan pronto como puedas",
@@ -6918,15 +5907,7 @@
         "en": "Could you send over those updated numbers **as soon as you can**?",
         "es": "¿Podrías enviar esas cifras actualizadas **lo antes posible**?",
         "note": "Equivale a 'as soon as possible' (ASAP), pero 'as soon as you can' suena un poco más cercano y amable.",
-        "id": "as-as-you-can-3"
-      },
-      {
-        "meaningEs": "lo más ... posible (con adjetivos o adverbios)",
-        "pattern": "as + adj/adv + as possible",
-        "en": "Try to keep your slides **as** clear and concise **as possible** for the client.",
-        "es": "Procura que tus diapositivas sean **lo más** claras y concisas **posible** para el cliente.",
-        "note": "Cambiar 'you can' por 'possible' hace la petición más general e impersonal.",
-        "id": "as-as-you-can-4"
+        "id": "as-as-you-can-2"
       }
     ],
     "id": "as-as-you-can"
@@ -7008,7 +5989,7 @@
         "pattern": "so (that) + subject + can/could",
         "en": "I studied all weekend **so** I could feel confident walking into the exam.",
         "es": "Estudié todo el fin de semana **para** poder sentirme seguro al entrar al examen.",
-        "note": "Equivale a 'so that' (en el habla suele omitirse 'that') y casi siempre va acompañado de 'can', 'could', 'will' o 'would'.",
+        "note": "Equivale a 'so that' (en el habla suele omitirse 'that') y casi siempre va acompañado de 'can', 'could', 'will' o 'would'. En pasado también se usa con 'would': 'I saved all year so I would be able to travel.'",
         "id": "so-2"
       },
       {
@@ -7187,20 +6168,12 @@
         "id": "sum-up-1"
       },
       {
-        "meaningEs": "sintetizar o reflejar en pocas palabras un sentimiento o tema",
-        "pattern": "sum up + noun / how...",
-        "en": "Her look of pure exhaustion **summed up** how everyone felt after the twelve-hour shift.",
-        "es": "Su cara de puro agotamiento **resumió** cómo se sentían todos tras el turno de doce horas.",
-        "note": null,
-        "id": "sum-up-2"
-      },
-      {
         "meaningEs": "en resumen o para concluir (marcador del discurso)",
         "pattern": "to sum up",
         "en": "**To sum up**, we need stronger customer feedback before investing more in this feature.",
         "es": "**En resumen**, necesitamos mejores comentarios de los clientes antes de invertir más en esta función.",
         "note": "Alternativa muy útil al formal 'in conclusion' al cerrar una presentación o correo.",
-        "id": "sum-up-3"
+        "id": "sum-up-2"
       }
     ],
     "id": "sum-up"
@@ -7631,28 +6604,12 @@
         "id": "ahead-3"
       },
       {
-        "meaningEs": "por delante (en camino o tareas pendientes)",
-        "pattern": "road / work + ahead",
-        "en": "We have a lot of work **ahead** this week, so let's start early.",
-        "es": "Tenemos mucho trabajo **por delante** esta semana, así que empecemos temprano.",
-        "note": "También se usa 'ahead of us' ('por delante de nosotros') y 'the road ahead'.",
-        "id": "ahead-4"
-      },
-      {
         "meaningEs": "ir adelante, llevar ventaja",
         "pattern": "be ahead (in + competition)",
         "en": "Our team is **ahead** in the second half of the game.",
         "es": "Nuestro equipo va **adelante** en la segunda mitad del partido.",
         "note": null,
-        "id": "ahead-5"
-      },
-      {
-        "meaningEs": "con anticipación, por adelantado",
-        "pattern": "plan / book + ahead",
-        "en": "It's always better to plan **ahead** to avoid last-minute stress.",
-        "es": "Siempre es mejor planear **con anticipación** para evitar el estrés de último minuto.",
-        "note": null,
-        "id": "ahead-6"
+        "id": "ahead-4"
       }
     ],
     "id": "ahead"
@@ -7678,22 +6635,6 @@
         "es": "Es una oradora tan **cautivadora** que nadie miró siquiera su teléfono durante la charla.",
         "note": "Falso amigo: 'engaging' no tiene que ver con compromiso matrimonial (eso es 'engaged'), sino con atrapar el interés.",
         "id": "engaging-1"
-      },
-      {
-        "meaningEs": "atrapante o envolvente (un libro, película o historia)",
-        "pattern": "so engaging that...",
-        "en": "I found that mystery novel so **engaging** that I finished it in a single day.",
-        "es": "Esa novela de misterio me pareció tan **atrapante** que la terminé en un solo día.",
-        "note": null,
-        "id": "engaging-2"
-      },
-      {
-        "meaningEs": "dinámico, participativo e interesante (clases, talleres)",
-        "pattern": "make ... more engaging",
-        "en": "The instructor added real-world cases to make the workshop more **engaging** for students.",
-        "es": "El instructor agregó casos reales para hacer el taller más **dinámico e interesante** para los alumnos.",
-        "note": null,
-        "id": "engaging-3"
       }
     ],
     "id": "engaging"
@@ -8119,7 +7060,7 @@
   },
   {
     "slug": "though",
-    "term": "though",
+    "term": "though / even though",
     "pos": "connector",
     "pronunciationEs": "DÓU",
     "ipa": "/ðoʊ/",
@@ -8146,6 +7087,14 @@
         "es": "La película estuvo un poco lenta al principio. El final estuvo buenísimo, **eso sí**.",
         "note": "Usar 'though' al final (siempre con coma antes) es una de las formas más naturales del inglés hablado para contrastar dos ideas.",
         "id": "though-2"
+      },
+      {
+        "meaningEs": "aunque / a pesar de que",
+        "pattern": "even though + clause",
+        "en": "He doesn't believe me, **even though** I'm telling the truth.",
+        "es": "Él no me cree, **aunque** estoy diciendo la verdad.",
+        "note": "Siempre va seguido de sujeto + verbo, a diferencia de 'despite' (que lleva sustantivo o -ing).",
+        "id": "though-3"
       }
     ],
     "id": "though"
@@ -8183,38 +7132,6 @@
       }
     ],
     "id": "straightforward"
-  },
-  {
-    "slug": "so-would",
-    "term": "so ... would",
-    "pos": "phrase",
-    "pronunciationEs": "SÓU ... WÚD",
-    "ipa": "/soʊ ... wʊd/",
-    "tags": [
-      "grammar"
-    ],
-    "sourceIds": [
-      199
-    ],
-    "senses": [
-      {
-        "meaningEs": "para que lograra o pudiera (propósito de una acción en el pasado)",
-        "pattern": "past verb + so + subject + would + verb",
-        "en": "I saved money all year **so** I **would** be able to travel after graduation.",
-        "es": "Ahorré dinero todo el año **para** poder viajar después de graduarme.",
-        "note": "Se usa con verbos en pasado para expresar la intención o meta que alguien quería lograr en el futuro desde ese punto del pasado.",
-        "id": "so-would-1"
-      },
-      {
-        "meaningEs": "para no o para evitar que pasara algo (propósito negativo pasado)",
-        "pattern": "past verb + so + subject + wouldn't + verb",
-        "en": "They left the hotel twenty minutes early **so** they **wouldn't** miss the morning train.",
-        "es": "Salieron del hotel veinte minutos antes **para no** perder el tren de la mañana.",
-        "note": "También es común 'so ... could/couldn't' cuando el matiz es de capacidad ('so I could afford it').",
-        "id": "so-would-2"
-      }
-    ],
-    "id": "so-would"
   },
   {
     "slug": "have-yet-to",
@@ -8294,22 +7211,6 @@
         "es": "La nueva gerente **aportó** ideas frescas al equipo.",
         "note": null,
         "id": "bring-4"
-      },
-      {
-        "meaningEs": "traer consigo (clima o consecuencias)",
-        "pattern": "bring + weather / consequences",
-        "en": "The storm **brought** heavy rain and strong winds.",
-        "es": "La tormenta **trajo** lluvias intensas y vientos fuertes.",
-        "note": "Pasado y participio irregulares: 'brought' (BRÓT /brɔːt/).",
-        "id": "bring-5"
-      },
-      {
-        "meaningEs": "traer o llevar algo útil consigo (y forma -ing tras preposición)",
-        "pattern": "worry about / without + bringing + noun",
-        "en": "Don't worry about **bringing** any tools—the workshop already has everything set up.",
-        "es": "No te preocupes por **traer** herramientas; el taller ya tiene todo preparado.",
-        "note": "Después de preposiciones como 'about', 'for', 'before' o 'without', el verbo siempre va en -ing ('bringing', no 'to bring'). También existe 'bring along' (traer contigo de paso).",
-        "id": "bring-6"
       }
     ],
     "id": "bring"
@@ -8418,14 +7319,6 @@
         "es": "La cafetería permanece abierta **hasta** la medianoche los viernes.",
         "note": "También se ve escrito como ''til', aunque 'till' (con doble 'l') es la forma estándar.",
         "id": "till-2"
-      },
-      {
-        "meaningEs": "hasta que (tras esfuerzo continuo)",
-        "pattern": "keep doing something till...",
-        "en": "They saved every dollar **till** they could afford a trip to Europe.",
-        "es": "Ahorraron cada dólar **hasta que** pudieron costearse un viaje a Europa.",
-        "note": null,
-        "id": "till-3"
       }
     ],
     "id": "till"
@@ -8485,29 +7378,13 @@
         "es": "Su **actitud** tranquila ayudó a que todos mantuvieran la calma durante la crisis.",
         "note": "Se refiere a lo que una persona proyecta con su tono, postura y trato. En inglés británico se escribe 'demeanour'.",
         "id": "demeanor-1"
-      },
-      {
-        "meaningEs": "conducta o comportamiento visible",
-        "pattern": "maintain a + adjective + demeanor",
-        "en": "She maintained a professional **demeanor** throughout the tough meeting.",
-        "es": "Mantuvo una **postura** profesional durante toda la difícil reunión.",
-        "note": null,
-        "id": "demeanor-2"
-      },
-      {
-        "meaningEs": "semblante o disposición (negativa o tensa)",
-        "pattern": "someone's demeanor + be + adjective",
-        "en": "The witness's **demeanor** changed as soon as the lawyer asked that question.",
-        "es": "El **semblante** del testigo cambió en cuanto el abogado hizo esa pregunta.",
-        "note": null,
-        "id": "demeanor-3"
       }
     ],
     "id": "demeanor"
   },
   {
     "slug": "steer",
-    "term": "steer",
+    "term": "steer / steer away",
     "pos": "verb",
     "pronunciationEs": "STÍR",
     "ipa": "/stɪr/",
@@ -8533,15 +7410,15 @@
         "pattern": "steer the conversation + back to / toward",
         "en": "She managed to **steer** the conversation back to a safer topic.",
         "es": "Logró **redirigir** la conversación hacia un tema más seguro.",
-        "note": null,
+        "note": "También se usa para orientar a alguien: 'steer someone in the right direction'.",
         "id": "steer-2"
       },
       {
-        "meaningEs": "guiar u orientar a alguien",
-        "pattern": "steer + person + in the right direction",
-        "en": "A good mentor helps **steer** young professionals in the right direction.",
-        "es": "Un buen mentor ayuda a **guiar** a los jóvenes profesionales en la dirección correcta.",
-        "note": "Para el sentido de alejar o evitar algo, se combina con 'away' ('steer away').",
+        "meaningEs": "evitar algo o mantenerse alejado de un lugar o cosa",
+        "pattern": "steer away from + noun",
+        "en": "I'd **steer away** from that restaurant; the reviews are terrible.",
+        "es": "Yo **evitaría** ese restaurante; las reseñas son pésimas.",
+        "note": "Una alternativa muy natural con el mismo sentido es 'steer clear of' (ej. 'steer clear of trouble').",
         "id": "steer-3"
       }
     ],
@@ -8601,22 +7478,6 @@
         "es": "La conferencia **comenzará** con un discurso inaugural del CEO.",
         "note": "Viene del saque inicial en deportes como el fútbol. Como sustantivo ('kickoff', junto) significa el arranque o inicio de algo.",
         "id": "kick-off-1"
-      },
-      {
-        "meaningEs": "iniciar o arrancar algo (una reunión o proyecto)",
-        "pattern": "kick off + event / kick + event + off",
-        "en": "Let's **kick off** the meeting with a quick round of introductions.",
-        "es": "**Arranquemos** la reunión con una rápida ronda de presentaciones.",
-        "note": "Es separable: 'kick off the meeting' = 'kick the meeting off'. Con pronombre siempre se separa: 'kick it off'.",
-        "id": "kick-off-2"
-      },
-      {
-        "meaningEs": "lanzar o poner en marcha una iniciativa",
-        "pattern": "kick + noun + off + by + -ing",
-        "en": "We'll **kick** the new campaign **off** by releasing a short video on social media.",
-        "es": "**Pondremos en marcha** la nueva campaña lanzando un video corto en redes sociales.",
-        "note": null,
-        "id": "kick-off-3"
       }
     ],
     "id": "kick-off"
@@ -8697,47 +7558,6 @@
     "id": "bundle-up"
   },
   {
-    "slug": "steer-away",
-    "term": "steer away",
-    "pos": "phrasal verb",
-    "pronunciationEs": "STÍR a-UÉI",
-    "ipa": "/stɪr əˈweɪ/",
-    "tags": [
-      "spoken",
-      "daily"
-    ],
-    "sourceIds": [
-      213
-    ],
-    "senses": [
-      {
-        "meaningEs": "desviar un tema o conversación para evitarlo",
-        "pattern": "steer + topic + away from",
-        "en": "The mood was tense, so I tried to **steer** the conversation **away** from politics.",
-        "es": "El ambiente estaba tenso, así que intenté **desviar** la conversación del tema de la política.",
-        "note": null,
-        "id": "steer-away-1"
-      },
-      {
-        "meaningEs": "evitar algo o mantenerse alejado de un lugar o cosa",
-        "pattern": "steer away from + noun",
-        "en": "I'd **steer away** from that restaurant; the reviews are terrible.",
-        "es": "Yo **evitaría** ese restaurante; las reseñas son pésimas.",
-        "note": "Una alternativa muy natural con el mismo sentido es 'steer clear of' (ej. 'steer clear of trouble').",
-        "id": "steer-away-2"
-      },
-      {
-        "meaningEs": "apartar o alejar a alguien de una mala influencia",
-        "pattern": "steer + person + away from",
-        "en": "His parents tried to **steer** him **away** from his troubled new friends.",
-        "es": "Sus padres intentaron **alejarlo** de sus nuevos y problemáticos amigos.",
-        "note": null,
-        "id": "steer-away-3"
-      }
-    ],
-    "id": "steer-away"
-  },
-  {
     "slug": "kind-rude-friendly-to",
     "term": "be kind / rude / friendly to",
     "pos": "phrase",
@@ -8757,16 +7577,8 @@
         "pattern": "be kind to + person",
         "en": "He was very **kind to** the new student on her first day.",
         "es": "Él fue muy **amable con** la estudiante nueva en su primer día.",
-        "note": "En inglés los adjetivos de trato o actitud ('kind', 'rude', 'nice', 'friendly', 'generous', 'hostile', 'cruel') llevan 'to' y NO 'with', porque 'to' señala al destinatario de esa actitud, mientras que 'with' indica compañía o instrumento.",
+        "note": "En inglés los adjetivos de trato o actitud ('kind', 'rude', 'nice', 'friendly', 'generous', 'hostile', 'cruel') llevan 'to' y NO 'with', porque 'to' señala al destinatario de esa actitud, mientras que 'with' indica compañía o instrumento. La misma regla con 'to' aplica para 'generous to', 'friendly to' y 'hostile to' (no 'with').",
         "id": "kind-rude-friendly-to-1"
-      },
-      {
-        "meaningEs": "ser generoso con alguien",
-        "pattern": "be generous to + person",
-        "en": "She is always **generous to** people who need help.",
-        "es": "Ella siempre es **generosa con** las personas que necesitan ayuda.",
-        "note": null,
-        "id": "kind-rude-friendly-to-2"
       },
       {
         "meaningEs": "ser grosero o descortés con alguien",
@@ -8774,23 +7586,7 @@
         "en": "There's no reason to be **rude to** the waiter.",
         "es": "No hay razón para ser **grosero con** el mesero.",
         "note": "Evita decir *'rude with the waiter'*, un calco muy común del español.",
-        "id": "kind-rude-friendly-to-3"
-      },
-      {
-        "meaningEs": "ser amigable con alguien",
-        "pattern": "be friendly to + person",
-        "en": "He was very **friendly to** the new neighbors.",
-        "es": "Fue muy **amigable con** los vecinos nuevos.",
-        "note": "A veces se escucha 'friendly with' para decir que ya tienen amistad ('I'm friendly with my coworkers'), pero para tratar bien a alguien se usa 'friendly to'.",
-        "id": "kind-rude-friendly-to-4"
-      },
-      {
-        "meaningEs": "mostrarse hostil hacia alguien o una idea",
-        "pattern": "be hostile to + person / idea",
-        "en": "Some team members were **hostile to** the idea of changing the schedule.",
-        "es": "Algunos miembros del equipo se mostraron **hostiles a** la idea de cambiar el horario.",
-        "note": null,
-        "id": "kind-rude-friendly-to-5"
+        "id": "kind-rude-friendly-to-2"
       }
     ],
     "id": "kind-rude-friendly-to"
@@ -8836,47 +7632,6 @@
       }
     ],
     "id": "harsh"
-  },
-  {
-    "slug": "go-along-with",
-    "term": "go along with",
-    "pos": "phrasal verb",
-    "pronunciationEs": "gou a-LÓNG uid",
-    "ipa": "/ɡoʊ əˈlɔːŋ wɪð/",
-    "tags": [
-      "spoken",
-      "work"
-    ],
-    "sourceIds": [
-      216
-    ],
-    "senses": [
-      {
-        "meaningEs": "seguir la corriente o aceptar algo para evitar conflictos",
-        "pattern": "go along with + it / a plan",
-        "en": "Even though he didn't like the proposal, he **went along with** it to keep the peace.",
-        "es": "Aunque no le gustaba la propuesta, **siguió la corriente** para mantener la paz.",
-        "note": "Suele implicar que la persona no está del todo convencida, pero decide cooperar o no oponerse.",
-        "id": "go-along-with-1"
-      },
-      {
-        "meaningEs": "adaptarse o sumarse a una decisión o cambio",
-        "pattern": "go along with + changes / decision",
-        "en": "They **went along with** the changes reluctantly, but eventually saw the benefits.",
-        "es": "**Aceptaron** los cambios a regañadientes, pero al final vieron los beneficios.",
-        "note": null,
-        "id": "go-along-with-2"
-      },
-      {
-        "meaningEs": "estar de acuerdo o apoyar una idea (en negativa: no ceder)",
-        "pattern": "have to go along with + it",
-        "en": "If you genuinely disagree, you don't have to **go along with** it.",
-        "es": "Si realmente no estás de acuerdo, no tienes por qué **aceptarlo**.",
-        "note": "'Go along with someone' también puede significar acompañar a alguien a un lugar ('I'll go along with you to the station').",
-        "id": "go-along-with-3"
-      }
-    ],
-    "id": "go-along-with"
   },
   {
     "slug": "frown",
@@ -9101,20 +7856,12 @@
         "id": "fairly-1"
       },
       {
-        "meaningEs": "de manera justa o equitativa",
-        "pattern": "divide / distribute + fairly",
-        "en": "They divided the tasks **fairly** among all the team members.",
-        "es": "Dividieron las tareas **de manera justa** entre todos los miembros del equipo.",
-        "note": "Cuando va después del verbo (no antes de un adjetivo), significa 'con justicia' o 'equitativamente'.",
-        "id": "fairly-2"
-      },
-      {
         "meaningEs": "con justicia, imparcialmente (en el trato)",
         "pattern": "treat + someone + fairly",
         "en": "Every candidate should be treated **fairly** during the interview process.",
         "es": "Todos los candidatos deben ser tratados **con justicia** durante el proceso de entrevistas.",
         "note": null,
-        "id": "fairly-3"
+        "id": "fairly-2"
       },
       {
         "meaningEs": "bastante bien (colocación muy frecuente para evaluar desempeño o comprensión)",
@@ -9122,52 +7869,10 @@
         "en": "She speaks French **fairly well**, enough to handle everyday conversations while traveling.",
         "es": "Ella habla francés **bastante bien**, lo suficiente para manejar conversaciones cotidianas al viajar.",
         "note": "Aunque 'fairly' después de un verbo suele significar 'con justicia' ('treat someone fairly'), en la colocación fija 'fairly well' significa 'bastante bien' (como 'pretty well').",
-        "id": "fairly-4"
+        "id": "fairly-3"
       }
     ],
     "id": "fairly"
-  },
-  {
-    "slug": "over-to",
-    "term": "over to",
-    "pos": "phrase",
-    "pronunciationEs": "ÓU-ver tu",
-    "ipa": "/ˈoʊvər tuː/",
-    "tags": [
-      "daily",
-      "spoken",
-      "work"
-    ],
-    "sourceIds": [
-      224
-    ],
-    "senses": [
-      {
-        "meaningEs": "hacia o hasta (cruzando un espacio corto)",
-        "pattern": "walk / go / come + over to + place",
-        "en": "He walked **over to** the window to look outside.",
-        "es": "Caminó **hacia** la ventana para mirar afuera.",
-        "note": "'Over' añade la idea de cruzar una distancia dentro de un lugar (una sala, la calle, etc.).",
-        "id": "over-to-1"
-      },
-      {
-        "meaningEs": "ceder el turno, el control o la palabra a alguien",
-        "pattern": "hand / pass + it + over to + person",
-        "en": "Now, I'll hand it **over to** our guest speaker.",
-        "es": "Ahora, le cedo la palabra **a** nuestro orador invitado.",
-        "note": "Muy común en presentaciones, noticieros y reuniones de trabajo.",
-        "id": "over-to-2"
-      },
-      {
-        "meaningEs": "ir de visita a casa de alguien",
-        "pattern": "come / go + over to + someone's place",
-        "en": "Why don't you come **over to** my place for dinner tonight?",
-        "es": "¿Por qué no vienes **a** mi casa a cenar esta noche?",
-        "note": null,
-        "id": "over-to-3"
-      }
-    ],
-    "id": "over-to"
   },
   {
     "slug": "carry-out",
@@ -9184,28 +7889,12 @@
     ],
     "senses": [
       {
-        "meaningEs": "realizar una tarea, trabajo o reparación",
-        "pattern": "carry out + repairs / work / duties",
-        "en": "The technician will **carry out** the repairs this afternoon.",
-        "es": "El técnico **realizará** las reparaciones esta tarde.",
-        "note": "Realizar una tarea o actividad de forma un poco más formal y precisa que 'do'. Es separable ('carry the repairs out').",
-        "id": "carry-out-1"
-      },
-      {
         "meaningEs": "ejecutar o llevar a cabo un plan o proyecto",
         "pattern": "carry out + plan / project / strategy",
         "en": "They **carried out** the plan without a single problem.",
         "es": "**Llevaron a cabo** el plan sin un solo problema.",
         "note": "Colocación muy habitual para ejecutar un plan, proyecto o estrategia.",
-        "id": "carry-out-2"
-      },
-      {
-        "meaningEs": "realizar o conducir un experimento o estudio",
-        "pattern": "carry out + experiment / study / survey",
-        "en": "The scientists **carried out** an experiment to test the hypothesis.",
-        "es": "Los científicos **llevaron a cabo** un experimento para probar la hipótesis.",
-        "note": "Uso estándar en contextos científicos y académicos para conducir investigaciones o encuestas.",
-        "id": "carry-out-3"
+        "id": "carry-out-1"
       },
       {
         "meaningEs": "cumplir una promesa, orden o amenaza",
@@ -9213,7 +7902,7 @@
         "en": "He **carried out** his promise to support the team.",
         "es": "**Cumplió** su promesa de apoyar al equipo.",
         "note": "También se usa para cumplir una orden ('carry out an order') o una amenaza ('carry out a threat').",
-        "id": "carry-out-4"
+        "id": "carry-out-2"
       }
     ],
     "id": "carry-out"
@@ -9355,22 +8044,6 @@
         "es": "Tómate un tiempo para ordenar y **renovar** todo tu guardarropa.",
         "note": "Implica dar una nueva apariencia o aire fresco a algo que ya existe (ropa, una habitación, un estilo).",
         "id": "revamp-1"
-      },
-      {
-        "meaningEs": "reestructurar o rediseñar un sistema o sitio",
-        "pattern": "revamp + system / website / process",
-        "en": "We need to **revamp** our website so it's easier to use on mobile.",
-        "es": "Necesitamos **reestructurar** nuestro sitio web para que sea más fácil de usar en el celular.",
-        "note": "Muy común en tecnología, negocios y diseño.",
-        "id": "revamp-2"
-      },
-      {
-        "meaningEs": "replantear o transformar una idea o rutina",
-        "pattern": "revamp + routine / approach",
-        "en": "I had to **revamp** my whole study routine before the finals.",
-        "es": "Tuve que **renovar** toda mi rutina de estudio antes de los exámenes finales.",
-        "note": null,
-        "id": "revamp-3"
       }
     ],
     "id": "revamp"
@@ -9446,22 +8119,6 @@
         "es": "Realmente puedes **profundizar** en ese tema durante los estudios de posgrado.",
         "note": "Casi siempre va seguido de la preposición 'into' ('delve into', nunca *'delve to'*).",
         "id": "delve-1"
-      },
-      {
-        "meaningEs": "meterse de lleno en un asunto",
-        "pattern": "delve right into + topic",
-        "en": "Before we **delve right into** this topic, let's review yesterday's notes.",
-        "es": "Antes de **meternos de lleno en** este tema, repasemos las notas de ayer.",
-        "note": "Un sinónimo más cotidiano es 'dig into' o 'dive into'.",
-        "id": "delve-2"
-      },
-      {
-        "meaningEs": "investigar más a fondo",
-        "pattern": "delve deeper into + noun",
-        "en": "We need to **delve** deeper into the data before drawing any conclusions.",
-        "es": "Necesitamos **profundizar** más en los datos antes de sacar conclusiones.",
-        "note": null,
-        "id": "delve-3"
       }
     ],
     "id": "delve"
@@ -9489,20 +8146,12 @@
         "id": "attempt-1"
       },
       {
-        "meaningEs": "intento de hacer algo",
-        "pattern": "attempt at + -ing / noun",
-        "en": "Her first **attempt** at crossing the river was unsuccessful.",
-        "es": "Su primer **intento** de cruzar el río no tuvo éxito.",
-        "note": "Colocaciones frecuentes: 'make an attempt', 'an attempt at + -ing', 'an attempt to + verbo'.",
-        "id": "attempt-2"
-      },
-      {
         "meaningEs": "intentar algo difícil o formal (como verbo)",
         "pattern": "attempt to + verb",
         "en": "Don't **attempt** to repair the wiring yourself without turning off the power.",
         "es": "No **intentes** reparar el cableado tú mismo sin cortar la corriente.",
         "note": "Como verbo se pronuncia exactamente igual (a-TÉMPT) y suena más formal que 'try'.",
-        "id": "attempt-3"
+        "id": "attempt-2"
       }
     ],
     "id": "attempt"
@@ -9603,22 +8252,6 @@
         "es": "**Repasemos** el proceso juntos para asegurarnos de que todos entiendan.",
         "note": "Enfatiza ir en orden, paso por paso. Si guías a alguien más, también se usa mucho 'walk someone through'.",
         "id": "step-through-1"
-      },
-      {
-        "meaningEs": "revisar o ejecutar código línea por línea",
-        "pattern": "step through + code",
-        "en": "She **stepped through** the code line by line to find the bug.",
-        "es": "**Revisó** el código línea por línea para encontrar el error.",
-        "note": "Uso muy habitual en programación al depurar (debug) un programa.",
-        "id": "step-through-2"
-      },
-      {
-        "meaningEs": "avanzar por cada punto o problema detalladamente",
-        "pattern": "step through + each problem / stage",
-        "en": "The instructor **stepped through** each problem, explaining it thoroughly.",
-        "es": "El instructor **recorrió** cada problema paso a paso, explicándolo a fondo.",
-        "note": null,
-        "id": "step-through-3"
       }
     ],
     "id": "step-through"
@@ -9687,20 +8320,12 @@
         "id": "throw-2"
       },
       {
-        "meaningEs": "desconcertar o desestabilizar a alguien",
-        "pattern": "throw + person + off balance",
-        "en": "The unexpected question **threw** him **off** balance.",
-        "es": "La pregunta inesperada lo **desconcertó**.",
-        "note": "También puede ser literal (hacer perder el equilibrio físico) o acortarse a 'throw someone off' (despistar/confundir).",
-        "id": "throw-3"
-      },
-      {
         "meaningEs": "tirar a la basura o desechar",
         "pattern": "throw away + noun",
         "en": "She **threw away** the old magazines.",
         "es": "Ella **tiró** las revistas viejas.",
         "note": "Es separable ('throw the magazines away'). En sentido figurado también significa desperdiciar: 'throw away a chance'.",
-        "id": "throw-4"
+        "id": "throw-3"
       },
       {
         "meaningEs": "vomitar (informal)",
@@ -9708,7 +8333,7 @@
         "en": "He felt sick after dinner and had to **throw up**.",
         "es": "Se sintió mal después de cenar y tuvo que **vomitar**.",
         "note": "Es la forma más común y cotidiana para decir 'vomitar' (más natural que 'vomit').",
-        "id": "throw-5"
+        "id": "throw-4"
       },
       {
         "meaningEs": "expulsar o echar a alguien de un lugar o juego",
@@ -9716,7 +8341,7 @@
         "en": "The referee **threw** him **out** of the game for unsportsmanlike conduct.",
         "es": "El árbitro lo **expulsó** del partido por conducta antideportiva.",
         "note": "'Throw out' también se usa como sinónimo de 'throw away' (botar algo a la basura) o para descartar una idea.",
-        "id": "throw-6"
+        "id": "throw-5"
       },
       {
         "meaningEs": "incluir algo extra sin costo adicional",
@@ -9724,7 +8349,7 @@
         "en": "They **threw in** a free gift with the purchase.",
         "es": "**Incluyeron** un regalo gratis con la compra.",
         "note": "En conversaciones también significa aportar un comentario rápido: 'throw in a suggestion'.",
-        "id": "throw-7"
+        "id": "throw-6"
       },
       {
         "meaningEs": "hacer recordar o transportar al pasado (coloquial)",
@@ -9732,7 +8357,7 @@
         "en": "That song **throws** me **back** to my childhood.",
         "es": "Esa canción me hace **recordar** mi infancia.",
         "note": "En inglés estándar suele usarse más 'takes me back to', mientras que 'throwback' (junto) es el sustantivo para algo nostálgico o retro. Además, 'throw back a drink' significa tomarse un trago de golpe.",
-        "id": "throw-8"
+        "id": "throw-7"
       }
     ],
     "id": "throw"
@@ -9752,20 +8377,12 @@
     ],
     "senses": [
       {
-        "meaningEs": "arreglárselas o salir adelante en una situación difícil",
-        "pattern": "be getting by",
-        "en": "How are you managing with your new job? It's tough, but I'm **getting by**.",
-        "es": "¿Cómo te las arreglas con tu nuevo trabajo? Es difícil, pero **me las arreglo**.",
-        "note": "Expresa que logras manejar algo o sobrevivir con lo justo, aunque no sea ideal.",
-        "id": "get-by-1"
-      },
-      {
         "meaningEs": "arreglárselas económicamente, llegar a fin de mes",
         "pattern": "manage to get by",
         "en": "With prices going up, it's hard to save money, though we manage to **get by**.",
         "es": "Con la subida de precios es difícil ahorrar dinero, aunque **nos las arreglamos**.",
         "note": "También puedes especificar con qué te las arreglas usando 'on': 'get by on a small budget'.",
-        "id": "get-by-2"
+        "id": "get-by-1"
       },
       {
         "meaningEs": "defenderse o hacerse entender (en un idioma o habilidad)",
@@ -9773,14 +8390,14 @@
         "en": "How's your Spanish coming along? I'm not fluent yet, but I can **get by**.",
         "es": "¿Cómo va tu español? Todavía no hablo con fluidez, pero **me defiendo**.",
         "note": null,
-        "id": "get-by-3"
+        "id": "get-by-2"
       }
     ],
     "id": "get-by"
   },
   {
     "slug": "on-ones-own",
-    "term": "on one's own",
+    "term": "on one's own / hold one's own / fend for oneself",
     "pos": "phrase",
     "pronunciationEs": "on uans ÓUN",
     "ipa": "/ɑːn wʌnz oʊn/",
@@ -9793,27 +8410,27 @@
     ],
     "senses": [
       {
-        "meaningEs": "solo, sin compañía",
-        "pattern": "go / travel / live + on my own",
-        "en": "Are you traveling with friends? No, I'm going **on my own** this time.",
-        "es": "¿Vas a viajar con amigos? No, esta vez voy **solo**.",
-        "note": "Cambia el posesivo según la persona: 'on my own', 'on your own', 'on his/her own', 'on our own'.",
-        "id": "on-ones-own-1"
-      },
-      {
         "meaningEs": "por cuenta propia, sin ayuda de nadie",
         "pattern": "do something + on my own",
         "en": "Did you build this website with a team? No, I built it **on my own**.",
         "es": "¿Construiste este sitio web con un equipo? No, lo hice **por mi cuenta**.",
-        "note": "Es una alternativa muy natural y frecuente a 'by myself'.",
+        "note": "Es una alternativa muy natural y frecuente a 'by myself'. También significa 'solo, sin compañía' (ej. 'travel on my own').",
+        "id": "on-ones-own-1"
+      },
+      {
+        "meaningEs": "mantener el nivel / estar a la altura",
+        "pattern": "hold one's own",
+        "en": "It was her first big tournament, yet she **held her own** against much more experienced players.",
+        "es": "Era su primer gran torneo y aun así **estuvo a la altura** frente a jugadoras mucho más experimentadas.",
+        "note": null,
         "id": "on-ones-own-2"
       },
       {
-        "meaningEs": "arreglárselas por uno mismo (combinado con 'get by')",
-        "pattern": "get by + on my own",
-        "en": "I just started this job and it's tough, but I'm managing to get by **on my own**.",
-        "es": "Acabo de empezar este trabajo y es difícil, pero estoy logrando arreglármelas **por mi cuenta**.",
-        "note": null,
+        "meaningEs": "valerse por sí mismo / buscarse la vida solo",
+        "pattern": "fend for oneself",
+        "en": "After graduating, he had to **fend for himself** and pay all his own bills.",
+        "es": "Después de graduarse, tuvo que **valerse por sí mismo** y pagar todas sus cuentas.",
+        "note": "'Fend' (/fɛnd/, 'FÉND') suele implicar salir adelante sin apoyo externo.",
         "id": "on-ones-own-3"
       }
     ],
@@ -10023,20 +8640,12 @@
         "id": "bring-up-bring-it-on-1"
       },
       {
-        "meaningEs": "ya que lo mencionas / ahora que sacaste ese tema",
-        "pattern": "since you brought that up",
-        "en": "Oh, **since you brought that up**, did you ever hear back from the hiring manager?",
-        "es": "Ah, **ya que lo mencionas**, ¿alguna vez recibiste respuesta del gerente de contratación?",
-        "note": "Fórmula conversacional muy útil para enlazar con un tema que la otra persona acaba de tocar.",
-        "id": "bring-up-bring-it-on-2"
-      },
-      {
         "meaningEs": "criar o educar a un hijo (normalmente en voz pasiva)",
         "pattern": "bring up + child / be brought up",
         "en": "She was **brought up** in a bilingual household, so she switches languages effortlessly.",
         "es": "La **criaron** en un hogar bilingüe, así que cambia de idioma sin esfuerzo.",
         "note": null,
-        "id": "bring-up-bring-it-on-3"
+        "id": "bring-up-bring-it-on-2"
       },
       {
         "meaningEs": "¡dame lo que tengas! / ¡estoy listo! / ¡venga! (aceptar un reto)",
@@ -10044,7 +8653,7 @@
         "en": "You think this training week is going to be brutal? **Bring it on**—I'm ready for it.",
         "es": "¿Crees que esta semana de entrenamiento va a estar pesada? **¡Venga!** Estoy listo.",
         "note": "Expresión idiomática muy común en series y deportes para mostrar confianza o desafío ante una prueba difícil.",
-        "id": "bring-up-bring-it-on-4"
+        "id": "bring-up-bring-it-on-3"
       }
     ],
     "id": "bring-up-bring-it-on"
@@ -10655,16 +9264,8 @@
         "pattern": "Not just yet",
         "en": "Are you folks ready to order dinner? — **Not just yet**, could we get two more minutes?",
         "es": "¿Ya están listos para pedir la cena? — **Todavía no**, ¿nos da dos minutos más?",
-        "note": "'Not just yet' suena más suave y amable que un seco 'not yet', dando a entender que ocurrirá pronto.",
+        "note": "'Not just yet' suena más suave y amable que un seco 'not yet', dando a entender que ocurrirá pronto. También va al final de oraciones negativas: 'Don't merge it just yet.'",
         "id": "just-yet-1"
-      },
-      {
-        "meaningEs": "todavía no / por ahora no (al final de una oración negativa)",
-        "pattern": "don't / haven't ... just yet",
-        "en": "Don't merge that pull request **just yet**—CI is still running the integration tests.",
-        "es": "No fusiones ese pull request **todavía**; la integración continua sigue corriendo las pruebas.",
-        "note": "Versión conversacional frente al registro formal de 'have yet to' (ficha existente).",
-        "id": "just-yet-2"
       }
     ],
     "id": "just-yet"
@@ -11567,20 +10168,12 @@
         "id": "abroad-1"
       },
       {
-        "meaningEs": "al extranjero (viajar fuera del país)",
-        "pattern": "travel / go + abroad",
-        "en": "Check your passport expiration date at least six months before you **travel abroad**.",
-        "es": "Revisa la fecha de vencimiento de tu pasaporte al menos seis meses antes de **viajar al extranjero**.",
-        "note": "No confundir 'abroad' (en el extranjero) con 'aboard' (a bordo de un avión, tren o barco).",
-        "id": "abroad-2"
-      },
-      {
         "meaningEs": "desde el extranjero",
         "pattern": "from abroad",
         "en": "Nearly half of our design and engineering team works remotely **from abroad**.",
         "es": "Casi la mitad de nuestro equipo de diseño e ingeniería trabaja de forma remota **desde el extranjero**.",
         "note": null,
-        "id": "abroad-3"
+        "id": "abroad-2"
       }
     ],
     "id": "abroad"
@@ -13002,7 +11595,7 @@
   },
   {
     "slug": "suitable",
-    "term": "suitable",
+    "term": "suitable / suitability",
     "pos": "adjective",
     "pronunciationEs": "SÚ-ta-bol",
     "ipa": "/ˈsuːtəbəl/",
@@ -13021,11 +11614,11 @@
         "id": "suitable-1"
       },
       {
-        "meaningEs": "apropiado o apto para cierta audiencia o situación",
-        "pattern": "suitable for + audience",
-        "en": "Check whether the film is **suitable** for younger kids before starting movie night.",
-        "es": "Revisa si la película es **apropiada** para niños pequeños antes de empezar la noche de cine.",
-        "note": null,
+        "meaningEs": "idoneidad (qué tan apto es alguien o algo)",
+        "pattern": "the suitability of + [someone/something] + for",
+        "en": "Evaluating the **suitability** of candidates for the job is a crucial part of the hiring process.",
+        "es": "Evaluar la **idoneidad** de los candidatos para el puesto es una parte crucial del proceso de contratación.",
+        "note": "Sustantivo derivado de 'suitable' (adecuado). Muy usado en entrevistas, recursos humanos y evaluaciones.",
         "id": "suitable-2"
       }
     ],
@@ -13214,20 +11807,12 @@
         "id": "walk-through-1"
       },
       {
-        "meaningEs": "guiar o acompañar a alguien paso a paso por un proceso",
-        "pattern": "walk someone through + process",
-        "en": "Could you **walk** me **through** how you configured the local database?",
-        "es": "¿Podrías **guiarme paso a paso** en cómo configuraste la base de datos local?",
-        "note": null,
-        "id": "walk-through-2"
-      },
-      {
         "meaningEs": "recorrido guiado o tutorial paso a paso (sustantivo 'walkthrough')",
         "pattern": "a quick walkthrough",
         "en": "We recorded a five-minute video **walkthrough** for new hires on the team.",
         "es": "Grabamos un **recorrido guiado** en video de cinco minutos para los recién llegados al equipo.",
         "note": "Como sustantivo suele escribirse junto ('walkthrough') o con guion ('walk-through').",
-        "id": "walk-through-3"
+        "id": "walk-through-2"
       }
     ],
     "id": "walk-through"
@@ -13324,20 +11909,12 @@
         "id": "fewer-vs-less-1"
       },
       {
-        "meaningEs": "muchos menos (énfasis con contables en plural: 'far fewer')",
-        "pattern": "far fewer + plural countable noun",
-        "en": "With the new index in place, the query scans **far fewer** rows per request.",
-        "es": "Con el nuevo índice instalado, la consulta recorre **muchas menos** filas por petición.",
-        "note": "Para sustantivos incontables el equivalente enfático es 'far less' ('far less time').",
-        "id": "fewer-vs-less-2"
-      },
-      {
         "meaningEs": "menos (con sustantivos incontables en singular: 'less')",
         "pattern": "less + uncountable noun",
         "en": "Automated deployments mean we spend **less** time fixing manual configuration mistakes.",
         "es": "Los despliegues automatizados implican que pasamos **menos** tiempo corrigiendo errores manuales de configuración.",
         "note": "Incluso con cifras plurales, 'less than' es completamente normal con tiempo, distancia y dinero ('less than 5 minutes', 'less than $20').",
-        "id": "fewer-vs-less-3"
+        "id": "fewer-vs-less-2"
       }
     ],
     "id": "fewer-vs-less"
@@ -13719,20 +12296,12 @@
         "id": "awe-1"
       },
       {
-        "meaningEs": "sensación de sobrecogimiento y maravilla",
-        "pattern": "a sense of awe",
-        "en": "Listening to the astronauts describe Earth from orbit filled the room with **a sense of awe**.",
-        "es": "Escuchar a los astronautas describir la Tierra desde la órbita llenó la sala de **una sensación de asombro**.",
-        "note": "Más literario o formal que 'surprise' o 'amazement'; combina fascinación con respeto.",
-        "id": "awe-2"
-      },
-      {
         "meaningEs": "maravillar, sobrecoger o dejar admirado (verbo)",
         "pattern": "be awed by + noun",
         "en": "First-time visitors are often **awed** by how fast the city's skyline changes.",
         "es": "Quienes visitan por primera vez suelen quedar **asombrados** por lo rápido que cambia el horizonte de la ciudad.",
         "note": null,
-        "id": "awe-3"
+        "id": "awe-2"
       }
     ],
     "id": "awe"
@@ -14026,7 +12595,7 @@
   },
   {
     "slug": "pretty",
-    "term": "pretty",
+    "term": "pretty / pretty much",
     "pos": "adverb",
     "pronunciationEs": "PRÍ-ti",
     "ipa": "/ˈprɪti/",
@@ -14040,14 +12609,14 @@
         "pattern": "pretty + adjective / adverb",
         "en": "The technical interview was **pretty** intense, but I felt prepared.",
         "es": "La entrevista técnica estuvo **bastante** intensa, pero me sentí preparado.",
-        "note": "En inglés hablado es mucho más cotidiano que 'quite' o 'rather'. Nota: 'pretty much' (casi / prácticamente) ya está cubierto en su propia ficha.",
+        "note": "En inglés hablado es mucho más cotidiano que 'quite' o 'rather'. Nota: 'pretty much' (casi / prácticamente) ya está cubierto en su propia ficha. Muy común en 'I'm pretty sure...' (estoy bastante seguro).",
         "id": "pretty-1"
       },
       {
-        "meaningEs": "bastante seguro (expresión fija de habla diaria)",
-        "pattern": "be pretty sure (that)",
-        "en": "I'm **pretty** sure I locked the front door before we left.",
-        "es": "Estoy **bastante** seguro de que cerré la puerta principal con llave antes de salir.",
+        "meaningEs": "casi / prácticamente (a punto de terminar)",
+        "pattern": "pretty much + past participle",
+        "en": "I've **pretty much** finished packing—I just need to grab my charger.",
+        "es": "Ya **casi** termino de empacar; solo me falta agarrar mi cargador.",
         "note": null,
         "id": "pretty-2"
       },
@@ -15197,20 +13766,12 @@
         "id": "for-sure-1"
       },
       {
-        "meaningEs": "con total seguridad (en afirmativo)",
-        "pattern": "know for sure (that)",
-        "en": "One thing we know **for sure** is that skipping automated tests always slows us down later.",
-        "es": "Algo que sabemos **con total seguridad** es que saltarnos las pruebas automáticas siempre nos frena después.",
-        "note": null,
-        "id": "for-sure-2"
-      },
-      {
         "meaningEs": "¡Por supuesto! / ¡Sin duda! / ¡Totalmente! (respuesta coloquial)",
         "pattern": "For sure!",
         "en": "Are you joining us for tacos after the meetup? — **For sure**, wouldn't miss it!",
         "es": "¿Te apuntas a unos tacos después del encuentro? — ¡**Por supuesto**, no me lo perdería!",
         "note": "Respuesta muy usada en conversación informal estadounidense como sinónimo de 'Definitely!'.",
-        "id": "for-sure-3"
+        "id": "for-sure-2"
       }
     ],
     "id": "for-sure"
@@ -15366,14 +13927,6 @@
         "es": "Adelántense sin mí; me ato las agujetas y los **alcanzo** en la esquina.",
         "note": null,
         "id": "catch-up-3"
-      },
-      {
-        "meaningEs": "ponerse al día después de mucho tiempo (in a spell)",
-        "pattern": "catch up in a spell",
-        "en": "We haven't **caught up in a spell**, have we? Grab a chair and tell me everything.",
-        "es": "Hace **un buen rato que no nos poníamos al día**, ¿cierto? Toma asiento y cuéntamelo todo.",
-        "note": "En inglés regional o expresivo, 'in a spell' significa 'en una temporada / en mucho tiempo' (similar a 'in a while').",
-        "id": "catch-up-4"
       }
     ],
     "id": "catch-up"
@@ -18473,20 +17026,12 @@
         "id": "borrow-1"
       },
       {
-        "meaningEs": "pedir dinero prestado (a alguien o a un banco)",
-        "pattern": "borrow money (from + bank / person)",
-        "en": "They had to **borrow** money from the bank to remodel the kitchen.",
-        "es": "Tuvieron que **pedir prestado** dinero al banco para remodelar la cocina.",
-        "note": null,
-        "id": "borrow-2"
-      },
-      {
         "meaningEs": "tomar prestada o adoptar (una idea, palabra o estilo)",
         "pattern": "borrow + idea / term (from)",
         "en": "English **borrows** plenty of everyday words from French, Spanish, and Latin.",
         "es": "El inglés **toma prestadas** muchísimas palabras cotidianas del francés, el español y el latín.",
         "note": null,
-        "id": "borrow-3"
+        "id": "borrow-2"
       }
     ]
   },
