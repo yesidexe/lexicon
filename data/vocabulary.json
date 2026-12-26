@@ -6,8 +6,6 @@
     "pronunciationEs": "pro-VÁID / pro-VÁI-did dat",
     "ipa": "/prəˈvaɪd/ · /prəˈvaɪdɪd ðæt/",
     "tags": [
-      "verb",
-      "connector",
       "daily"
     ],
     "sourceIds": [
@@ -51,7 +49,7 @@
     "tags": [
       "daily",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [
       2
@@ -99,9 +97,8 @@
     "pronunciationEs": "meik ÁP",
     "ipa": "/meɪk ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "relationships"
+      "social"
     ],
     "sourceIds": [
       3
@@ -149,9 +146,8 @@
     "pronunciationEs": "zróu ÓF",
     "ipa": "/θroʊ ɔːf/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "communication"
+      "social"
     ],
     "sourceIds": [
       4
@@ -191,7 +187,7 @@
     "pronunciationEs": "PÁ-ver-ti",
     "ipa": "/ˈpɑːvərti/",
     "tags": [
-      "society",
+      "social",
       "daily"
     ],
     "sourceIds": [
@@ -216,7 +212,6 @@
     "pronunciationEs": "for-GUÉT a-baut",
     "ipa": "/fərˈɡɛt əˈbaʊt/",
     "tags": [
-      "phrasal-verb",
       "daily"
     ],
     "sourceIds": [
@@ -249,8 +244,8 @@
     "pronunciationEs": "GÚDZ an SÉR-vi-ses",
     "ipa": "/ˈɡʊdz ənd ˈsɜːrvɪsɪz/",
     "tags": [
-      "business",
-      "economy"
+      "work",
+      "finance"
     ],
     "sourceIds": [
       7
@@ -275,7 +270,7 @@
     "ipa": "/snuːp/",
     "tags": [
       "daily",
-      "crime"
+      "legal"
     ],
     "sourceIds": [
       8
@@ -308,7 +303,7 @@
     "ipa": "/ˈkwaɪət/",
     "tags": [
       "daily",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       9
@@ -341,8 +336,7 @@
     "ipa": "/kwaɪt/",
     "tags": [
       "daily",
-      "grammar",
-      "idiom"
+      "grammar"
     ],
     "sourceIds": [
       9,
@@ -392,9 +386,8 @@
     "pronunciationEs": "TÉIK",
     "ipa": "/teɪk/",
     "tags": [
-      "verb",
       "daily",
-      "time"
+      "grammar"
     ],
     "sourceIds": [
       10
@@ -435,7 +428,7 @@
     "ipa": "/ʃɑːrp/",
     "tags": [
       "daily",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       11
@@ -484,7 +477,7 @@
     "ipa": "/ɑːd/",
     "tags": [
       "daily",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       12
@@ -516,9 +509,8 @@
     "pronunciationEs": "MÉIK it",
     "ipa": "/ˈmeɪk ɪt/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       13,
@@ -576,8 +568,7 @@
     "pronunciationEs": "ui-DÍN",
     "ipa": "/wɪˈðɪn/",
     "tags": [
-      "time",
-      "space",
+      "grammar",
       "work"
     ],
     "sourceIds": [
@@ -611,8 +602,8 @@
     "ipa": "/ðæt meɪks/",
     "tags": [
       "daily",
-      "shopping",
-      "conversation"
+      "finance",
+      "spoken"
     ],
     "sourceIds": [
       15
@@ -693,7 +684,6 @@
     "pronunciationEs": "MÍT",
     "ipa": "/miːt/",
     "tags": [
-      "verb",
       "daily",
       "work"
     ],
@@ -746,7 +736,7 @@
     "tags": [
       "work",
       "daily",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       18
@@ -862,7 +852,7 @@
     "pronunciationEs": "ÁR-guiu",
     "ipa": "/ˈɑːrɡjuː/",
     "tags": [
-      "communication",
+      "social",
       "daily",
       "work"
     ],
@@ -905,7 +895,6 @@
     "ipa": "/ˈprɑːspekt/",
     "tags": [
       "work",
-      "business",
       "daily"
     ],
     "sourceIds": [
@@ -946,7 +935,6 @@
     "pronunciationEs": "KÁCH",
     "ipa": "/kætʃ/",
     "tags": [
-      "verb",
       "daily"
     ],
     "sourceIds": [
@@ -996,8 +984,7 @@
     "ipa": "/əˈdres/",
     "tags": [
       "work",
-      "communication",
-      "verb"
+      "social"
     ],
     "sourceIds": [
       26
@@ -1037,9 +1024,8 @@
     "pronunciationEs": "STRÉIT",
     "ipa": "/streɪt/",
     "tags": [
-      "idiom",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       27
@@ -1087,7 +1073,6 @@
     "pronunciationEs": "JÉNS",
     "ipa": "/hens/",
     "tags": [
-      "connector",
       "formal",
       "work"
     ],
@@ -1121,7 +1106,7 @@
     "pronunciationEs": "NÓU-shon",
     "ipa": "/ˈnoʊʃən/",
     "tags": [
-      "abstract",
+      "academic",
       "work"
     ],
     "sourceIds": [
@@ -1162,7 +1147,6 @@
     "pronunciationEs": "uer-ÁS",
     "ipa": "/werˈæz/",
     "tags": [
-      "connector",
       "daily",
       "legal"
     ],
@@ -1197,8 +1181,7 @@
     "ipa": "/faɪl/",
     "tags": [
       "work",
-      "legal",
-      "verb"
+      "legal"
     ],
     "sourceIds": [
       31
@@ -1263,7 +1246,6 @@
     "pronunciationEs": "Á-der-uais",
     "ipa": "/ˈʌðərwaɪz/",
     "tags": [
-      "connector",
       "daily"
     ],
     "sourceIds": [
@@ -1304,8 +1286,7 @@
     "pronunciationEs": "BRÁND a-UÉR-nes",
     "ipa": "/brænd əˈwernəs/",
     "tags": [
-      "business",
-      "marketing"
+      "work"
     ],
     "sourceIds": [
       34
@@ -1330,7 +1311,7 @@
     "ipa": "/ˈdedlaɪn/",
     "tags": [
       "work",
-      "time"
+      "grammar"
     ],
     "sourceIds": [
       35
@@ -1405,8 +1386,7 @@
     "ipa": "/ˈtækəl/",
     "tags": [
       "work",
-      "daily",
-      "verb"
+      "daily"
     ],
     "sourceIds": [
       37
@@ -1438,7 +1418,6 @@
     "pronunciationEs": "sou MÁCH as",
     "ipa": "/soʊ mʌtʃ æz/",
     "tags": [
-      "connector",
       "grammar"
     ],
     "sourceIds": [
@@ -1480,8 +1459,7 @@
     "ipa": "/əˈlɔːŋ/",
     "tags": [
       "daily",
-      "phrasal-verb",
-      "movement"
+      "travel"
     ],
     "sourceIds": [
       39
@@ -1561,9 +1539,8 @@
     "pronunciationEs": "guét de JÁNG ov it",
     "ipa": "/ɡet ðə hæŋ ʌv ɪt/",
     "tags": [
-      "idiom",
       "daily",
-      "learning"
+      "academic"
     ],
     "sourceIds": [
       40
@@ -1662,9 +1639,8 @@
     "pronunciationEs": "sháin ZRÚ",
     "ipa": "/ʃaɪn θruː/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "personality"
+      "social"
     ],
     "sourceIds": [
       43
@@ -1696,9 +1672,7 @@
     "pronunciationEs": "ÓU-ver",
     "ipa": "/ˈoʊvər/",
     "tags": [
-      "daily",
-      "phrasal-verb",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [
       44
@@ -1762,7 +1736,7 @@
     "pronunciationEs": "sou FÁR",
     "ipa": "/soʊ fɑːr/",
     "tags": [
-      "time",
+      "grammar",
       "daily",
       "work"
     ],
@@ -1796,7 +1770,6 @@
     "pronunciationEs": "rap ÁP",
     "ipa": "/ræp ʌp/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -1846,8 +1819,8 @@
     "pronunciationEs": "ri-KÓL",
     "ipa": "/rɪˈkɔːl/",
     "tags": [
-      "memory",
-      "business",
+      "descriptive",
+      "work",
       "daily"
     ],
     "sourceIds": [
@@ -1890,7 +1863,7 @@
     "tags": [
       "daily",
       "work",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       48
@@ -1956,7 +1929,7 @@
     "tags": [
       "work",
       "sports",
-      "arts"
+      "culture"
     ],
     "sourceIds": [
       49
@@ -1996,9 +1969,8 @@
     "pronunciationEs": "uiz FLÁI-ing KÁ-lers",
     "ipa": "/wɪð ˈflaɪɪŋ ˈkʌlərz/",
     "tags": [
-      "idiom",
       "work",
-      "education"
+      "academic"
     ],
     "sourceIds": [
       50
@@ -2038,9 +2010,8 @@
     "pronunciationEs": "TÁR-guet",
     "ipa": "/ˈtɑːrɡɪt/",
     "tags": [
-      "verb",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [
       51
@@ -2080,7 +2051,6 @@
     "pronunciationEs": "MÁ-nich",
     "ipa": "/ˈmænɪdʒ/",
     "tags": [
-      "verb",
       "work",
       "daily"
     ],
@@ -2138,8 +2108,7 @@
     "pronunciationEs": "teik ÁF-ter",
     "ipa": "/teɪk ˈæftər/",
     "tags": [
-      "phrasal-verb",
-      "family",
+      "social",
       "daily"
     ],
     "sourceIds": [
@@ -2188,9 +2157,8 @@
     "pronunciationEs": "SKRÚ",
     "ipa": "/skruː/",
     "tags": [
-      "verb",
-      "phrasal-verb",
-      "idiom"
+      "spoken",
+      "slang"
     ],
     "sourceIds": [
       54
@@ -2270,9 +2238,8 @@
     "pronunciationEs": "kom-PÁ-ñen",
     "ipa": "/kəmˈpænjən/",
     "tags": [
-      "noun",
       "daily",
-      "relationships"
+      "social"
     ],
     "sourceIds": [
       55
@@ -2312,7 +2279,6 @@
     "pronunciationEs": "FÁIN-dings",
     "ipa": "/ˈfaɪndɪŋz/",
     "tags": [
-      "noun",
       "work",
       "academic"
     ],
@@ -2346,9 +2312,8 @@
     "pronunciationEs": "tern ÁUT",
     "ipa": "/ˌtɜːrn ˈaʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       57
@@ -2380,7 +2345,6 @@
     "pronunciationEs": "pul ÓF",
     "ipa": "/ˌpʊl ˈɔːf/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -2422,8 +2386,7 @@
     "pronunciationEs": "KÁ-ki",
     "ipa": "/ˈkɑːki/",
     "tags": [
-      "adjective",
-      "personality",
+      "social",
       "daily"
     ],
     "sourceIds": [
@@ -2464,9 +2427,8 @@
     "pronunciationEs": "teik a RÉIN chek",
     "ipa": "/teɪk ə ˈreɪn tʃɛk/",
     "tags": [
-      "idiom",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       60
@@ -2506,9 +2468,7 @@
     "pronunciationEs": "ÉR-li-er",
     "ipa": "/ˈɜːrliər/",
     "tags": [
-      "adverb",
-      "adjective",
-      "time"
+      "grammar"
     ],
     "sourceIds": [
       61
@@ -2548,7 +2508,6 @@
     "pronunciationEs": "a-RÁIS",
     "ipa": "/əˈraɪz/",
     "tags": [
-      "verb",
       "work",
       "formal"
     ],
@@ -2590,9 +2549,7 @@
     "pronunciationEs": "BÉG",
     "ipa": "/beɡ/",
     "tags": [
-      "verb",
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [
       63
@@ -2640,7 +2597,6 @@
     "pronunciationEs": "BRÓD",
     "ipa": "/brɔːd/",
     "tags": [
-      "adjective",
       "daily",
       "collocation"
     ],
@@ -2682,7 +2638,6 @@
     "pronunciationEs": "jav SÁM-uan du SÁM-zing",
     "ipa": "/hæv ˈsʌmwʌn duː ˈsʌmθɪŋ/",
     "tags": [
-      "phrase",
       "grammar",
       "work"
     ],
@@ -2733,9 +2688,7 @@
     "pronunciationEs": "ou-ver TÁIM",
     "ipa": "/ˈoʊvər taɪm/",
     "tags": [
-      "phrase",
-      "time",
-      "connector"
+      "grammar"
     ],
     "sourceIds": [
       66
@@ -2767,8 +2720,7 @@
     "pronunciationEs": "ri-i-NÁKT",
     "ipa": "/ˌriːɪˈnækt/",
     "tags": [
-      "verb",
-      "storytelling",
+      "spoken",
       "daily"
     ],
     "sourceIds": [
@@ -2809,8 +2761,6 @@
     "pronunciationEs": "PÍP",
     "ipa": "/piːp/",
     "tags": [
-      "verb",
-      "noun",
       "daily"
     ],
     "sourceIds": [
@@ -2867,7 +2817,6 @@
     "pronunciationEs": "a-TÉIN-ment",
     "ipa": "/əˈteɪnmənt/",
     "tags": [
-      "noun",
       "formal",
       "work"
     ],
@@ -2901,7 +2850,6 @@
     "pronunciationEs": "lai DÁUN",
     "ipa": "/ˌlaɪ ˈdaʊn/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "health"
     ],
@@ -2943,9 +2891,7 @@
     "pronunciationEs": "STRÉIT",
     "ipa": "/streɪt/",
     "tags": [
-      "daily",
-      "adverb",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [
       71,
@@ -3010,8 +2956,6 @@
     "pronunciationEs": "UÁID / UÁID-li",
     "ipa": "/waɪd/, /ˈwaɪdli/",
     "tags": [
-      "adjective",
-      "adverb",
       "daily"
     ],
     "sourceIds": [
@@ -3052,9 +2996,8 @@
     "pronunciationEs": "di-SÁID an",
     "ipa": "/dɪˈsaɪd ɑːn/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "decisions"
+      "work"
     ],
     "sourceIds": [
       73
@@ -3087,8 +3030,7 @@
     "ipa": "/rɪˈɡɑːrd/, /rɪˈɡɑːrdɪŋ/",
     "tags": [
       "work",
-      "formal",
-      "verb"
+      "formal"
     ],
     "sourceIds": [
       74,
@@ -3153,9 +3095,8 @@
     "pronunciationEs": "JÁRM",
     "ipa": "/hɑːrm/",
     "tags": [
-      "noun",
-      "verb",
-      "idiom"
+      "daily",
+      "formal"
     ],
     "sourceIds": [
       75,
@@ -3213,7 +3154,6 @@
     "pronunciationEs": "SÁIT-si-ing",
     "ipa": "/ˈsaɪtsiːɪŋ/",
     "tags": [
-      "noun",
       "travel",
       "daily"
     ],
@@ -3263,7 +3203,6 @@
     "pronunciationEs": "ri-LÁI an",
     "ipa": "/rɪˈlaɪ ɑːn/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -3306,8 +3245,6 @@
     "pronunciationEs": "SPÁRK",
     "ipa": "/spɑːrk/",
     "tags": [
-      "verb",
-      "noun",
       "daily"
     ],
     "sourceIds": [
@@ -3348,7 +3285,6 @@
     "pronunciationEs": "in-VÁLVD",
     "ipa": "/ɪnˈvɑːlvd/",
     "tags": [
-      "adjective",
       "daily",
       "work"
     ],
@@ -3390,7 +3326,6 @@
     "pronunciationEs": "su-ta-BÍ-la-ti",
     "ipa": "/ˌsuːtəˈbɪləti/",
     "tags": [
-      "noun",
       "work",
       "formal"
     ],
@@ -3440,9 +3375,7 @@
     "pronunciationEs": "Á-der dan",
     "ipa": "/ˈʌðər ðæn/",
     "tags": [
-      "connector",
-      "daily",
-      "phrase"
+      "daily"
     ],
     "sourceIds": [
       82
@@ -3482,7 +3415,6 @@
     "pronunciationEs": "TÓIL",
     "ipa": "/tɔɪl/",
     "tags": [
-      "verb",
       "formal",
       "work"
     ],
@@ -3524,7 +3456,6 @@
     "pronunciationEs": "NÍ-der / NÓR",
     "ipa": "/ˈniːðər/, /nɔːr/",
     "tags": [
-      "connector",
       "grammar",
       "daily"
     ],
@@ -3574,7 +3505,6 @@
     "pronunciationEs": "PRÉ-sing",
     "ipa": "/ˈpresɪŋ/",
     "tags": [
-      "adjective",
       "work",
       "daily"
     ],
@@ -3616,7 +3546,6 @@
     "pronunciationEs": "SÁM-uat",
     "ipa": "/ˈsʌmwʌt/",
     "tags": [
-      "adverb",
       "formal",
       "daily"
     ],
@@ -3658,8 +3587,7 @@
     "pronunciationEs": "mis-LÍD",
     "ipa": "/ˌmɪsˈliːd/",
     "tags": [
-      "verb",
-      "communication",
+      "social",
       "daily"
     ],
     "sourceIds": [
@@ -3700,7 +3628,6 @@
     "pronunciationEs": "JÍL",
     "ipa": "/hiːl/",
     "tags": [
-      "verb",
       "health",
       "daily"
     ],
@@ -3750,7 +3677,6 @@
     "pronunciationEs": "PLÉCH",
     "ipa": "/pledʒ/",
     "tags": [
-      "verb",
       "formal",
       "work"
     ],
@@ -3792,8 +3718,7 @@
     "pronunciationEs": "of de TÁP ov mai JÉD",
     "ipa": "/ɔːf ðə ˈtɑːp əv maɪ hed/",
     "tags": [
-      "idiom",
-      "conversation",
+      "spoken",
       "daily"
     ],
     "sourceIds": [
@@ -3842,9 +3767,7 @@
     "pronunciationEs": "DÉR-for",
     "ipa": "/ˈðɛrfɔːr/",
     "tags": [
-      "connector",
-      "formal",
-      "writing"
+      "formal"
     ],
     "sourceIds": [
       92
@@ -3876,8 +3799,6 @@
     "pronunciationEs": "RÍCH",
     "ipa": "/riːtʃ/",
     "tags": [
-      "verb",
-      "noun",
       "daily"
     ],
     "sourceIds": [
@@ -3943,7 +3864,6 @@
     "ipa": "/sʌtʃ/",
     "tags": [
       "grammar",
-      "connector",
       "daily"
     ],
     "sourceIds": [
@@ -4000,8 +3920,6 @@
     "pronunciationEs": "TÁ-li",
     "ipa": "/ˈtæli/",
     "tags": [
-      "verb",
-      "noun",
       "work"
     ],
     "sourceIds": [
@@ -4042,9 +3960,8 @@
     "pronunciationEs": "SHÁ-bi",
     "ipa": "/ˈʃæbi/",
     "tags": [
-      "adjective",
       "daily",
-      "description"
+      "descriptive"
     ],
     "sourceIds": [
       97
@@ -4084,8 +4001,7 @@
     "pronunciationEs": "is dat ou-KÉI uid yu / das dat UÉRK for yu",
     "ipa": "/ɪz ðæt oʊˈkeɪ wɪð juː/",
     "tags": [
-      "phrase",
-      "conversation",
+      "spoken",
       "work"
     ],
     "sourceIds": [
@@ -4150,7 +4066,6 @@
     "pronunciationEs": "FLÓ-les",
     "ipa": "/ˈflɔːləs/",
     "tags": [
-      "adjective",
       "daily",
       "work"
     ],
@@ -4192,7 +4107,6 @@
     "pronunciationEs": "ri-MÉIN",
     "ipa": "/rɪˈmeɪn/",
     "tags": [
-      "verb",
       "formal",
       "daily"
     ],
@@ -4250,7 +4164,6 @@
     "pronunciationEs": "LÉT",
     "ipa": "/lɛt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -4333,7 +4246,6 @@
     "ipa": "/ˈkaɪndə/",
     "tags": [
       "spoken",
-      "informal",
       "daily"
     ],
     "sourceIds": [
@@ -4391,8 +4303,7 @@
     "ipa": "/ˈlaɪklihʊd/",
     "tags": [
       "daily",
-      "formal",
-      "vocabulary"
+      "formal"
     ],
     "sourceIds": [
       103
@@ -4432,8 +4343,7 @@
     "pronunciationEs": "GLÁNS",
     "ipa": "/ɡlæns/",
     "tags": [
-      "daily",
-      "actions"
+      "daily"
     ],
     "sourceIds": [
       104
@@ -4508,8 +4418,7 @@
     "ipa": "/ˈprɪti mʌtʃ/",
     "tags": [
       "spoken",
-      "daily",
-      "informal"
+      "daily"
     ],
     "sourceIds": [
       106
@@ -4550,8 +4459,7 @@
     "ipa": "/ˈfɑːloʊ maɪ liːd/",
     "tags": [
       "spoken",
-      "idiom",
-      "teamwork"
+      "work"
     ],
     "sourceIds": [
       107
@@ -4591,7 +4499,6 @@
     "pronunciationEs": "ÁR-gyu-a-bli",
     "ipa": "/ˈɑːrɡjuəbli/",
     "tags": [
-      "opinion",
       "formal",
       "spoken"
     ],
@@ -4626,7 +4533,6 @@
     "ipa": "/miːn/",
     "tags": [
       "daily",
-      "verb",
       "grammar"
     ],
     "sourceIds": [
@@ -4693,8 +4599,7 @@
     "ipa": "/dɪsˈmeɪd/",
     "tags": [
       "emotions",
-      "formal",
-      "news"
+      "formal"
     ],
     "sourceIds": [
       110
@@ -4762,7 +4667,7 @@
     "tags": [
       "daily",
       "spoken",
-      "future"
+      "grammar"
     ],
     "sourceIds": [
       112
@@ -4794,9 +4699,7 @@
     "pronunciationEs": "GRÚM",
     "ipa": "/ɡruːm/",
     "tags": [
-      "daily",
-      "appearance",
-      "pets"
+      "daily"
     ],
     "sourceIds": [
       113
@@ -4836,9 +4739,7 @@
     "pronunciationEs": "a-PÓN",
     "ipa": "/əˈpɑːn/",
     "tags": [
-      "formal",
-      "phrasal-verb",
-      "writing"
+      "formal"
     ],
     "sourceIds": [
       114
@@ -4902,7 +4803,6 @@
     "pronunciationEs": "MÉIK",
     "ipa": "/meɪk/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -4986,7 +4886,7 @@
     "tags": [
       "daily",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [
       116
@@ -5027,7 +4927,7 @@
     "ipa": "/ˈkændɪdli/",
     "tags": [
       "work",
-      "communication",
+      "social",
       "formal"
     ],
     "sourceIds": [
@@ -5068,9 +4968,7 @@
     "pronunciationEs": "NÉIL",
     "ipa": "/neɪl/",
     "tags": [
-      "daily",
-      "idiom",
-      "polysemous"
+      "daily"
     ],
     "sourceIds": [
       118
@@ -5118,9 +5016,7 @@
     "pronunciationEs": "Í-ven DÓU",
     "ipa": "/ˈiːvən ðoʊ/",
     "tags": [
-      "connector",
-      "daily",
-      "essential"
+      "daily"
     ],
     "sourceIds": [
       120
@@ -5195,8 +5091,7 @@
     "ipa": "/ˌwel ˈbiːɪŋ/",
     "tags": [
       "health",
-      "daily",
-      "vocabulary"
+      "daily"
     ],
     "sourceIds": [
       123
@@ -5228,7 +5123,6 @@
     "pronunciationEs": "jelp ÁUT",
     "ipa": "/hɛlp aʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -5271,8 +5165,7 @@
     "ipa": "/lɛts seɪ/",
     "tags": [
       "spoken",
-      "conversation",
-      "hypothetical"
+      "grammar"
     ],
     "sourceIds": [
       125
@@ -5304,9 +5197,8 @@
     "pronunciationEs": "grou ÁP",
     "ipa": "/ɡroʊ ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "life"
+      "social"
     ],
     "sourceIds": [
       126
@@ -5347,8 +5239,7 @@
     "ipa": "/ɔːl sɛt/",
     "tags": [
       "spoken",
-      "daily",
-      "informal"
+      "daily"
     ],
     "sourceIds": [
       127
@@ -5383,13 +5274,12 @@
   },
   {
     "slug": "sort-of",
-    "term": "sort of",
+    "term": "sort of / sorta",
     "pos": "adverb",
     "pronunciationEs": "SÓRT av",
     "ipa": "/ˈsɔːrt əv/",
     "tags": [
       "spoken",
-      "informal",
       "daily"
     ],
     "sourceIds": [
@@ -5473,7 +5363,6 @@
     "ipa": "/ˈdaʊtfəl/",
     "tags": [
       "daily",
-      "opinion",
       "formal"
     ],
     "sourceIds": [
@@ -5515,8 +5404,7 @@
     "ipa": "/tɔːrd/",
     "tags": [
       "daily",
-      "formal",
-      "writing"
+      "formal"
     ],
     "sourceIds": [
       131
@@ -5556,9 +5444,7 @@
     "pronunciationEs": "as FÁR as",
     "ipa": "/æz fɑːr æz/",
     "tags": [
-      "spoken",
-      "connector",
-      "idiom"
+      "spoken"
     ],
     "sourceIds": [
       132
@@ -5630,7 +5516,6 @@
     "pronunciationEs": "FLÉSH and BLÁD",
     "ipa": "/flɛʃ ənd blʌd/",
     "tags": [
-      "idiom",
       "daily",
       "spoken"
     ],
@@ -5664,8 +5549,6 @@
     "pronunciationEs": "guet BÁI on yur ÓUN",
     "ipa": "/ɡɛt baɪ ɑːn jʊr oʊn/",
     "tags": [
-      "idiom",
-      "phrasal-verb",
       "daily"
     ],
     "sourceIds": [
@@ -5765,8 +5648,7 @@
     "ipa": "/rɪˈlaɪəbəl/",
     "tags": [
       "daily",
-      "work",
-      "vocabulary"
+      "work"
     ],
     "sourceIds": [
       136
@@ -5799,8 +5681,7 @@
     "ipa": "/ˈpɑːrtɪsɪpəl ˈklɔːzɪz/",
     "tags": [
       "grammar",
-      "writing",
-      "clauses"
+      "formal"
     ],
     "sourceIds": [
       138
@@ -5865,8 +5746,7 @@
     "ipa": "/ˈmætər/",
     "tags": [
       "daily",
-      "spoken",
-      "essential"
+      "spoken"
     ],
     "sourceIds": [
       139
@@ -5906,9 +5786,7 @@
     "pronunciationEs": "di-SPÁIT",
     "ipa": "/dɪˈspaɪt/",
     "tags": [
-      "connector",
-      "formal",
-      "writing"
+      "formal"
     ],
     "sourceIds": [
       140
@@ -5950,7 +5828,7 @@
     "tags": [
       "daily",
       "spoken",
-      "quantifier"
+      "grammar"
     ],
     "sourceIds": [
       141
@@ -5991,7 +5869,6 @@
     "ipa": "/ʃæl/",
     "tags": [
       "grammar",
-      "modal",
       "formal"
     ],
     "sourceIds": [
@@ -6033,8 +5910,7 @@
     "ipa": "/θʌm/",
     "tags": [
       "daily",
-      "idiom",
-      "body"
+      "health"
     ],
     "sourceIds": [
       144
@@ -6077,10 +5953,10 @@
   },
   {
     "slug": "seek",
-    "term": "seek",
+    "term": "seek / sought",
     "pos": "verb",
-    "pronunciationEs": "SÍK",
-    "ipa": "/siːk/",
+    "pronunciationEs": "SÍK / SÓT",
+    "ipa": "/siːk/ · /sɔːt/",
     "tags": [
       "formal",
       "work",
@@ -6105,6 +5981,14 @@
         "es": "Si el dolor no desaparece después de dos días, deberías **buscar** atención médica.",
         "note": null,
         "id": "seek-2"
+      },
+      {
+        "id": "seek-3",
+        "meaningEs": "buscó / buscaron (pasado y participio irregular de 'seek')",
+        "pattern": "sought + noun (advice / refuge / approval)",
+        "en": "Before signing the lease, they **sought** legal advice to review the early-exit clause.",
+        "es": "Antes de firmar el contrato de arriendo, **buscaron** asesoría legal para revisar la cláusula de salida anticipada.",
+        "note": "Verbo irregular: seek (SÍK) - sought (SÓT) - sought (SÓT). No confundir con 'thought' (pensó)."
       }
     ],
     "id": "seek"
@@ -6116,9 +6000,8 @@
     "pronunciationEs": "point ÁUT",
     "ipa": "/pɔɪnt aʊt/",
     "tags": [
-      "phrasal-verb",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [
       146
@@ -6202,8 +6085,7 @@
     "ipa": "/sʌm ˈsɔːrt əv/",
     "tags": [
       "spoken",
-      "daily",
-      "vague"
+      "daily"
     ],
     "sourceIds": [
       148
@@ -6243,9 +6125,7 @@
     "pronunciationEs": "KÁM",
     "ipa": "/kʌm/",
     "tags": [
-      "phrasal-verb",
-      "daily",
-      "essential"
+      "daily"
     ],
     "sourceIds": [
       149
@@ -6398,7 +6278,7 @@
     "ipa": "/ˌoʊvərˈɔːl/",
     "tags": [
       "daily",
-      "opinion",
+      "formal",
       "work"
     ],
     "sourceIds": [
@@ -6439,7 +6319,6 @@
     "pronunciationEs": "KÁM THRÚ",
     "ipa": "/kʌm θruː/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -6680,7 +6559,6 @@
     "pronunciationEs": "FÓR-kast",
     "ipa": "/ˈfɔːrkæst/",
     "tags": [
-      "business",
       "work",
       "daily"
     ],
@@ -6920,7 +6798,6 @@
     "pronunciationEs": "KÁM ÁP",
     "ipa": "/kʌm ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -7111,7 +6988,6 @@
     "pronunciationEs": "SÓU",
     "ipa": "/soʊ/",
     "tags": [
-      "connector",
       "grammar",
       "daily"
     ],
@@ -7255,8 +7131,7 @@
     "ipa": "/strɛs/",
     "tags": [
       "work",
-      "daily",
-      "phrasal-verb"
+      "daily"
     ],
     "sourceIds": [
       174
@@ -7296,7 +7171,6 @@
     "pronunciationEs": "SÁM ÁP",
     "ipa": "/sʌm ʌp/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -7338,8 +7212,7 @@
     "pronunciationEs": "bi-YÓND",
     "ipa": "/bɪˈjɑːnd/",
     "tags": [
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [
       176
@@ -7437,7 +7310,6 @@
     "ipa": "/ʃɪft/",
     "tags": [
       "work",
-      "business",
       "daily"
     ],
     "sourceIds": [
@@ -7478,7 +7350,6 @@
     "pronunciationEs": "DÓN tu DÁSK",
     "ipa": "/dɔːn tə dʌsk/",
     "tags": [
-      "idiom",
       "daily"
     ],
     "sourceIds": [
@@ -7586,7 +7457,7 @@
     "ipa": "/rɪˈɡrɛt/",
     "tags": [
       "daily",
-      "emotion",
+      "emotions",
       "grammar"
     ],
     "sourceIds": [
@@ -7628,8 +7499,7 @@
     "ipa": "/bʊk/",
     "tags": [
       "daily",
-      "travel",
-      "idiom"
+      "travel"
     ],
     "sourceIds": [
       183
@@ -7728,7 +7598,7 @@
     "tags": [
       "daily",
       "work",
-      "time"
+      "grammar"
     ],
     "sourceIds": [
       185,
@@ -7885,7 +7755,6 @@
     "pronunciationEs": "kon-VÉRS-li",
     "ipa": "/kənˈvɜːrsli/",
     "tags": [
-      "connector",
       "formal",
       "work"
     ],
@@ -8084,8 +7953,7 @@
     "pronunciationEs": "FÚL",
     "ipa": "/fuːl/",
     "tags": [
-      "daily",
-      "phrasal-verb"
+      "daily"
     ],
     "sourceIds": [
       192
@@ -8216,7 +8084,6 @@
     "pronunciationEs": "in-DÍD",
     "ipa": "/ɪnˈdiːd/",
     "tags": [
-      "connector",
       "formal"
     ],
     "sourceIds": [
@@ -8257,7 +8124,6 @@
     "pronunciationEs": "DÓU",
     "ipa": "/ðoʊ/",
     "tags": [
-      "connector",
       "daily",
       "grammar"
     ],
@@ -8325,8 +8191,7 @@
     "pronunciationEs": "SÓU ... WÚD",
     "ipa": "/soʊ ... wʊd/",
     "tags": [
-      "grammar",
-      "connector"
+      "grammar"
     ],
     "sourceIds": [
       199
@@ -8392,8 +8257,7 @@
     "pronunciationEs": "BRÍNG",
     "ipa": "/brɪŋ/",
     "tags": [
-      "daily",
-      "verb"
+      "daily"
     ],
     "sourceIds": [
       201
@@ -8457,7 +8321,6 @@
     "pronunciationEs": "as SÁCH",
     "ipa": "/æz sʌtʃ/",
     "tags": [
-      "connector",
       "work",
       "formal"
     ],
@@ -8493,7 +8356,7 @@
     "tags": [
       "daily",
       "emotions",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       203
@@ -8533,9 +8396,8 @@
     "pronunciationEs": "TÍL",
     "ipa": "/tɪl/",
     "tags": [
-      "connector",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       204
@@ -8576,7 +8438,7 @@
     "ipa": "/ˌnɪrˈbaɪ/",
     "tags": [
       "daily",
-      "location"
+      "travel"
     ],
     "sourceIds": [
       206
@@ -8608,7 +8470,7 @@
     "pronunciationEs": "di-MÍ-nar",
     "ipa": "/dɪˈmiːnər/",
     "tags": [
-      "behavior",
+      "social",
       "work",
       "formal"
     ],
@@ -8651,7 +8513,7 @@
     "ipa": "/stɪr/",
     "tags": [
       "daily",
-      "conversation",
+      "spoken",
       "work"
     ],
     "sourceIds": [
@@ -8693,8 +8555,7 @@
     "ipa": "/ˈweɪstˌpeɪpər ˈbæskɪt/",
     "tags": [
       "daily",
-      "work",
-      "object"
+      "work"
     ],
     "sourceIds": [
       209
@@ -8726,7 +8587,6 @@
     "pronunciationEs": "KÍK ÓF",
     "ipa": "/kɪk ɔːf/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -8810,7 +8670,6 @@
     "pronunciationEs": "BÁN-dol ÁP",
     "ipa": "/ˈbʌndəl ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "weather"
     ],
@@ -8844,8 +8703,7 @@
     "pronunciationEs": "STÍR a-UÉI",
     "ipa": "/stɪr əˈweɪ/",
     "tags": [
-      "phrasal-verb",
-      "conversation",
+      "spoken",
       "daily"
     ],
     "sourceIds": [
@@ -8986,8 +8844,7 @@
     "pronunciationEs": "gou a-LÓNG uid",
     "ipa": "/ɡoʊ əˈlɔːŋ wɪð/",
     "tags": [
-      "phrasal-verb",
-      "conversation",
+      "spoken",
       "work"
     ],
     "sourceIds": [
@@ -9030,7 +8887,7 @@
     "tags": [
       "daily",
       "emotions",
-      "body-language"
+      "health"
     ],
     "sourceIds": [
       217
@@ -9071,7 +8928,7 @@
     "ipa": "/pərˈhæps/",
     "tags": [
       "daily",
-      "conversation",
+      "spoken",
       "work"
     ],
     "sourceIds": [
@@ -9105,7 +8962,7 @@
     "ipa": "/ˈbɑːðər/",
     "tags": [
       "daily",
-      "conversation",
+      "spoken",
       "emotions"
     ],
     "sourceIds": [
@@ -9146,7 +9003,6 @@
     "pronunciationEs": "TÉIK ÁP",
     "ipa": "/teɪk ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -9197,8 +9053,7 @@
     "ipa": "/ˈlɑːrdʒli/",
     "tags": [
       "work",
-      "formal",
-      "adverb"
+      "formal"
     ],
     "sourceIds": [
       221
@@ -9231,8 +9086,7 @@
     "ipa": "/ˈfɛrli/",
     "tags": [
       "daily",
-      "work",
-      "adverb"
+      "work"
     ],
     "sourceIds": [
       222
@@ -9281,7 +9135,7 @@
     "ipa": "/ˈoʊvər tuː/",
     "tags": [
       "daily",
-      "conversation",
+      "spoken",
       "work"
     ],
     "sourceIds": [
@@ -9322,7 +9176,6 @@
     "pronunciationEs": "KÁ-ri ÁUT",
     "ipa": "/ˈkæri aʊt/",
     "tags": [
-      "phrasal-verb",
       "work",
       "formal"
     ],
@@ -9372,7 +9225,6 @@
     "pronunciationEs": "JÁND ÓU-ver / ÍN / ÁUT / ÓF",
     "ipa": "/hænd ˈoʊvər | ɪn | aʊt | ɔːf/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -9422,9 +9274,8 @@
     "pronunciationEs": "STÉI ÁP",
     "ipa": "/steɪ ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "sleep"
+      "health"
     ],
     "sourceIds": [
       227
@@ -9457,7 +9308,7 @@
     "ipa": "/ˈstʌtər/",
     "tags": [
       "daily",
-      "speech"
+      "spoken"
     ],
     "sourceIds": [
       228
@@ -9491,7 +9342,7 @@
     "tags": [
       "work",
       "daily",
-      "change"
+      "descriptive"
     ],
     "sourceIds": [
       229
@@ -9531,8 +9382,7 @@
     "pronunciationEs": "gou ol de UÉI",
     "ipa": "/ɡoʊ ɔːl ðə weɪ/",
     "tags": [
-      "idiom",
-      "conversation",
+      "spoken",
       "sports"
     ],
     "sourceIds": [
@@ -9624,8 +9474,7 @@
     "ipa": "/əˈtɛmpt/",
     "tags": [
       "daily",
-      "work",
-      "noun"
+      "work"
     ],
     "sourceIds": [
       234
@@ -9665,7 +9514,6 @@
     "pronunciationEs": "DÁS",
     "ipa": "/ðʌs/",
     "tags": [
-      "connector",
       "formal",
       "academic"
     ],
@@ -9741,7 +9589,6 @@
     "pronunciationEs": "STÉP ZRÚ",
     "ipa": "/stɛp θruː/",
     "tags": [
-      "phrasal-verb",
       "work",
       "tech"
     ],
@@ -9784,8 +9631,7 @@
     "ipa": "/ˈhɪndər/",
     "tags": [
       "work",
-      "formal",
-      "verb"
+      "formal"
     ],
     "sourceIds": [
       238
@@ -9818,8 +9664,7 @@
     "ipa": "/θroʊ/",
     "tags": [
       "daily",
-      "phrasal-verb",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       239
@@ -9899,9 +9744,8 @@
     "pronunciationEs": "GÉT BÁI",
     "ipa": "/ɡɛt baɪ/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [
       240
@@ -9942,8 +9786,7 @@
     "ipa": "/ɑːn wʌnz oʊn/",
     "tags": [
       "daily",
-      "conversation",
-      "phrase"
+      "spoken"
     ],
     "sourceIds": [
       240
@@ -9983,7 +9826,6 @@
     "pronunciationEs": "PÍK ÁP",
     "ipa": "/pɪk ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -10098,7 +9940,6 @@
     "ipa": "/ˈmeɪbi/",
     "tags": [
       "daily",
-      "conversation",
       "spoken"
     ],
     "sourceIds": [],
@@ -10169,9 +10010,7 @@
     "pronunciationEs": "BRÍNG ÁP / BRÍNG it ON",
     "ipa": "/brɪŋ ʌp/ · /brɪŋ ɪt ɑːn/",
     "tags": [
-      "phrasal-verb",
-      "conversation",
-      "idiom"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -10217,9 +10056,8 @@
     "pronunciationEs": "kíp a LÍD on",
     "ipa": "/kiːp ə lɪd ɑːn/",
     "tags": [
-      "idiom",
       "work",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -10250,8 +10088,7 @@
     "ipa": "/weɪst/",
     "tags": [
       "daily",
-      "work",
-      "verb"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -10289,7 +10126,6 @@
     "pronunciationEs": "DÁUN-sai-zing",
     "ipa": "/ˈdaʊnˌsaɪzɪŋ/",
     "tags": [
-      "business",
       "work",
       "formal"
     ],
@@ -10321,7 +10157,6 @@
     "pronunciationEs": "SÉT ÁP",
     "ipa": "/sɛt ʌp/",
     "tags": [
-      "phrasal-verb",
       "work",
       "tech"
     ],
@@ -10369,9 +10204,8 @@
     "pronunciationEs": "bi ÁP tu",
     "ipa": "/biː ʌp tuː/",
     "tags": [
-      "conversation",
-      "daily",
-      "spoken"
+      "spoken",
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -10417,7 +10251,6 @@
     "pronunciationEs": "TÉR ÁP / TÍR ÁP",
     "ipa": "/tɛr ʌp/ · /tɪr ʌp/",
     "tags": [
-      "phrasal-verb",
       "emotions",
       "daily"
     ],
@@ -10450,8 +10283,7 @@
     "ipa": "/ˈɡɑːrbɪdʒ ɑːn/",
     "tags": [
       "daily",
-      "spoken",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -10489,9 +10321,8 @@
     "pronunciationEs": "stíl ON",
     "ipa": "/stɪl ɑːn/",
     "tags": [
-      "conversation",
-      "daily",
-      "spoken"
+      "spoken",
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -10530,8 +10361,7 @@
     "ipa": "/piːk/ · /piːkt/",
     "tags": [
       "work",
-      "daily",
-      "verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -10570,7 +10400,7 @@
     "ipa": "/slæm/ · /slæmd/",
     "tags": [
       "work",
-      "conversation",
+      "spoken",
       "daily"
     ],
     "sourceIds": [],
@@ -10610,8 +10440,7 @@
     "ipa": "/rɪˈlʌktəntli/",
     "tags": [
       "daily",
-      "work",
-      "adverb"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -10642,7 +10471,6 @@
     "ipa": "/ˈræðər/ · /ˈræðər ðæn/",
     "tags": [
       "grammar",
-      "connector",
       "work"
     ],
     "sourceIds": [],
@@ -10787,7 +10615,7 @@
     "tags": [
       "formal",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -10818,7 +10646,6 @@
     "ipa": "/nɑːt dʒʌst jɛt/",
     "tags": [
       "spoken",
-      "conversation",
       "daily"
     ],
     "sourceIds": [],
@@ -10850,7 +10677,6 @@
     "ipa": "/ˈʃɔːrtlɪst/",
     "tags": [
       "work",
-      "business",
       "daily"
     ],
     "sourceIds": [],
@@ -10882,7 +10708,6 @@
     "ipa": "/ə bʌntʃ əv/",
     "tags": [
       "spoken",
-      "informal",
       "daily"
     ],
     "sourceIds": [],
@@ -10914,8 +10739,7 @@
     "ipa": "/ˈlʌkɪli/",
     "tags": [
       "daily",
-      "conversation",
-      "adverb"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -10946,8 +10770,7 @@
     "ipa": "/əˈtætʃ/ · /əˈtætʃt/",
     "tags": [
       "work",
-      "daily",
-      "verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -11041,7 +10864,6 @@
     "pronunciationEs": "ÍN-kam vér-sus RÉ-ve-niu",
     "ipa": "/ˈɪnkʌm/ · /ˈrɛvənuː/",
     "tags": [
-      "business",
       "work",
       "formal"
     ],
@@ -11122,8 +10944,7 @@
     "ipa": "/ˈʃaɪni/",
     "tags": [
       "daily",
-      "descriptive",
-      "adjective"
+      "descriptive"
     ],
     "sourceIds": [],
     "senses": [
@@ -11155,7 +10976,7 @@
     "tags": [
       "work",
       "daily",
-      "communication"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -11194,8 +11015,7 @@
     "ipa": "/ˌhæfˈweɪ/",
     "tags": [
       "daily",
-      "time",
-      "adverb"
+      "grammar"
     ],
     "sourceIds": [],
     "senses": [
@@ -11234,8 +11054,7 @@
     "ipa": "/ˈstrʌɡəl/ · /ˈstrʌɡəld/",
     "tags": [
       "daily",
-      "work",
-      "verb"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -11273,7 +11092,6 @@
     "pronunciationEs": "an-LÁIK",
     "ipa": "/ʌnˈlaɪk/",
     "tags": [
-      "connector",
       "daily",
       "work"
     ],
@@ -11346,7 +11164,6 @@
     "ipa": "/drɪp/ · /drɪpt bɪˈloʊ/",
     "tags": [
       "daily",
-      "verb",
       "descriptive"
     ],
     "sourceIds": [],
@@ -11378,8 +11195,7 @@
     "ipa": "/aɪl/",
     "tags": [
       "daily",
-      "travel",
-      "noun"
+      "travel"
     ],
     "sourceIds": [],
     "senses": [
@@ -11409,9 +11225,7 @@
     "pronunciationEs": "DRÁUN",
     "ipa": "/draʊn/",
     "tags": [
-      "daily",
-      "verb",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -11490,8 +11304,7 @@
     "ipa": "/ɡɛt rɪd ʌv/",
     "tags": [
       "daily",
-      "conversation",
-      "phrase"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -11530,8 +11343,7 @@
     "ipa": "/ˌwɜːrθˈwaɪl/",
     "tags": [
       "work",
-      "daily",
-      "adjective"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -11562,8 +11374,7 @@
     "ipa": "/ˈbæriər/",
     "tags": [
       "work",
-      "academic",
-      "noun"
+      "academic"
     ],
     "sourceIds": [],
     "senses": [
@@ -11593,9 +11404,7 @@
     "pronunciationEs": "LÍ-ding",
     "ipa": "/ˈliːdɪŋ/",
     "tags": [
-      "work",
-      "business",
-      "adjective"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -11673,9 +11482,8 @@
     "pronunciationEs": "as YÚ / as yu",
     "ipa": "/æz juː/",
     "tags": [
-      "conversation",
-      "work",
-      "connector"
+      "spoken",
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -11714,8 +11522,7 @@
     "ipa": "/ˈstɛdfæst/",
     "tags": [
       "formal",
-      "academic",
-      "adjective"
+      "academic"
     ],
     "sourceIds": [],
     "senses": [
@@ -11786,8 +11593,7 @@
     "ipa": "/eɪm/ · /eɪmd/",
     "tags": [
       "work",
-      "daily",
-      "verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -11826,8 +11632,7 @@
     "ipa": "/ˈθɜːroʊli/",
     "tags": [
       "work",
-      "formal",
-      "adverb"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -11857,8 +11662,6 @@
     "pronunciationEs": "STÁND / STÚD",
     "ipa": "/stænd/ · /stʊd/",
     "tags": [
-      "verb",
-      "phrasal-verb",
       "daily"
     ],
     "sourceIds": [],
@@ -11894,6 +11697,14 @@
         "es": "Se necesita carácter para **defender** a un compañero junior cuando los plazos son irreales.",
         "note": null,
         "id": "stand-4"
+      },
+      {
+        "id": "stand-5",
+        "meaningEs": "reemplazar o cubrir temporalmente a alguien (suplir)",
+        "pattern": "stand in for + person",
+        "en": "Could you **stand in** for me at tomorrow's client call while I'm at the dentist?",
+        "es": "¿Podrías **cubrirme** en la llamada con el cliente de mañana mientras estoy en el dentista?",
+        "note": "Como sustantivo ('a stand-in') significa suplente o doble de cine/teatro."
       }
     ],
     "id": "stand"
@@ -11906,7 +11717,7 @@
     "ipa": "/tɛl/ · /seɪ/",
     "tags": [
       "grammar",
-      "communication",
+      "social",
       "daily"
     ],
     "sourceIds": [],
@@ -11954,8 +11765,7 @@
     "ipa": "/niːt/",
     "tags": [
       "daily",
-      "spoken",
-      "adjective"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -11995,7 +11805,7 @@
     "tags": [
       "daily",
       "work",
-      "relationships"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -12026,7 +11836,6 @@
     "ipa": "/pɪk/ · /pɪk wʌn/",
     "tags": [
       "daily",
-      "conversation",
       "spoken"
     ],
     "sourceIds": [],
@@ -12065,7 +11874,6 @@
     "pronunciationEs": "KÁT ÁP",
     "ipa": "/kʌt ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "emotions"
     ],
@@ -12106,8 +11914,7 @@
     "ipa": "/ˈnoʊwɛr/",
     "tags": [
       "daily",
-      "idiom",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -12217,7 +12024,6 @@
     "pronunciationEs": "in-STÉD",
     "ipa": "/ɪnˈstɛd/",
     "tags": [
-      "connector",
       "daily",
       "grammar"
     ],
@@ -12249,7 +12055,6 @@
     "pronunciationEs": "RÉNT ÁUT",
     "ipa": "/rent aʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -12281,7 +12086,6 @@
     "pronunciationEs": "o-BÉI",
     "ipa": "/oʊˈbeɪ/",
     "tags": [
-      "verb",
       "daily",
       "formal"
     ],
@@ -12313,7 +12117,6 @@
     "pronunciationEs": "va-RÁI-e-ti",
     "ipa": "/vəˈraɪəti/",
     "tags": [
-      "noun",
       "daily",
       "work"
     ],
@@ -12353,7 +12156,6 @@
     "pronunciationEs": "SMÚD-li",
     "ipa": "/ˈsmuːðli/",
     "tags": [
-      "adverb",
       "work",
       "daily"
     ],
@@ -12387,7 +12189,7 @@
     "tags": [
       "grammar",
       "daily",
-      "sleep"
+      "health"
     ],
     "sourceIds": [],
     "senses": [
@@ -12425,7 +12227,6 @@
     "pronunciationEs": "BÉRST",
     "ipa": "/bɜːrst/",
     "tags": [
-      "verb",
       "daily",
       "tech"
     ],
@@ -12465,7 +12266,6 @@
     "pronunciationEs": "ful-FÍL",
     "ipa": "/fʊlˈfɪl/",
     "tags": [
-      "verb",
       "work",
       "formal"
     ],
@@ -12505,7 +12305,6 @@
     "pronunciationEs": "pro-PÓU-zal",
     "ipa": "/prəˈpoʊzəl/",
     "tags": [
-      "noun",
       "work",
       "formal"
     ],
@@ -12537,7 +12336,6 @@
     "pronunciationEs": "KLÁSH",
     "ipa": "/klæʃ/",
     "tags": [
-      "verb",
       "work",
       "daily"
     ],
@@ -12577,7 +12375,6 @@
     "pronunciationEs": "ko-LÁID",
     "ipa": "/kəˈlaɪd/",
     "tags": [
-      "verb",
       "daily",
       "formal"
     ],
@@ -12649,7 +12446,6 @@
     "pronunciationEs": "KÉR-sa-ri",
     "ipa": "/ˈkɜːrsəri/",
     "tags": [
-      "adjective",
       "academic",
       "formal"
     ],
@@ -12673,7 +12469,6 @@
     "pronunciationEs": "DUÉL",
     "ipa": "/dwel/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -12713,7 +12508,6 @@
     "pronunciationEs": "SÉ-ting",
     "ipa": "/ˈsetɪŋ/",
     "tags": [
-      "noun",
       "daily",
       "academic"
     ],
@@ -12753,7 +12547,6 @@
     "pronunciationEs": "en-TÁIR-li",
     "ipa": "/ɪnˈtaɪərli/",
     "tags": [
-      "adverb",
       "formal",
       "work"
     ],
@@ -12793,8 +12586,7 @@
     "pronunciationEs": "DRÉCH ÁP",
     "ipa": "/dredʒ ʌp/",
     "tags": [
-      "phrasal-verb",
-      "conversation",
+      "spoken",
       "formal"
     ],
     "sourceIds": [],
@@ -12825,7 +12617,6 @@
     "pronunciationEs": "UÍ-nou",
     "ipa": "/ˈwɪnoʊ/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -12857,7 +12648,6 @@
     "pronunciationEs": "BÁI-as / BÁI-ast / an-BÁI-ast",
     "ipa": "/ˈbaɪəs/ · /ˈbaɪəst/ · /ʌnˈbaɪəst/",
     "tags": [
-      "noun",
       "academic",
       "work"
     ],
@@ -12905,7 +12695,6 @@
     "pronunciationEs": "BÓRD",
     "ipa": "/bɔːrd/",
     "tags": [
-      "noun",
       "work",
       "daily"
     ],
@@ -12953,7 +12742,6 @@
     "pronunciationEs": "SÉR-vei / ser-VÉI",
     "ipa": "/ˈsɜːrveɪ/ · /sərˈveɪ/",
     "tags": [
-      "noun",
       "work",
       "academic"
     ],
@@ -12993,7 +12781,6 @@
     "pronunciationEs": "uích in TÉRN",
     "ipa": "/wɪtʃ ɪn tɜːrn/",
     "tags": [
-      "connector",
       "academic",
       "formal"
     ],
@@ -13025,7 +12812,6 @@
     "pronunciationEs": "zru-ÁUT",
     "ipa": "/θruːˈaʊt/",
     "tags": [
-      "connector",
       "work",
       "formal"
     ],
@@ -13057,7 +12843,6 @@
     "pronunciationEs": "BRÍF",
     "ipa": "/briːf/",
     "tags": [
-      "adjective",
       "work",
       "daily"
     ],
@@ -13097,7 +12882,6 @@
     "pronunciationEs": "en-KÉR-ich",
     "ipa": "/ɪnˈkɜːrɪdʒ/",
     "tags": [
-      "verb",
       "daily",
       "work"
     ],
@@ -13129,7 +12913,6 @@
     "pronunciationEs": "or SÓU",
     "ipa": "/ɔːr soʊ/",
     "tags": [
-      "phrase",
       "daily",
       "spoken"
     ],
@@ -13193,7 +12976,6 @@
     "pronunciationEs": "bi-JÉIV",
     "ipa": "/bɪˈheɪv/",
     "tags": [
-      "verb",
       "daily",
       "academic"
     ],
@@ -13225,7 +13007,6 @@
     "pronunciationEs": "SÚ-ta-bol",
     "ipa": "/ˈsuːtəbəl/",
     "tags": [
-      "adjective",
       "work",
       "formal"
     ],
@@ -13257,9 +13038,7 @@
     "pronunciationEs": "SÉIK",
     "ipa": "/seɪk/",
     "tags": [
-      "noun",
-      "formal",
-      "idiom"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -13289,9 +13068,8 @@
     "pronunciationEs": "JÓUP-fu-li",
     "ipa": "/ˈhoʊpfəli/",
     "tags": [
-      "adverb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -13321,7 +13099,6 @@
     "pronunciationEs": "ÁUT-lain",
     "ipa": "/ˈaʊtlaɪn/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -13353,7 +13130,6 @@
     "pronunciationEs": "PÉR-pos",
     "ipa": "/ˈpɜːrpəs/",
     "tags": [
-      "noun",
       "work",
       "formal"
     ],
@@ -13393,7 +13169,6 @@
     "pronunciationEs": "RÉ-si-pi",
     "ipa": "/ˈresəpi/",
     "tags": [
-      "noun",
       "daily",
       "food"
     ],
@@ -13425,7 +13200,6 @@
     "pronunciationEs": "UÓK ZRÚ",
     "ipa": "/wɔːk θruː/",
     "tags": [
-      "phrasal-verb",
       "work",
       "tech"
     ],
@@ -13465,7 +13239,6 @@
     "pronunciationEs": "ol-DÓU",
     "ipa": "/ɔːlˈðoʊ/",
     "tags": [
-      "connector",
       "formal",
       "grammar"
     ],
@@ -13497,7 +13270,6 @@
     "pronunciationEs": "RÉIS",
     "ipa": "/reɪz/",
     "tags": [
-      "verb",
       "work",
       "daily"
     ],
@@ -13577,7 +13349,6 @@
     "pronunciationEs": "ÓU-ver-li",
     "ipa": "/ˈoʊvərli/",
     "tags": [
-      "adverb",
       "academic",
       "formal"
     ],
@@ -13601,7 +13372,6 @@
     "pronunciationEs": "ou-ver-LÚK",
     "ipa": "/ˌoʊvərˈlʊk/",
     "tags": [
-      "verb",
       "work",
       "formal"
     ],
@@ -13642,7 +13412,6 @@
     "ipa": "/meɪ/ · /maɪt/",
     "tags": [
       "grammar",
-      "modal",
       "formal"
     ],
     "sourceIds": [],
@@ -13689,7 +13458,6 @@
     "pronunciationEs": "as di É-poks góu bái",
     "ipa": "/æz ði ˈɛpəks ɡoʊ baɪ/",
     "tags": [
-      "phrase",
       "academic",
       "tech"
     ],
@@ -13721,7 +13489,6 @@
     "pronunciationEs": "a-RÉINCH",
     "ipa": "/əˈreɪndʒ/",
     "tags": [
-      "verb",
       "work",
       "daily"
     ],
@@ -13753,7 +13520,6 @@
     "pronunciationEs": "LÁIK-uais",
     "ipa": "/ˈlaɪkwaɪz/",
     "tags": [
-      "connector",
       "academic",
       "formal"
     ],
@@ -13785,7 +13551,6 @@
     "pronunciationEs": "a-SÁMP-shon",
     "ipa": "/əˈsʌmpʃən/",
     "tags": [
-      "noun",
       "academic",
       "formal"
     ],
@@ -13817,7 +13582,6 @@
     "pronunciationEs": "a-KÍN",
     "ipa": "/əˈkɪn/",
     "tags": [
-      "adjective",
       "academic",
       "formal"
     ],
@@ -13841,7 +13605,6 @@
     "pronunciationEs": "ÍN-yur-i",
     "ipa": "/ˈɪndʒəri/",
     "tags": [
-      "noun",
       "health",
       "daily"
     ],
@@ -13873,9 +13636,7 @@
     "pronunciationEs": "RÉIV",
     "ipa": "/reɪv/",
     "tags": [
-      "verb",
-      "conversation",
-      "idiom"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -13913,7 +13674,6 @@
     "pronunciationEs": "aut-STÁN-ding",
     "ipa": "/aʊtˈstændɪŋ/",
     "tags": [
-      "adjective",
       "work",
       "formal"
     ],
@@ -13945,7 +13705,6 @@
     "pronunciationEs": "Ó",
     "ipa": "/ɔː/",
     "tags": [
-      "noun",
       "emotions",
       "formal"
     ],
@@ -13985,7 +13744,6 @@
     "pronunciationEs": "STÉ-di-li",
     "ipa": "/ˈstɛdɪli/",
     "tags": [
-      "adverb",
       "academic",
       "work"
     ],
@@ -14017,7 +13775,6 @@
     "pronunciationEs": "in-KUÁI-e-ri",
     "ipa": "/ɪnˈkwaɪəri/",
     "tags": [
-      "noun",
       "formal",
       "work"
     ],
@@ -14049,7 +13806,6 @@
     "pronunciationEs": "from SKRÁCH",
     "ipa": "/frʌm skrætʃ/",
     "tags": [
-      "idiom",
       "daily",
       "work"
     ],
@@ -14081,9 +13837,7 @@
     "pronunciationEs": "STÍK",
     "ipa": "/stɪk/",
     "tags": [
-      "verb",
-      "daily",
-      "phrasal-verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -14129,9 +13883,8 @@
     "pronunciationEs": "LÁI / LÁI-ing a-RÁUND",
     "ipa": "/laɪ | ˈlaɪɪŋ əˈraʊnd/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -14177,9 +13930,8 @@
     "pronunciationEs": "TÍD-bits",
     "ipa": "/ˈtɪdbɪts/",
     "tags": [
-      "noun",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -14209,7 +13961,6 @@
     "pronunciationEs": "ob-NÓK-shos",
     "ipa": "/əbˈnɑːkʃəs/",
     "tags": [
-      "adjective",
       "descriptive",
       "daily"
     ],
@@ -14241,9 +13992,8 @@
     "pronunciationEs": "a-GRÍ",
     "ipa": "/əˈɡriː/",
     "tags": [
-      "verb",
       "daily",
-      "communication"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -14281,9 +14031,7 @@
     "pronunciationEs": "PRÍ-ti",
     "ipa": "/ˈprɪti/",
     "tags": [
-      "daily",
-      "adverb",
-      "adjective"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -14321,9 +14069,8 @@
     "pronunciationEs": "BRÁIT sáid",
     "ipa": "/braɪt saɪd/",
     "tags": [
-      "idiom",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -14353,7 +14100,6 @@
     "pronunciationEs": "SLÁIS",
     "ipa": "/slaɪs/",
     "tags": [
-      "noun",
       "daily",
       "tech"
     ],
@@ -14394,8 +14140,7 @@
     "ipa": "/ˌaɪ ˈiː/",
     "tags": [
       "academic",
-      "formal",
-      "connector"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -14425,7 +14170,6 @@
     "pronunciationEs": "SLÁIT-li",
     "ipa": "/ˈslaɪtli/",
     "tags": [
-      "adverb",
       "academic",
       "daily"
     ],
@@ -14457,7 +14201,6 @@
     "pronunciationEs": "RÉ-di-li",
     "ipa": "/ˈrɛdɪli/",
     "tags": [
-      "adverb",
       "academic",
       "formal"
     ],
@@ -14489,7 +14232,6 @@
     "pronunciationEs": "SÍNS",
     "ipa": "/sɪns/",
     "tags": [
-      "connector",
       "grammar",
       "daily"
     ],
@@ -14529,8 +14271,6 @@
     "pronunciationEs": "GRÁN-tid",
     "ipa": "/ˈɡræntɪd/",
     "tags": [
-      "phrase",
-      "idiom",
       "formal"
     ],
     "sourceIds": [],
@@ -14570,8 +14310,7 @@
     "ipa": "/diːm/",
     "tags": [
       "academic",
-      "formal",
-      "verb"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -14601,7 +14340,6 @@
     "pronunciationEs": "in-FÓRS",
     "ipa": "/ɪnˈfɔːrs/",
     "tags": [
-      "verb",
       "formal",
       "work"
     ],
@@ -14633,7 +14371,6 @@
     "pronunciationEs": "ÁKS",
     "ipa": "/æks/",
     "tags": [
-      "noun",
       "daily",
       "work"
     ],
@@ -14665,8 +14402,6 @@
     "pronunciationEs": "MÉS",
     "ipa": "/mɛs/",
     "tags": [
-      "noun",
-      "phrasal-verb",
       "daily"
     ],
     "sourceIds": [],
@@ -14713,7 +14448,6 @@
     "pronunciationEs": "FLÉI-ver",
     "ipa": "/ˈfleɪvər/",
     "tags": [
-      "noun",
       "daily",
       "tech"
     ],
@@ -14745,9 +14479,7 @@
     "pronunciationEs": "ÉINT",
     "ipa": "/eɪnt/",
     "tags": [
-      "spoken",
-      "informal",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -14793,9 +14525,7 @@
     "pronunciationEs": "dats a-BÁUT it",
     "ipa": "/ðæts əˈbaʊt ɪt/",
     "tags": [
-      "phrase",
-      "spoken",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -14825,7 +14555,6 @@
     "pronunciationEs": "in-VÍ-yon",
     "ipa": "/ɪnˈvɪʒən/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -14857,7 +14586,6 @@
     "pronunciationEs": "o-zen-TÍ-si-ti",
     "ipa": "/ˌɔːθɛnˈtɪsəti/",
     "tags": [
-      "noun",
       "formal",
       "work"
     ],
@@ -14889,7 +14617,6 @@
     "pronunciationEs": "STÉIT-ment",
     "ipa": "/ˈsteɪtmənt/",
     "tags": [
-      "noun",
       "work",
       "daily"
     ],
@@ -14937,7 +14664,6 @@
     "pronunciationEs": "self-TÓT",
     "ipa": "/ˌsɛlfˈtɔːt/",
     "tags": [
-      "adjective",
       "work",
       "daily"
     ],
@@ -14969,9 +14695,7 @@
     "pronunciationEs": "STÉR",
     "ipa": "/stɛr/",
     "tags": [
-      "verb",
-      "daily",
-      "actions"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -15001,9 +14725,8 @@
     "pronunciationEs": "LÚK ÁF-ter",
     "ipa": "/lʊk ˈæftər/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "family"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -15033,7 +14756,6 @@
     "pronunciationEs": "ÍN-tern-ship",
     "ipa": "/ˈɪntɜːrnʃɪp/",
     "tags": [
-      "noun",
       "work",
       "academic"
     ],
@@ -15065,9 +14787,8 @@
     "pronunciationEs": "dis-KÁS",
     "ipa": "/dɪˈskʌs/",
     "tags": [
-      "verb",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -15137,7 +14858,6 @@
     "pronunciationEs": "LÉ-ve-rich",
     "ipa": "/ˈlɛvərɪdʒ/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -15177,7 +14897,6 @@
     "pronunciationEs": "STÉP ÁUT",
     "ipa": "/stɛp aʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -15209,9 +14928,8 @@
     "pronunciationEs": "UÓR-en-ti",
     "ipa": "/ˈwɔːrənti/",
     "tags": [
-      "noun",
       "daily",
-      "shopping"
+      "finance"
     ],
     "sourceIds": [],
     "senses": [
@@ -15241,7 +14959,6 @@
     "pronunciationEs": "KÓN-test / kon-TÉST",
     "ipa": "/ˈkɑːntɛst | kənˈtɛst/",
     "tags": [
-      "noun",
       "daily",
       "work"
     ],
@@ -15281,7 +14998,6 @@
     "pronunciationEs": "JÁ-sol",
     "ipa": "/ˈhʌsəl/",
     "tags": [
-      "verb",
       "daily",
       "work"
     ],
@@ -15321,9 +15037,8 @@
     "pronunciationEs": "STÉP ÓF",
     "ipa": "/stɛp ɔːf/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -15353,7 +15068,6 @@
     "pronunciationEs": "ri-SÉM-bol",
     "ipa": "/rɪˈzɛmbəl/",
     "tags": [
-      "verb",
       "academic",
       "formal"
     ],
@@ -15385,7 +15099,6 @@
     "pronunciationEs": "eks-per-TÍS",
     "ipa": "/ˌɛkspɜːrˈtiːz/",
     "tags": [
-      "noun",
       "academic",
       "formal"
     ],
@@ -15417,8 +15130,7 @@
     "pronunciationEs": "sou tu SPÍK",
     "ipa": "/ˌsoʊ tə ˈspiːk/",
     "tags": [
-      "idiom",
-      "conversation",
+      "spoken",
       "formal"
     ],
     "sourceIds": [],
@@ -15441,7 +15153,6 @@
     "pronunciationEs": "ou-ver-KÁM",
     "ipa": "/ˌoʊvərˈkʌm/",
     "tags": [
-      "verb",
       "formal",
       "work"
     ],
@@ -15473,9 +15184,7 @@
     "pronunciationEs": "for SHÚR",
     "ipa": "/fɔːr ʃʊr/",
     "tags": [
-      "phrase",
-      "spoken",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -15514,8 +15223,7 @@
     "ipa": "/iːtʃ ˈʌðər | ˈʌðər | əˈnʌðər/",
     "tags": [
       "grammar",
-      "daily",
-      "phrase"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -15561,9 +15269,7 @@
     "pronunciationEs": "jav it yur UÉI",
     "ipa": "/hæv ɪt jʊr weɪ/",
     "tags": [
-      "idiom",
-      "spoken",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -15593,9 +15299,8 @@
     "pronunciationEs": "in-GUÉICH-ment / BRÁI-dol SHÁU-er",
     "ipa": "/ɪnˈɡeɪdʒmənt | ˈbraɪdəl ˈʃaʊər/",
     "tags": [
-      "noun",
       "daily",
-      "relationships"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -15633,9 +15338,8 @@
     "pronunciationEs": "KÁCH ÁP",
     "ipa": "/kætʃ ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -15681,7 +15385,6 @@
     "pronunciationEs": "JÓULD",
     "ipa": "/hoʊld/",
     "tags": [
-      "verb",
       "daily",
       "irregular-verb"
     ],
@@ -15729,7 +15432,6 @@
     "pronunciationEs": "TÉIK ÓU-ver",
     "ipa": "/teɪk ˈoʊvər/",
     "tags": [
-      "phrasal-verb",
       "work",
       "daily"
     ],
@@ -15761,9 +15463,8 @@
     "pronunciationEs": "dat ÍS",
     "ipa": "/ðæt ɪz/",
     "tags": [
-      "connector",
       "formal",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -15801,7 +15502,6 @@
     "pronunciationEs": "RÁSH",
     "ipa": "/rʌʃ/",
     "tags": [
-      "verb",
       "daily",
       "work"
     ],
@@ -15849,7 +15549,6 @@
     "pronunciationEs": "uen-É-ver",
     "ipa": "/wɛnˈɛvər/",
     "tags": [
-      "connector",
       "daily",
       "formal"
     ],
@@ -15890,8 +15589,7 @@
     "ipa": "/tæsk/ · /bi tæskt wɪð/",
     "tags": [
       "work",
-      "formal",
-      "verb"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -15930,8 +15628,7 @@
     "ipa": "/weɪdʒ/ · /ˈweɪdʒɪz/",
     "tags": [
       "work",
-      "formal",
-      "noun"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -15969,7 +15666,6 @@
     "pronunciationEs": "tu JÁND",
     "ipa": "/tə hænd/",
     "tags": [
-      "phrase",
       "formal",
       "work"
     ],
@@ -16001,7 +15697,6 @@
     "pronunciationEs": "FÉRST-li",
     "ipa": "/ˈfɜːrstli/",
     "tags": [
-      "connector",
       "formal",
       "academic"
     ],
@@ -16035,7 +15730,7 @@
     "tags": [
       "grammar",
       "daily",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16082,7 +15777,6 @@
     "ipa": "/kʌm/ vs. /ɡoʊ/",
     "tags": [
       "grammar",
-      "verb",
       "daily"
     ],
     "sourceIds": [],
@@ -16130,8 +15824,7 @@
     "ipa": "/taɪ/ · /taɪz/",
     "tags": [
       "work",
-      "formal",
-      "noun"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -16177,9 +15870,8 @@
     "pronunciationEs": "it JÁS",
     "ipa": "/ɪt hæz/",
     "tags": [
-      "phrase",
       "formal",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16226,8 +15918,7 @@
     "ipa": "/teɪst/",
     "tags": [
       "daily",
-      "descriptive",
-      "noun"
+      "descriptive"
     ],
     "sourceIds": [],
     "senses": [
@@ -16274,7 +15965,6 @@
     "ipa": "/stɑːrt/ vs. /bɪˈɡɪn/",
     "tags": [
       "grammar",
-      "verb",
       "formal"
     ],
     "sourceIds": [],
@@ -16321,9 +16011,7 @@
     "pronunciationEs": "SPÍ-king av UÍCH",
     "ipa": "/ˈspiːkɪŋ əv wɪtʃ/",
     "tags": [
-      "spoken",
-      "conversation",
-      "connector"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16353,9 +16041,7 @@
     "pronunciationEs": "ÍSH",
     "ipa": "/-ɪʃ/",
     "tags": [
-      "spoken",
-      "informal",
-      "vocabulary"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16402,8 +16088,7 @@
     "ipa": "/æz ˈjuːʒuəl/",
     "tags": [
       "daily",
-      "spoken",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16466,8 +16151,7 @@
     "ipa": "/tʃeɪs/",
     "tags": [
       "work",
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -16514,8 +16198,7 @@
     "ipa": "/drɛs/",
     "tags": [
       "daily",
-      "work",
-      "phrasal-verb"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -16561,9 +16244,7 @@
     "pronunciationEs": "UÉR",
     "ipa": "/wɛr/",
     "tags": [
-      "daily",
-      "verb",
-      "phrasal-verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -16642,8 +16323,7 @@
     "ipa": "/æt liːst/",
     "tags": [
       "daily",
-      "conversation",
-      "connector"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -16682,7 +16362,7 @@
     "ipa": "/mʌtʃ/",
     "tags": [
       "grammar",
-      "conversation",
+      "spoken",
       "formal"
     ],
     "sourceIds": [],
@@ -16770,7 +16450,6 @@
     "ipa": "/wʌt/",
     "tags": [
       "grammar",
-      "conversation",
       "spoken"
     ],
     "sourceIds": [],
@@ -16857,7 +16536,6 @@
     "pronunciationEs": "RÁN it bái mi / SÁM-uan",
     "ipa": "/rʌn ɪt baɪ mi/ · /ˈsʌmwʌn/",
     "tags": [
-      "phrasal-verb",
       "work",
       "spoken"
     ],
@@ -16890,8 +16568,7 @@
     "ipa": "/dɪˈsiːv/",
     "tags": [
       "formal",
-      "communication",
-      "verb"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -16922,7 +16599,6 @@
     "ipa": "/ɡraʊnd/ · /ˈɡraʊnd ruːlz/",
     "tags": [
       "work",
-      "idiom",
       "collocation"
     ],
     "sourceIds": [],
@@ -16969,7 +16645,6 @@
     "pronunciationEs": "MÉ-ri-er / de MÓR, de MÉ-ri-er",
     "ipa": "/ˈmɛriər/ · /ðə mɔːr ðə ˈmɛriər/",
     "tags": [
-      "idiom",
       "spoken",
       "daily"
     ],
@@ -17002,8 +16677,7 @@
     "ipa": "/dʒʌst/",
     "tags": [
       "spoken",
-      "daily",
-      "adverb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17049,7 +16723,6 @@
     "pronunciationEs": "RÁIT DÁUN",
     "ipa": "/raɪt daʊn/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "work"
     ],
@@ -17081,7 +16754,6 @@
     "pronunciationEs": "PÚT ÓN",
     "ipa": "/pʊt ɑːn/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -17129,9 +16801,7 @@
     "pronunciationEs": "LÉIM",
     "ipa": "/leɪm/",
     "tags": [
-      "spoken",
-      "informal",
-      "adjective"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -17169,7 +16839,6 @@
     "pronunciationEs": "bít SÁM-uan tu de PÁNCH",
     "ipa": "/biːt ˈsʌmwʌn tə ðə pʌntʃ/",
     "tags": [
-      "idiom",
       "spoken",
       "work"
     ],
@@ -17202,8 +16871,7 @@
     "ipa": "/ˈstɜːrdi/",
     "tags": [
       "descriptive",
-      "daily",
-      "adjective"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17234,8 +16902,7 @@
     "ipa": "/bluːm/",
     "tags": [
       "descriptive",
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17314,8 +16981,7 @@
     "ipa": "/strʌt/ · /strʌt daʊn/",
     "tags": [
       "descriptive",
-      "idiom",
-      "conversation"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -17346,8 +17012,7 @@
     "ipa": "/siːl/",
     "tags": [
       "daily",
-      "work",
-      "idiom"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -17386,8 +17051,7 @@
     "ipa": "/ˈlɪftər/",
     "tags": [
       "work",
-      "daily",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17458,8 +17122,7 @@
     "ipa": "/tʃɑːrt/",
     "tags": [
       "work",
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17498,8 +17161,7 @@
     "ipa": "/weɪt/",
     "tags": [
       "daily",
-      "spoken",
-      "verb"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -17545,9 +17207,7 @@
     "pronunciationEs": "DYÚ-ol",
     "ipa": "/ˈdʒuːəl/",
     "tags": [
-      "descriptive",
-      "noun",
-      "idiom"
+      "descriptive"
     ],
     "sourceIds": [],
     "senses": [
@@ -17578,7 +17238,6 @@
     "ipa": "/wɜːr/ · /ˈwɜːrɪŋ/",
     "tags": [
       "descriptive",
-      "sound",
       "tech"
     ],
     "sourceIds": [],
@@ -17689,7 +17348,6 @@
     "pronunciationEs": "UÉRL",
     "ipa": "/wɜːrl/",
     "tags": [
-      "idiom",
       "descriptive",
       "spoken"
     ],
@@ -17730,8 +17388,7 @@
     "ipa": "/ˈhɔːrs drɔːn/",
     "tags": [
       "descriptive",
-      "adjective",
-      "literary"
+      "formal"
     ],
     "sourceIds": [],
     "senses": [
@@ -17756,7 +17413,7 @@
     "tags": [
       "daily",
       "work",
-      "communication"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -17794,9 +17451,7 @@
     "pronunciationEs": "WÉRK-fors",
     "ipa": "/ˈwɜːrkfɔːrs/",
     "tags": [
-      "work",
-      "business",
-      "noun"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -17826,9 +17481,8 @@
     "pronunciationEs": "UÁNS",
     "ipa": "/wʌns/",
     "tags": [
-      "connector",
       "daily",
-      "time"
+      "grammar"
     ],
     "sourceIds": [],
     "senses": [
@@ -17867,8 +17521,7 @@
     "ipa": "/ˈproʊfaɪl/",
     "tags": [
       "work",
-      "tech",
-      "verb"
+      "tech"
     ],
     "sourceIds": [],
     "senses": [
@@ -17906,9 +17559,7 @@
     "pronunciationEs": "STÓL",
     "ipa": "/stɔːl/",
     "tags": [
-      "daily",
-      "noun",
-      "verb"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17946,9 +17597,7 @@
     "pronunciationEs": "UÁKS",
     "ipa": "/wæks/",
     "tags": [
-      "daily",
-      "verb",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -17978,9 +17627,8 @@
     "pronunciationEs": "UÁIL",
     "ipa": "/waɪl/",
     "tags": [
-      "connector",
       "daily",
-      "time"
+      "grammar"
     ],
     "sourceIds": [],
     "senses": [
@@ -18019,7 +17667,6 @@
     "ipa": "/ɡræb/",
     "tags": [
       "daily",
-      "verb",
       "spoken"
     ],
     "sourceIds": [],
@@ -18059,8 +17706,7 @@
     "ipa": "/ˈkrɪtɪsɪzəm/",
     "tags": [
       "work",
-      "communication",
-      "noun"
+      "social"
     ],
     "sourceIds": [],
     "senses": [
@@ -18090,7 +17736,6 @@
     "pronunciationEs": "a-MÁNG",
     "ipa": "/əˈmʌŋ/",
     "tags": [
-      "preposition",
       "academic",
       "work"
     ],
@@ -18123,8 +17768,7 @@
     "ipa": "/kənˈdʌkt/ · /ˈkɒndʌkt/",
     "tags": [
       "work",
-      "academic",
-      "verb"
+      "academic"
     ],
     "sourceIds": [],
     "senses": [
@@ -18162,7 +17806,6 @@
     "pronunciationEs": "SPÍD áp",
     "ipa": "/spiːd ʌp/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "tech"
     ],
@@ -18194,9 +17837,7 @@
     "pronunciationEs": "TRÍK",
     "ipa": "/trɪk/",
     "tags": [
-      "daily",
-      "verb",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -18226,7 +17867,6 @@
     "pronunciationEs": "BÁUND",
     "ipa": "/baʊnd/",
     "tags": [
-      "adjective",
       "daily",
       "work"
     ],
@@ -18266,9 +17906,8 @@
     "pronunciationEs": "ri-LÍVD",
     "ipa": "/rɪˈliːvd/",
     "tags": [
-      "adjective",
       "daily",
-      "feelings"
+      "emotions"
     ],
     "sourceIds": [],
     "senses": [
@@ -18291,8 +17930,7 @@
     "ipa": "/ˈlaɪdoʊ/ · /ˈliːdoʊ/",
     "tags": [
       "daily",
-      "travel",
-      "noun"
+      "travel"
     ],
     "sourceIds": [],
     "senses": [
@@ -18314,7 +17952,6 @@
     "pronunciationEs": "BLÁST / BLÁS-tid",
     "ipa": "/blæst/ · /ˈblæstɪd/",
     "tags": [
-      "verb",
       "daily",
       "spoken"
     ],
@@ -18343,6 +17980,14 @@
         "es": "La **pasamos increíble** en el concierto aunque nuestros puestos estuvieran hasta el fondo.",
         "note": null,
         "id": "blast-3"
+      },
+      {
+        "id": "blast-4",
+        "meaningEs": "poner a todo volumen o salir con mucha fuerza (música, aire acondicionado)",
+        "pattern": "be blasting + noun (music / the AC)",
+        "en": "Someone upstairs was **blasting** music past midnight right before my early flight.",
+        "es": "Alguien arriba estaba poniendo música **a todo volumen** pasada la medianoche justo antes de mi vuelo temprano.",
+        "note": "También se usa para aire o viento muy fuerte: 'The AC was blasting all afternoon.'"
       }
     ]
   },
@@ -18354,7 +17999,6 @@
     "pronunciationEs": "PRÚF",
     "ipa": "/pruːf/",
     "tags": [
-      "noun",
       "daily",
       "work"
     ],
@@ -18382,13 +18026,12 @@
     "slug": "heck",
     "id": "heck",
     "term": "heck",
-    "pos": "expression",
+    "pos": "phrase",
     "pronunciationEs": "JÉK",
     "ipa": "/hɛk/",
     "tags": [
       "daily",
-      "spoken",
-      "expression"
+      "spoken"
     ],
     "sourceIds": [],
     "senses": [
@@ -18419,8 +18062,7 @@
     "ipa": "/ˌoʊvərˈraɪd/",
     "tags": [
       "tech",
-      "work",
-      "verb"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -18451,8 +18093,7 @@
     "ipa": "/ˈdɑːrn ɪt ɔːl/",
     "tags": [
       "spoken",
-      "daily",
-      "idiom"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -18475,8 +18116,7 @@
     "ipa": "/ˈsaɪn ʌp/",
     "tags": [
       "tech",
-      "business",
-      "noun"
+      "work"
     ],
     "sourceIds": [],
     "senses": [
@@ -18498,7 +18138,6 @@
     "pronunciationEs": "FÓL-ti",
     "ipa": "/ˈfɔːlti/",
     "tags": [
-      "adjective",
       "tech",
       "daily"
     ],
@@ -18530,9 +18169,8 @@
     "pronunciationEs": "ri-LÉI (verbo) / RÍ-lei (sust.)",
     "ipa": "/rɪˈleɪ/ · /ˈriːleɪ/",
     "tags": [
-      "communication",
-      "tech",
-      "verb"
+      "social",
+      "tech"
     ],
     "sourceIds": [],
     "senses": [
@@ -18563,7 +18201,6 @@
     "ipa": "/læp/",
     "tags": [
       "daily",
-      "noun",
       "sports"
     ],
     "sourceIds": [],
@@ -18590,12 +18227,11 @@
     "slug": "golly",
     "id": "golly",
     "term": "golly",
-    "pos": "expression",
+    "pos": "phrase",
     "pronunciationEs": "GÓ-li",
     "ipa": "/ˈɡɑːli/",
     "tags": [
       "spoken",
-      "expression",
       "daily"
     ],
     "sourceIds": [],
@@ -18618,9 +18254,8 @@
     "pronunciationEs": "FÓR-fa-der",
     "ipa": "/ˈfɔːrfɑːðər/",
     "tags": [
-      "noun",
       "formal",
-      "history"
+      "academic"
     ],
     "sourceIds": [],
     "senses": [
@@ -18642,7 +18277,6 @@
     "pronunciationEs": "BÁ-mi",
     "ipa": "/ˈbɑːmi/",
     "tags": [
-      "adjective",
       "daily",
       "weather"
     ],
@@ -18666,9 +18300,7 @@
     "pronunciationEs": "TRÍM",
     "ipa": "/trɪm/",
     "tags": [
-      "daily",
-      "verb",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -18908,7 +18540,7 @@
     "tags": [
       "daily",
       "spoken",
-      "body-language"
+      "health"
     ],
     "sourceIds": [],
     "senses": [
@@ -18977,8 +18609,7 @@
     "pronunciationEs": "a-SÓRT-ment",
     "ipa": "/əˈsɔːrtmənt/",
     "tags": [
-      "daily",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -19101,7 +18732,6 @@
     "pronunciationEs": "UÁIP áut",
     "ipa": "/waɪp aʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -19148,9 +18778,8 @@
     "pronunciationEs": "PÓU-ni áp",
     "ipa": "/ˈpoʊni ʌp/",
     "tags": [
-      "phrasal-verb",
       "spoken",
-      "money"
+      "finance"
     ],
     "sourceIds": [],
     "senses": [
@@ -19172,7 +18801,6 @@
     "pronunciationEs": "BÍM áp",
     "ipa": "/biːm ʌp/",
     "tags": [
-      "phrasal-verb",
       "spoken"
     ],
     "sourceIds": [],
@@ -19195,8 +18823,7 @@
     "pronunciationEs": "KÓRPS",
     "ipa": "/kɔːrps/",
     "tags": [
-      "daily",
-      "noun"
+      "daily"
     ],
     "sourceIds": [],
     "senses": [
@@ -19264,7 +18891,6 @@
     "pronunciationEs": "LÚK a-LÁIV",
     "ipa": "/lʊk əˈlaɪv/",
     "tags": [
-      "idiom",
       "spoken"
     ],
     "sourceIds": [],
@@ -19287,7 +18913,6 @@
     "pronunciationEs": "FÓL áut",
     "ipa": "/fɔːl aʊt/",
     "tags": [
-      "phrasal-verb",
       "daily",
       "spoken"
     ],
@@ -19450,7 +19075,6 @@
     "pronunciationEs": "SHÓU óf",
     "ipa": "/ʃoʊ ɔːf/",
     "tags": [
-      "phrasal-verb",
       "spoken",
       "daily"
     ],
@@ -19553,7 +19177,7 @@
     "tags": [
       "spoken",
       "daily",
-      "money"
+      "finance"
     ],
     "sourceIds": [],
     "senses": [
@@ -19853,7 +19477,6 @@
     "pronunciationEs": "nan-de-LÉS",
     "ipa": "/ˌnʌnðəˈlɛs/",
     "tags": [
-      "connector",
       "formal",
       "work"
     ],
@@ -19943,6 +19566,1043 @@
         "en": "Neighbors rushed to the driver's **aid** right after the fender bender on Fifth Street.",
         "es": "Los vecinos corrieron en **auxilio** del conductor justo después del choque leve en la calle Quinta.",
         "note": "Es más formal que 'help'. Muy común en 'first aid' (primeros auxilios) y 'visual aid' (apoyo visual)."
+      }
+    ]
+  },
+  {
+    "id": "wind-up",
+    "slug": "wind-up",
+    "term": "wind up / wound up",
+    "pos": "phrasal verb",
+    "pronunciationEs": "UÁIND áp / UÁUND áp",
+    "ipa": "/waɪnd ʌp/ · /waʊnd ʌp/",
+    "tags": [
+      "daily",
+      "spoken",
+      "irregular-verb"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "wind-up-1",
+        "meaningEs": "terminar o acabar en una situación o lugar inesperado (similar a 'end up')",
+        "pattern": "wind up / wound up + -ing / place",
+        "en": "We missed the last train and **wound up** sharing a cab with two other stranded passengers.",
+        "es": "Perdimos el último tren y **terminamos** compartiendo un taxi con otros dos pasajeros varados.",
+        "note": "Verbo irregular: wind (UÁIND) - wound (UÁUND) - wound (UÁUND). No confundir con 'wind' (UÍND, viento) ni 'wound' (UÚND, herida)."
+      },
+      {
+        "id": "wind-up-2",
+        "meaningEs": "estar tenso, estresado o alterado (adjetivo 'wound up')",
+        "pattern": "get / be all wound up (about something)",
+        "en": "Don't get so **wound up** about the interview—you've prepared for this all month.",
+        "es": "No te pongas tan **tenso** por la entrevista; llevas todo el mes preparándote para esto.",
+        "note": "Viene de la imagen de darle demasiada cuerda a un reloj mecánico hasta dejarlo al límite."
+      },
+      {
+        "id": "wind-up-3",
+        "meaningEs": "concluir, cerrar una reunión o darle cuerda a un mecanismo",
+        "pattern": "wind up + meeting / watch",
+        "en": "Let's **wind up** the review in five minutes so everyone has time to grab lunch.",
+        "es": "**Cerremos** la revisión en cinco minutos para que todos alcancen a almorzar.",
+        "note": "En negocios o eventos es sinónimo cercano de 'wrap up'."
+      }
+    ]
+  },
+  {
+    "id": "wipe",
+    "slug": "wipe",
+    "term": "wipe",
+    "pos": "verb",
+    "pronunciationEs": "UÁIP",
+    "ipa": "/waɪp/",
+    "tags": [
+      "daily",
+      "tech"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "wipe-1",
+        "meaningEs": "limpiar o secar pasando un trapo, servilleta o la mano",
+        "pattern": "wipe + surface / wipe away + tears",
+        "en": "Grab a paper towel and **wipe** the coffee spill off the counter before it stains.",
+        "es": "Agarra una toalla de papel y **limpia** el derrame de café de la barra antes de que manche.",
+        "note": "Para 'aniquilar / borrar por completo' existe la ficha 'wipe out', y para limpiaparabrisas 'wipers'."
+      },
+      {
+        "id": "wipe-2",
+        "meaningEs": "borrar por completo los datos de un dispositivo o disco",
+        "pattern": "wipe + phone / hard drive",
+        "en": "Make sure you back up your photos and **wipe** the old phone before selling it.",
+        "es": "Asegúrate de respaldar tus fotos y **borrar por completo** el teléfono viejo antes de venderlo.",
+        "note": "Muy común en tecnología: 'factory wipe' o 'wipe the drive clean'."
+      }
+    ]
+  },
+  {
+    "id": "coin",
+    "slug": "coin",
+    "term": "coin",
+    "pos": "verb",
+    "pronunciationEs": "KÓIN",
+    "ipa": "/kɔɪn/",
+    "tags": [
+      "formal",
+      "spoken",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "coin-1",
+        "meaningEs": "acuñar o inventar un término, apodo o expresión",
+        "pattern": "coin a term / coined it",
+        "en": "Everyone uses that nickname around the office now, even though Maya **coined it** as a joke.",
+        "es": "Todo el mundo usa ese apodo en la oficina ahora, aunque Maya **lo inventó** en broma.",
+        "note": "La expresión fija 'to coin a phrase' significa 'por decirlo de alguna manera' (a menudo irónica)."
+      },
+      {
+        "id": "coin-2",
+        "meaningEs": "moneda (sustantivo) o la otra cara de la moneda",
+        "pattern": "the other side of the coin / flip a coin",
+        "en": "Working remotely saves hours of commuting, though the other side of the **coin** is feeling isolated.",
+        "es": "Trabajar remoto ahorra horas de tráfico, aunque la otra cara de la **moneda** es sentirse aislado.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "pan-out",
+    "slug": "pan-out",
+    "term": "pan out",
+    "pos": "phrasal verb",
+    "pronunciationEs": "PÁN áut",
+    "ipa": "/pæn aʊt/",
+    "tags": [
+      "daily",
+      "work",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "pan-out-1",
+        "meaningEs": "resultar bien o salir como se esperaba (un plan, idea o apuesta)",
+        "pattern": "not pan out / see how things pan out",
+        "en": "The startup's first product didn't **pan out**, so the team pivoted to developer tools.",
+        "es": "El primer producto de la startup no **resultó como esperaban**, así que el equipo giró hacia herramientas para desarrolladores.",
+        "note": "Viene de lavar arena con batea ('pan') buscando oro; suele usarse en negativo o en 'let's see how it pans out'."
+      }
+    ]
+  },
+  {
+    "id": "demise",
+    "slug": "demise",
+    "term": "demise",
+    "pos": "noun",
+    "pronunciationEs": "di-MÁIS",
+    "ipa": "/dɪˈmaɪz/",
+    "tags": [
+      "formal",
+      "work"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "demise-1",
+        "meaningEs": "caída, declive o desaparición (de una empresa, producto o modelo)",
+        "pattern": "lead to / spell the demise of + noun",
+        "en": "Streaming platforms accelerated the **demise** of neighborhood video rental stores.",
+        "es": "Las plataformas de streaming aceleraron la **desaparición** de las tiendas de alquiler de videos de barrio.",
+        "note": null
+      },
+      {
+        "id": "demise-2",
+        "meaningEs": "fallecimiento o muerte (registro formal o periodístico)",
+        "pattern": "untimely / sudden demise",
+        "en": "The documentary examines the mystery surrounding the composer's sudden **demise**.",
+        "es": "El documental examina el misterio en torno al repentino **fallecimiento** del compositor.",
+        "note": "Más formal que 'death'; se oye mucho en noticias, ficción y tono dramático."
+      }
+    ]
+  },
+  {
+    "id": "laughable",
+    "slug": "laughable",
+    "term": "laughable",
+    "pos": "adjective",
+    "pronunciationEs": "LÁ-fa-bol",
+    "ipa": "/ˈlæfəbəl/",
+    "tags": [
+      "spoken",
+      "formal",
+      "descriptive"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "laughable-1",
+        "meaningEs": "ridículo, absurdo o risible (tan malo o insuficiente que da risa)",
+        "pattern": "a laughable + offer / excuse",
+        "en": "Offering a two-percent raise after record profits felt **laughable** to the entire staff.",
+        "es": "Ofrecer un aumento del dos por ciento tras ganancias récord le pareció **ridículo** a todo el personal.",
+        "note": "No significa 'gracioso/divertido' (eso es 'funny'), sino tan absurdo o pobre que no se puede tomar en serio."
+      }
+    ]
+  },
+  {
+    "id": "shorthanded",
+    "slug": "shorthanded",
+    "term": "shorthanded",
+    "pos": "adjective",
+    "pronunciationEs": "short-HÁN-did",
+    "ipa": "/ˌʃɔːrtˈhændɪd/",
+    "tags": [
+      "work",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "shorthanded-1",
+        "meaningEs": "corto de personal o con menos gente de la necesaria",
+        "pattern": "be / run shorthanded",
+        "en": "Two baristas called in sick, so the café is running **shorthanded** all morning.",
+        "es": "Dos baristas llamaron enfermos, así que la cafetería está trabajando **corta de personal** toda la mañana.",
+        "note": "También se escribe con guion ('short-handed') y se usa en deportes cuando un equipo juega con menos jugadores."
+      }
+    ]
+  },
+  {
+    "id": "trump",
+    "slug": "trump",
+    "term": "trump",
+    "pos": "verb",
+    "pronunciationEs": "TRÁMP",
+    "ipa": "/trʌmp/",
+    "tags": [
+      "formal",
+      "work",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "trump-1",
+        "meaningEs": "superar, imponerse sobre o pesar más que otra cosa",
+        "pattern": "A trumps B",
+        "en": "When you're building payment systems, reliability always **trumps** flashy features.",
+        "es": "Cuando construyes sistemas de pagos, la confiabilidad siempre **se impone sobre** las funciones llamativas.",
+        "note": "Viene de los juegos de cartas, donde una carta de triunfo ('trump') gana a cualquier palo."
+      },
+      {
+        "id": "trump-2",
+        "meaningEs": "as bajo la manga o carta decisiva (sustantivo 'trump card')",
+        "pattern": "play one's trump card",
+        "en": "Their exclusive distribution contract turned out to be the company's **trump card** during negotiations.",
+        "es": "Su contrato de distribución exclusiva resultó ser el **as bajo la manga** de la empresa durante las negociaciones.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "hang-on",
+    "slug": "hang-on",
+    "term": "hang on",
+    "pos": "phrasal verb",
+    "pronunciationEs": "JÁNG ón",
+    "ipa": "/hæŋ ɑːn/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "hang-on-1",
+        "meaningEs": "espera un momento / aguarda (en conversación o llamada)",
+        "pattern": "Hang on (a second)!",
+        "en": "**Hang on** a second—let me grab my charger before we head out.",
+        "es": "**Espera** un segundo; déjame agarrar mi cargador antes de que salgamos.",
+        "note": "Equivalente coloquial muy común de 'hold on' o 'wait a second'."
+      },
+      {
+        "id": "hang-on-2",
+        "meaningEs": "agarrarse fuerte, aferrarse o aguantar",
+        "pattern": "hang on tight / hang on to + noun",
+        "en": "**Hang on** to the handrail when the bus takes that sharp turn downhill.",
+        "es": "**Agárrate fuerte** del pasamanos cuando el bus tome esa curva cerrada cuesta abajo.",
+        "note": null
+      },
+      {
+        "id": "hang-on-3",
+        "meaningEs": "conservar o no deshacerse de algo",
+        "pattern": "hang on to + receipt / item",
+        "en": "You should **hang on to** the receipt in case the headphones stop working.",
+        "es": "Deberías **conservar** el recibo por si los audífonos dejan de funcionar.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "drift-off",
+    "slug": "drift-off",
+    "term": "drift off",
+    "pos": "phrasal verb",
+    "pronunciationEs": "DRÍFT óf",
+    "ipa": "/drɪft ɔːf/",
+    "tags": [
+      "daily",
+      "health"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "drift-off-1",
+        "meaningEs": "quedarse dormido poco a poco",
+        "pattern": "drift off (to sleep)",
+        "en": "Listening to rain on the roof helped me **drift off** within ten minutes.",
+        "es": "Escuchar la lluvia en el techo me ayudó a **quedarme dormido** en diez minutos.",
+        "note": "Transmite un paso suave hacia el sueño, más gradual que 'fall asleep'."
+      },
+      {
+        "id": "drift-off-2",
+        "meaningEs": "distraerse o desconectar mentalmente durante una charla o clase",
+        "pattern": "drift off during + noun",
+        "en": "Half the room started to **drift off** once the slide deck passed forty pages.",
+        "es": "La mitad de la sala empezó a **desconectar** cuando la presentación pasó de cuarenta diapositivas.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "grovel",
+    "slug": "grovel",
+    "term": "grovel",
+    "pos": "verb",
+    "pronunciationEs": "GRÁ-vol",
+    "ipa": "/ˈɡrɑːvəl/",
+    "tags": [
+      "spoken",
+      "social"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "grovel-1",
+        "meaningEs": "arrastrarse, humillarse o suplicar excesivamente perdón o un favor",
+        "pattern": "grovel (to someone) for + noun",
+        "en": "Just own up to the mistake with dignity—there's no need to **grovel**.",
+        "es": "Solo asume el error con dignidad; no hace falta **arrastrarse**.",
+        "note": "Connota pérdida de dignidad al rogar o adular en exceso."
+      }
+    ]
+  },
+  {
+    "id": "engage",
+    "slug": "engage",
+    "term": "engage",
+    "pos": "verb",
+    "pronunciationEs": "in-GUÉICH",
+    "ipa": "/ɪnˈɡeɪdʒ/",
+    "tags": [
+      "work",
+      "formal",
+      "social"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "engage-1",
+        "meaningEs": "participar, involucrarse o entablar (conversación, debate o actividad)",
+        "pattern": "engage in / engage with + noun",
+        "en": "Rather than arguing online, she prefers to **engage** in calm face-to-face discussions.",
+        "es": "En lugar de discutir en internet, prefiere **entablar** conversaciones tranquilas cara a cara.",
+        "note": "No confundir con 'get engaged' (comprometerse para casarse). Para el adjetivo cautivador existe la ficha 'engaging'."
+      },
+      {
+        "id": "engage-2",
+        "meaningEs": "captar la atención o conectar activamente con una audiencia",
+        "pattern": "engage + audience / customers",
+        "en": "Opening with a real customer story is an easy way to **engage** the audience.",
+        "es": "Empezar con una historia real de un cliente es una forma sencilla de **conectar con** la audiencia.",
+        "note": null
+      },
+      {
+        "id": "engage-3",
+        "meaningEs": "activar o acoplar un mecanismo (o entrar en acción/combate)",
+        "pattern": "engage the brakes / engage the target",
+        "en": "Always **engage** the parking brake before stepping out on a steep hill.",
+        "es": "**Activa** siempre el freno de mano antes de bajarte en una calle empinada.",
+        "note": "En películas de acción o videojuegos, 'engage' significa entrar en combate con un objetivo."
+      }
+    ]
+  },
+  {
+    "id": "mourn",
+    "slug": "mourn",
+    "term": "mourn",
+    "pos": "verb",
+    "pronunciationEs": "MÓRN",
+    "ipa": "/mɔːrn/",
+    "tags": [
+      "emotions",
+      "formal",
+      "social"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "mourn-1",
+        "meaningEs": "llorar la pérdida de alguien, guardar luto o lamentar profundamente",
+        "pattern": "mourn (the loss of) + person / noun",
+        "en": "The whole neighborhood still **mourns** the loss of the old family-run bakery.",
+        "es": "Todo el barrio todavía **lamenta profundamente** la pérdida de la vieja panadería familiar.",
+        "note": "Suena exactamente igual que 'morn' (mañana). El sustantivo es 'mourning' (luto/duelo, suena igual que 'morning')."
+      }
+    ]
+  },
+  {
+    "id": "fair",
+    "slug": "fair",
+    "term": "fair",
+    "pos": "adjective",
+    "pronunciationEs": "FÉR",
+    "ipa": "/fɛr/",
+    "tags": [
+      "daily",
+      "spoken",
+      "false-friend"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "fair-1",
+        "meaningEs": "justo, equitativo o razonable",
+        "pattern": "fair enough / a fair deal",
+        "en": "Splitting the dinner bill based on what each person ordered seems completely **fair**.",
+        "es": "Dividir la cuenta de la cena según lo que pidió cada uno parece totalmente **justo**.",
+        "note": "'Fair enough' es comodín diario para decir 'buen punto / tiene sentido / acepto'. Para 'bastante' existe la ficha 'fairly'."
+      },
+      {
+        "id": "fair-2",
+        "meaningEs": "feria o exposición (sustantivo)",
+        "pattern": "book fair / job fair",
+        "en": "She met her current manager at a local tech **fair** last spring.",
+        "es": "Conoció a su jefe actual en una **feria** local de tecnología la primavera pasada.",
+        "note": null
+      },
+      {
+        "id": "fair-3",
+        "meaningEs": "claro (piel o cabello) o despejado y agradable (clima)",
+        "pattern": "fair skin / fair weather",
+        "en": "Pack plenty of sunscreen if you have **fair** skin—the mountain sun burns fast.",
+        "es": "Empaca bastante bloqueador si tienes piel **clara**; el sol de montaña quema rápido.",
+        "note": "También aparece en el modismo 'fair-weather friend' (amigo solo en las buenas)."
+      }
+    ]
+  },
+  {
+    "id": "dispassionate",
+    "slug": "dispassionate",
+    "term": "dispassionate",
+    "pos": "adjective",
+    "pronunciationEs": "dis-PÁ-sho-net",
+    "ipa": "/dɪsˈpæʃənət/",
+    "tags": [
+      "formal",
+      "academic",
+      "descriptive"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "dispassionate-1",
+        "meaningEs": "imparcial, objetivo, sereno y sin dejarse llevar por emociones",
+        "pattern": "a dispassionate + analysis / observer",
+        "en": "We need a **dispassionate** look at the budget numbers before deciding what to cut.",
+        "es": "Necesitamos una mirada **imparcial y objetiva** de los números del presupuesto antes de decidir qué recortar.",
+        "note": "Es un cumplido profesional (sereno/ecuánime), no significa aburrido ni apático."
+      }
+    ]
+  },
+  {
+    "id": "plucky",
+    "slug": "plucky",
+    "term": "plucky",
+    "pos": "adjective",
+    "pronunciationEs": "PLÁ-ki",
+    "ipa": "/ˈplʌki/",
+    "tags": [
+      "descriptive",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "plucky-1",
+        "meaningEs": "valiente, decidido y con agallas (especialmente estando en desventaja)",
+        "pattern": "a plucky + underdog / startup / kid",
+        "en": "The **plucky** little indie studio beat three industry giants to win best game design.",
+        "es": "El **valiente** pequeño estudio independiente venció a tres gigantes de la industria para ganar mejor diseño de juego.",
+        "note": "Suele describir a alguien pequeño o sin ventaja que demuestra mucho coraje y determinación."
+      }
+    ]
+  },
+  {
+    "id": "hassle",
+    "slug": "hassle",
+    "term": "hassle",
+    "pos": "verb",
+    "pronunciationEs": "JÁ-sol",
+    "ipa": "/ˈhæsəl/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "hassle-1",
+        "meaningEs": "molestar, acosar o insistir fastidiosamente (verbo)",
+        "pattern": "stop hassling + person (about something)",
+        "en": "Stop **hassling** me about the slides—I already told you they'll be done by five.",
+        "es": "Deja de **fastidiarme** con las diapositivas; ya te dije que estarán listas a las cinco.",
+        "note": null
+      },
+      {
+        "id": "hassle-2",
+        "meaningEs": "molestia, lío o trámite engorroso (sustantivo)",
+        "pattern": "be a hassle / worth the hassle",
+        "en": "Switching banks used to be a huge **hassle**, though online forms made it much faster.",
+        "es": "Cambiar de banco solía ser un **lío enorme**, aunque los formularios en línea lo hicieron mucho más rápido.",
+        "note": "Muy frecuente en 'hassle-free' (sin complicaciones / sin trámites molestos)."
+      }
+    ]
+  },
+  {
+    "id": "chill-the-eff-out",
+    "slug": "chill-the-eff-out",
+    "term": "chill out / chill the eff out",
+    "pos": "phrasal verb",
+    "pronunciationEs": "CHÍL di ÉF áut",
+    "ipa": "/tʃɪl ði ɛf aʊt/",
+    "tags": [
+      "spoken",
+      "slang"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "chill-the-eff-out-1",
+        "meaningEs": "cálmate de una vez / bájale dos rayitas (versión enfática censurada)",
+        "pattern": "chill the eff out",
+        "en": "Hey, **chill the eff out**—it's just a minor bug and we can patch it in ten minutes.",
+        "es": "Oye, **cálmate de una vez**; es solo un error menor y lo podemos parchar en diez minutos.",
+        "note": "'Eff' es la pronunciación escrita de la letra F, un eufemismo censurado de 'fuck' (= 'chill the f*** out'). También se oye en 'what the eff' o 'effing'."
+      },
+      {
+        "id": "chill-the-eff-out-2",
+        "meaningEs": "relajarse, desconectar o tomarse las cosas con calma (uso cotidiano neutro)",
+        "pattern": "chill out",
+        "en": "After a crazy week at work, I just want to stay home and **chill out** on the couch.",
+        "es": "Después de una semana loca en el trabajo, solo quiero quedarme en casa y **relajarme** en el sofá.",
+        "note": "Sin 'the eff', 'chill out' es informal pero totalmente apto para cualquier conversación relajada."
+      }
+    ]
+  },
+  {
+    "id": "sneak",
+    "slug": "sneak",
+    "term": "sneak / snuck",
+    "pos": "verb",
+    "pronunciationEs": "SNÍK / SNÁK",
+    "ipa": "/sniːk/ · /snʌk/",
+    "tags": [
+      "daily",
+      "spoken",
+      "irregular-verb"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "sneak-1",
+        "meaningEs": "escabullirse, colarse o entrar/salir a escondidas sin ser visto",
+        "pattern": "sneak / snuck + in / out / past",
+        "en": "The dog **snuck** into the kitchen and stole a slice of cheese right off the plate.",
+        "es": "El perro **se coló a escondidas** en la cocina y robó una tajada de queso directo del plato.",
+        "note": "En EE. UU. el pasado coloquial estándar es 'snuck' (SNÁK); la forma regular tradicional es 'sneaked'."
+      },
+      {
+        "id": "sneak-2",
+        "meaningEs": "meter o hacer algo a escondidas / discretamente",
+        "pattern": "sneak + something + into / in",
+        "en": "Back in college, we used to **sneak** snacks into the movie theater in our backpacks.",
+        "es": "En la universidad solíamos **meter a escondidas** snacks al cine en nuestras mochilas.",
+        "note": "Para el sustantivo 'adelanto exclusivo' ('sneak peek') ya existe el sentido en la ficha 'peek'."
+      }
+    ]
+  },
+  {
+    "id": "cease",
+    "slug": "cease",
+    "term": "cease",
+    "pos": "verb",
+    "pronunciationEs": "SÍS",
+    "ipa": "/siːs/",
+    "tags": [
+      "formal",
+      "legal"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "cease-1",
+        "meaningEs": "cesar, detenerse o dejar de existir/operar",
+        "pattern": "cease + operations / cease to + verb",
+        "en": "The airline will **cease** direct flights between the two cities at the end of October.",
+        "es": "La aerolínea **cesará** los vuelos directos entre las dos ciudades a finales de octubre.",
+        "note": "Más formal que 'stop'. Común en términos legales como 'cease and desist' (orden de cese y desistimiento)."
+      },
+      {
+        "id": "cease-2",
+        "meaningEs": "nunca dejar de sorprender (expresión fija)",
+        "pattern": "never cease to amaze",
+        "en": "It never **ceases** to amaze me how quickly kids pick up a second language.",
+        "es": "Nunca **deja** de sorprenderme lo rápido que los niños aprenden un segundo idioma.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "left-unchecked",
+    "slug": "left-unchecked",
+    "term": "left unchecked",
+    "pos": "phrase",
+    "pronunciationEs": "LÉFT an-CHÉKT",
+    "ipa": "/lɛft ʌnˈtʃɛkt/",
+    "tags": [
+      "formal",
+      "work",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "left-unchecked-1",
+        "meaningEs": "si se deja sin control / sin frenar (cuando un problema escala)",
+        "pattern": "if left unchecked / go unchecked",
+        "en": "Small memory leaks can crash the entire service if **left unchecked** for days.",
+        "es": "Pequeñas fugas de memoria pueden tumbar todo el servicio si **se dejan sin control** durante días.",
+        "note": "'Check' aquí significa freno o control (igual que en 'keep something in check' = mantener bajo control)."
+      }
+    ]
+  },
+  {
+    "id": "known-nothing-but",
+    "slug": "known-nothing-but",
+    "term": "have known nothing but",
+    "pos": "phrase",
+    "pronunciationEs": "jáv NÓUN NÁ-zing bát",
+    "ipa": "/hæv noʊn ˈnʌθɪŋ bʌt/",
+    "tags": [
+      "formal",
+      "collocation",
+      "grammar"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "known-nothing-but-1",
+        "meaningEs": "no haber conocido otra cosa que... / solo haber vivido...",
+        "pattern": "have known nothing but + noun",
+        "en": "Kids born after 2010 **have known nothing but** smartphones and instant streaming.",
+        "es": "Los niños nacidos después de 2010 **no han conocido otra cosa que** teléfonos inteligentes y streaming instantáneo.",
+        "note": "Exacto como intuiste: 'nothing but' significa 'nada más que / solamente', y con 'have known' enfatiza que toda la experiencia de alguien se ha limitado a eso."
+      }
+    ]
+  },
+  {
+    "id": "belly",
+    "slug": "belly",
+    "term": "belly / bellies",
+    "pos": "noun",
+    "pronunciationEs": "BÉ-li / BÉ-lis",
+    "ipa": "/ˈbɛli/ · /ˈbɛliz/",
+    "tags": [
+      "daily",
+      "health"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "belly-1",
+        "meaningEs": "barriga, panza o vientre",
+        "pattern": "full bellies / belly laugh",
+        "en": "After the holiday feast, everyone leaned back on the patio with full **bellies**.",
+        "es": "Después del banquete festivo, todos se recostaron en el patio con las **barrigas** llenas.",
+        "note": "Más coloquial que 'stomach' o 'abdomen'. 'Belly laugh' es una carcajada sonora desde el estómago."
+      },
+      {
+        "id": "belly-2",
+        "meaningEs": "quebrar o fracasar rotundamente (modismo 'go belly up')",
+        "pattern": "go belly up",
+        "en": "Several heavily indebted retailers went **belly up** during the downturn.",
+        "es": "Varios comercios muy endeudados **se fueron a la quiebra** durante la recesión.",
+        "note": "Viene de la imagen de un pez flotando panza arriba."
+      }
+    ]
+  },
+  {
+    "id": "brink",
+    "slug": "brink",
+    "term": "brink",
+    "pos": "noun",
+    "pronunciationEs": "BRÍNK",
+    "ipa": "/brɪŋk/",
+    "tags": [
+      "formal",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "brink-1",
+        "meaningEs": "borde o punto crítico (a punto de que pase algo grave o trascendental)",
+        "pattern": "on the brink of + noun (collapse / discovery)",
+        "en": "Emergency funding arrived just in time to pull the hospital back from the **brink** of closure.",
+        "es": "Los fondos de emergencia llegaron justo a tiempo para sacar al hospital del **borde** del cierre.",
+        "note": "Casi siempre aparece en la colocación 'on the brink of...' (al borde del colapso, de la guerra o de un gran hallazgo)."
+      }
+    ]
+  },
+  {
+    "id": "crap",
+    "slug": "crap",
+    "term": "crap / craps",
+    "pos": "noun",
+    "pronunciationEs": "KRÁP / KRÁPS",
+    "ipa": "/kræp/ · /kræps/",
+    "tags": [
+      "spoken",
+      "slang"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "crap-1",
+        "meaningEs": "porquería, basura o tonterías (coloquial vulgar suave)",
+        "pattern": "cut the crap / a bunch of crap",
+        "en": "Let's cut the **crap** and talk honestly about why the launch slipped two months.",
+        "es": "Dejémonos de **tonterías** y hablemos con honestidad sobre por qué el lanzamiento se retrasó dos meses.",
+        "note": "Más suave que 'shit', pero sigue siendo informal/rudo; evitar en entornos formales. También se oye en 'holy crap!' (¡qué locura!)."
+      },
+      {
+        "id": "crap-2",
+        "meaningEs": "fallar de golpe o morir un aparato ('crap out')",
+        "pattern": "crap out / craps out",
+        "en": "My old laptop battery always **craps out** right in the middle of a long flight.",
+        "es": "La batería de mi portátil viejo siempre **muere de golpe** justo en medio de un vuelo largo.",
+        "note": "En casinos, 'craps' también es el nombre del clásico juego de dados."
+      }
+    ]
+  },
+  {
+    "id": "scrounge",
+    "slug": "scrounge",
+    "term": "scrounge",
+    "pos": "verb",
+    "pronunciationEs": "SKRÁUNCH",
+    "ipa": "/skraʊndʒ/",
+    "tags": [
+      "spoken",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "scrounge-1",
+        "meaningEs": "rebuscar, rascar o conseguir algo con dificultad (o gorronear)",
+        "pattern": "scrounge around for / scrounge up + noun",
+        "en": "I spent ten minutes **scrounging** around the kitchen to put together a quick midnight snack.",
+        "es": "Pasé diez minutos **rebuscando** por la cocina para armar un bocadillo rápido de medianoche.",
+        "note": "'Scrounge up money' significa reunir dinero raspando de aquí y de allá."
+      }
+    ]
+  },
+  {
+    "id": "concur",
+    "slug": "concur",
+    "term": "concur",
+    "pos": "verb",
+    "pronunciationEs": "kon-KÉR",
+    "ipa": "/kənˈkɜːr/",
+    "tags": [
+      "formal",
+      "academic"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "concur-1",
+        "meaningEs": "coincidir o estar de acuerdo (registro formal, médico o legal)",
+        "pattern": "concur with + person / assessment",
+        "en": "The second specialist **concurred** with the initial diagnosis and recommended physical therapy.",
+        "es": "El segundo especialista **coincidió** con el diagnóstico inicial y recomendó fisioterapia.",
+        "note": "Equivalente elegante de 'agree'. Famosa en películas y juicios: 'I concur.' (Estoy de acuerdo)."
+      }
+    ]
+  },
+  {
+    "id": "turf",
+    "slug": "turf",
+    "term": "turf",
+    "pos": "noun",
+    "pronunciationEs": "TÉRF",
+    "ipa": "/tɜːrf/",
+    "tags": [
+      "spoken",
+      "sports",
+      "social"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "turf-1",
+        "meaningEs": "territorio, terreno propio o zona de influencia",
+        "pattern": "home turf / turf war",
+        "en": "Facing the defending champions on their home **turf** is never an easy match.",
+        "es": "Enfrentar a los campeones defensores en su propio **terreno** nunca es un partido fácil.",
+        "note": "En oficina o política, 'turf war' es una pelea entre equipos por controlar un área o presupuesto."
+      },
+      {
+        "id": "turf-2",
+        "meaningEs": "césped o pasto sintético de cancha",
+        "pattern": "artificial turf",
+        "en": "The community park replaced its muddy soccer field with durable artificial **turf**.",
+        "es": "El parque comunitario reemplazó su cancha embarrada de fútbol por **césped** sintético resistente.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "stake",
+    "slug": "stake",
+    "term": "stake",
+    "pos": "noun",
+    "pronunciationEs": "STÉIK",
+    "ipa": "/steɪk/",
+    "tags": [
+      "work",
+      "finance",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "stake-1",
+        "meaningEs": "estar en juego / riesgos en juego ('at stake', 'high stakes')",
+        "pattern": "be at stake / high-stakes + noun",
+        "en": "With hundreds of local jobs at **stake**, both sides stayed at the bargaining table all night.",
+        "es": "Con cientos de empleos locales en **juego**, ambas partes permanecieron en la mesa de negociación toda la noche.",
+        "note": "Suena exactamente igual que 'steak' (filete de carne)."
+      },
+      {
+        "id": "stake-2",
+        "meaningEs": "participación accionaria o porcentaje de propiedad en una empresa",
+        "pattern": "buy / hold a stake in + company",
+        "en": "Early employees received a small equity **stake** in the company.",
+        "es": "Los primeros empleados recibieron una pequeña **participación accionaria** en la empresa.",
+        "note": "De aquí viene 'stakeholder' (parte interesada en un proyecto)."
+      },
+      {
+        "id": "stake-3",
+        "meaningEs": "estaca o poste (y como verbo: jugarse o apostar algo valioso)",
+        "pattern": "stake one's reputation on + noun",
+        "en": "She wouldn't **stake** her professional reputation on data she hadn't verified herself.",
+        "es": "Ella no **se jugaría** su reputación profesional por datos que no hubiera verificado ella misma.",
+        "note": "En sentido literal, 'a wooden stake' es una estaca de madera."
+      }
+    ]
+  },
+  {
+    "id": "duck-out",
+    "slug": "duck-out",
+    "term": "duck out",
+    "pos": "phrasal verb",
+    "pronunciationEs": "DÁK áut",
+    "ipa": "/dʌk aʊt/",
+    "tags": [
+      "daily",
+      "spoken"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "duck-out-1",
+        "meaningEs": "escabullirse, salirse rápido o irse discretamente de un lugar o reunión",
+        "pattern": "duck out (early / for a minute)",
+        "en": "He **ducked out** of the reception early to catch the last ferry home.",
+        "es": "Se **escabulló** temprano de la recepción para alcanzar el último ferri a casa.",
+        "note": "Como verbo simple, 'duck' significa agacharse rápido para esquivar un golpe o un techo bajo ('Duck!')."
+      }
+    ]
+  },
+  {
+    "id": "rendezvous",
+    "slug": "rendezvous",
+    "term": "rendezvous",
+    "pos": "noun",
+    "pronunciationEs": "RÓN-dei-vu",
+    "ipa": "/ˈrɑːndeɪvuː/",
+    "tags": [
+      "formal",
+      "travel"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "rendezvous-1",
+        "meaningEs": "punto de encuentro o cita acordada (también verbo: reunirse en un lugar pactado)",
+        "pattern": "rendezvous point / rendezvous at + place",
+        "en": "The hikers agreed to **rendezvous** at the trailhead before sunset.",
+        "es": "Los excursionistas acordaron **reunirse** en el inicio del sendero antes del atardecer.",
+        "note": "Préstamo del francés: la 'z' y la 's' finales son mudas tanto en singular como en plural ('rendezvous')."
+      }
+    ]
+  },
+  {
+    "id": "threaten",
+    "slug": "threaten",
+    "term": "threaten",
+    "pos": "verb",
+    "pronunciationEs": "ZRÉ-ten",
+    "ipa": "/ˈθrɛtən/",
+    "tags": [
+      "formal",
+      "daily"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "threaten-1",
+        "meaningEs": "amenazar a alguien o advertir con tomar una medida drástica",
+        "pattern": "threaten to + verb",
+        "en": "Several subscribers **threatened** to cancel their plans after the unexpected price hike.",
+        "es": "Varios suscriptores **amenazaron** con cancelar sus planes tras el alza inesperada de precios.",
+        "note": "La 'a' es muda: se pronuncia como 'threat' (ZRÉT) + 'en'. El sustantivo es 'threat' (amenaza)."
+      },
+      {
+        "id": "threaten-2",
+        "meaningEs": "poner en peligro o amenazar la estabilidad de algo",
+        "pattern": "threaten + noun / threatens to + verb",
+        "en": "A prolonged drought **threatens** this year's coffee harvest across the valley.",
+        "es": "Una sequía prolongada **amenaza** la cosecha de café de este año en todo el valle.",
+        "note": null
+      }
+    ]
+  },
+  {
+    "id": "way-past",
+    "slug": "way-past",
+    "term": "way past",
+    "pos": "phrase",
+    "pronunciationEs": "UÉI pást",
+    "ipa": "/weɪ pæst/",
+    "tags": [
+      "daily",
+      "spoken",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "way-past-1",
+        "meaningEs": "mucho más allá de / pasadísimo de (una hora, fecha límite o punto)",
+        "pattern": "way past + time / deadline / point",
+        "en": "We're **way past** the deadline for minor tweaks—we have to ship what we have today.",
+        "es": "Ya pasamos **con creces** la fecha límite para pequeños ajustes; tenemos que lanzar hoy lo que tenemos.",
+        "note": "'Way' delante de preposiciones o comparativos funciona como intensificador informal ('mucho / de lejos'): 'way past bedtime', 'way better'."
+      }
+    ]
+  },
+  {
+    "id": "trinket",
+    "slug": "trinket",
+    "term": "trinket",
+    "pos": "noun",
+    "pronunciationEs": "TRÍN-ket",
+    "ipa": "/ˈtrɪŋkət/",
+    "tags": [
+      "daily",
+      "culture"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "trinket-1",
+        "meaningEs": "baratija, adorno pequeño o recuerdo sencillo de poco valor monetario",
+        "pattern": "collect / buy trinkets",
+        "en": "She brought back small handmade **trinkets** from the street market for everyone on the team.",
+        "es": "Trajo pequeños **recuerdos artesanales** del mercado callejero para todos en el equipo.",
+        "note": "Puede ser cariñoso (recuerditos de viaje) o ligeramente despectivo (baratijas sin valor)."
+      }
+    ]
+  },
+  {
+    "id": "slight",
+    "slug": "slight",
+    "term": "slight / slightest",
+    "pos": "adjective",
+    "pronunciationEs": "SLÁIT / SLÁI-test",
+    "ipa": "/slaɪt/ · /ˈslaɪtəst/",
+    "tags": [
+      "daily",
+      "collocation",
+      "descriptive"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "slight-1",
+        "meaningEs": "ni la más mínima / el más mínimo (superlativo 'slightest')",
+        "pattern": "not have the slightest idea / without the slightest + noun",
+        "en": "I don't have the **slightest** idea where I left my sunglasses after lunch.",
+        "es": "No tengo ni la más **mínima** idea de dónde dejé mis gafas de sol después del almuerzo.",
+        "note": "La 'gh' es muda ('SLÁIT'). Muy natural también en 'not in the slightest' (en lo más mínimo / para nada)."
+      },
+      {
+        "id": "slight-2",
+        "meaningEs": "leve, ligero o pequeño (adjetivo)",
+        "pattern": "a slight + delay / change / accent",
+        "en": "There was a **slight** delay at boarding, though we still landed right on schedule.",
+        "es": "Hubo un **leve** retraso en el embarque, aunque aun así aterrizamos justo a tiempo.",
+        "note": "Para el adverbio ('ligeramente') ya existe la ficha 'slightly'."
+      }
+    ]
+  },
+  {
+    "id": "overstep",
+    "slug": "overstep",
+    "term": "overstep",
+    "pos": "verb",
+    "pronunciationEs": "ou-ver-STÉP",
+    "ipa": "/ˌoʊvərˈstɛp/",
+    "tags": [
+      "work",
+      "social",
+      "collocation"
+    ],
+    "sourceIds": [],
+    "senses": [
+      {
+        "id": "overstep-1",
+        "meaningEs": "pasarse de la raya, excederse o invadir límites ajenos",
+        "pattern": "overstep + boundaries / one's authority / the mark",
+        "en": "He apologized immediately after realizing he was **overstepping** his role on the project.",
+        "es": "Se disculpó de inmediato al darse cuenta de que se estaba **extralimitando** en su rol dentro del proyecto.",
+        "note": "Colocaciones clásicas: 'overstep boundaries' (cruzar límites personales) y 'overstep one's authority'."
       }
     ]
   }

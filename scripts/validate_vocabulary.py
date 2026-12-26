@@ -18,7 +18,33 @@ VALID_POS = {
     "phrase",
     "idiom",
     "preposition",
-    "expression",
+}
+VALID_TAGS = {
+    # Registro
+    "daily",
+    "spoken",
+    "slang",
+    "formal",
+    "academic",
+    # Dominio
+    "work",
+    "tech",
+    "finance",
+    "travel",
+    "health",
+    "social",
+    "emotions",
+    "legal",
+    "food",
+    "weather",
+    "sports",
+    "culture",
+    # Rasgo lingüístico
+    "grammar",
+    "irregular-verb",
+    "collocation",
+    "descriptive",
+    "false-friend",
 }
 IPA_CHARS_RE = re.compile(r"[əɪʊθðʃʒŋæɑɔɛʌˈˌːɡɹɾ]")
 BOLD_GROUP_RE = re.compile(r"\*\*(.*?)\*\*")
@@ -72,6 +98,11 @@ def validate_file(vocab_path: Path) -> list[str]:
             errors.append(f"[{slug}] tags debe tener 1..4 elementos")
         elif any(not isinstance(t, str) or t != t.lower() for t in tags):
             errors.append(f"[{slug}] tags debe ir en minúsculas: {tags!r}")
+        elif len(set(tags)) != len(tags):
+            errors.append(f"[{slug}] tags duplicados en la ficha: {tags!r}")
+        elif any(t not in VALID_TAGS for t in tags):
+            unknown = [t for t in tags if t not in VALID_TAGS]
+            errors.append(f"[{slug}] tags fuera del vocabulario cerrado: {unknown!r}")
 
         senses = entry.get("senses", [])
         if not isinstance(senses, list) or not senses:
